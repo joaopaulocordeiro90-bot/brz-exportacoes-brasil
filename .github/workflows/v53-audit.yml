@@ -34,7 +34,7 @@ jobs:
         if: github.ref == 'refs/heads/v53-padronizacao'
         run: |
           cp -a .v53-candidate/. .
-          git add index.html css js data docs manifest.json README.md .nojekyll .gitignore
+          git add index.html assets css js data docs manifest.json README.md .nojekyll .gitignore
           git config user.name "BRZ migration"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || git commit -m "V53: materialize modules after parity tests"

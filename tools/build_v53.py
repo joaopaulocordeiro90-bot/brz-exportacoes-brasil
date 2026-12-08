@@ -75,6 +75,7 @@ core=replace_once(core,"  const fsY=big?11:(_T[3]||8.5), fsX=big?11:(_T[4]||8.5)
 core=replace_once(core,"legend:Object.assign({top:0,left:0,","legend:Object.assign({top:0,right:0,")
 # Fallback/reference strokes in charts only, not edit outlines or crosshair overlays.
 core=replace_once(core,"    clone.querySelectorAll('.sel').forEach(el=>el.classList.remove('sel'));","    clone.querySelectorAll('.sel').forEach(el=>el.classList.remove('sel'));\n    const originalMarks=svg.querySelectorAll('text, path, line'), clonedMarks=clone.querySelectorAll('text, path, line');\n    originalMarks.forEach((el,i)=>{const c=clonedMarks[i],s=getComputedStyle(el);if(!c)return;if(el.tagName.toLowerCase()==='text'){c.style.fontSize=s.fontSize;c.style.visibility=s.visibility;}if(el.hasAttribute('stroke-dasharray'))c.style.strokeDasharray=s.strokeDasharray;});")
+core=core.replace("BRZ EXP SOYBEAN (52).html","BRZ_Exportacoes_Brasil_V53.html")
 write(core_path,core)
 # Read original typography state; change only X/Y sizes, retain all user choices.
 m=re.search(r'data-typo="([^"]*)"',idx)
@@ -110,6 +111,61 @@ for pt,en in fixes.items():
     i18n,n=re.subn(pat,lambda m:m.group(1)+json.dumps(en,ensure_ascii=False),i18n)
     assert n>=1,pt
 write(i18n_path,i18n)
+# Shared access screen and institutional shell from USA (product strings only).
+gate=read(ROOT/'tools/reference-usa/gate-brasil.html')
+idx=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+'\n'+gate+'\n<script src="js/core/gate-handler.js" data-brz-cloud="1"></script>',idx,count=1)
+write(OUT/'css/brz-gate.css',read(ROOT/'tools/reference-usa/css/brz-gate.css'))
+write(OUT/'js/core/gate-handler.js',read(ROOT/'tools/reference-usa/js/core/gate-handler-brasil.js'))
+write(OUT/'css/100-institutional-shell.css',read(ROOT/'tools/reference-usa/css/institutional-shell.css'))
+idx=replace_once(idx,'</head>','<link rel="stylesheet" href="css/100-institutional-shell.css" data-brz-module="1">\n<link rel="stylesheet" href="css/brz-gate.css" data-brz-cloud="1">\n</head>')
+idx=replace_once(idx,'<span>Exportações &amp; Line-up</span>','<span>Exportações Brasil</span>')
+idx=replace_once(idx,'<nav class="topmenu">','<nav class="topmenu" id="topmenu">')
+idx=replace_once(idx,'    <button data-go="scr-base" class="">Base</button>','    <button data-go="scr-mdic">MDIC</button>\n    <button data-go="scr-cg">Cargonave</button>\n    <button data-go="scr-base" class="">Base</button>')
+idx=replace_once(idx,'  <button id="gear"','  <span class="hint" id="dt">Operacional 04/dez/2026 · MDIC nov/2026 · V53</span>\n  <button id="gear"')
+# Exact source photographs, pinned and verified against Git blob identifiers.
+import urllib.request, base64
+asset_spec=json.loads(read(ROOT/'tools/reference-usa/assets.json'))
+for f in asset_spec['files']:
+    path='assets/images/'+f['name']
+    url='https://raw.githubusercontent.com/'+asset_spec['repository']+'/'+asset_spec['commit']+'/'+path
+    req=urllib.request.Request(url,headers={'User-Agent':'BRZ-migration/1.0'})
+    with urllib.request.urlopen(req,timeout=30) as response: raw=response.read()
+    assert hashlib.sha1(('blob '+str(len(raw))+'\0').encode()+raw).hexdigest()==f['sha'],path
+    p=OUT/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+start=idx.index('<div class="screen on" id="scr-menu">')
+end=idx.index('<div class="screen desk-screen"',start)
+oldhome=idx[start:end]
+# Keep original port photo, moving it out of the index.
+port=re.search(r'data-go="scr-lin"[^>]*background-image:url\((data:image/[^)]+)\)',oldhome)
+assert port
+mime,encoded=port.group(1).split(',',1)
+suffix='png' if 'image/png' in mime else 'jpg'
+portpath='assets/images/card-portos.'+suffix
+(OUT/portpath).write_bytes(base64.b64decode(encoded))
+# Same card shell as USA and Safras; keep all seven destinations and add their standard Base card.
+homecards=[
+ ('data-programs-open="Sorgo" data-desk-owned="1"','assets/images/card-soja.jpg','Programas por produto','Embarcado, nomeado e comprometido · cobertura por produto · Equipe Agrinvest','data-programs-title','data-programs-sub','gen'),
+ ('data-go="scr-desk" data-desk-owned="1"','assets/images/card-vendas.jpg','Mesa de Análise','Programa · ritmo · pipeline · fluxos oficiais · Equipe Agrinvest','data-desk-title','data-desk-entry-sub','gen'),
+ ('data-go="scr-exp"','assets/images/card-soja.jpg','Exportações Brasileiras de Soja','Análise de exportações · Equipe Agrinvest','','',''),
+ ('data-go="scr-corn"','assets/images/card-milho.jpg','Programa de Exportação de Milho','Commitment · embarques · nomeações · portos · Equipe Agrinvest','','',''),
+ ('data-go="scr-lin"',portpath,'Line-up por Portos','Nomeações por porto · Equipe Agrinvest','','',''),
+ ('data-go="scr-mdic"','assets/images/card-base.jpg','Exportações MDIC','UF · Porto · País · 13 commodities · Equipe Agrinvest','','','gen'),
+ ('data-go="scr-cg"',portpath,'Line-up Cargonavi','Navios · Portos · Commodities · Fluxos · Equipe Agrinvest','data-cg-entry-title','data-cg-entry-sub','gen'),
+ ('data-go="scr-base"','assets/images/card-base.jpg','Base de Dados','Séries operacionais e oficiais · Equipe Agrinvest','','','dark wide')]
+h=['<div class="screen on" id="scr-menu"><div class="pgrid">']
+for attrs,img,title,sub,ta,sa,cls in homecards:
+    h.append(f'<div class="newscard {cls}" {attrs} role="button" tabindex="0" style="background-image:url({img})"><div class="ov"></div><div class="nc-body"><div class="nc-title" {ta}>{title}</div><div class="nc-sub" {sa}>{sub}</div></div></div>')
+h.append('</div></div>\n')
+idx=idx[:start]+'\n'.join(h)+idx[end:]
+# Preserve offline standalone export: do not retain the cloud gate, and inline photo assets.
+idx=replace_once(idx,' const copy=document.documentElement.cloneNode(true);',' const copy=document.documentElement.cloneNode(true);\n copy.querySelectorAll("[data-brz-cloud]").forEach(el=>el.remove());copy.classList.remove("brz-access-granted");\n copy.querySelectorAll("#scr-menu .newscard").forEach(el=>{const m=el.style.backgroundImage.match(/url\\(["\\\']?(assets\\/images\\/[^"\\\')]+)["\\\']?\\)/);if(!m)return;const x=new XMLHttpRequest();x.open("GET",m[1],false);x.overrideMimeType("text/plain; charset=x-user-defined");x.send();if(x.status!==200&&x.status!==0)throw Error("Falha ao incorporar "+m[1]);const bytes=Array.from(x.responseText,c=>String.fromCharCode(c.charCodeAt(0)&255)).join("");el.style.backgroundImage="url(data:image/"+(m[1].endsWith(".png")?"png":"jpeg")+";base64,"+btoa(bytes)+")";});')
+# Standard keyboard entry navigation, leaving existing event delegation intact.
+write(OUT/'js/core/home-accessibility.js',"""document.addEventListener('keydown',e=>{const el=e.target.closest('#scr-menu .newscard[role="button"]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click();}});""")
+idx=replace_once(idx,'</body>','<script src="js/core/home-accessibility.js" data-brz-module="1"></script>\n</body>')
+# Keep original snapshot functionality and align visual button group with USA.
+idx=idx.replace('<button class="b-save" id="opt-save">💾 SALVAR</button>','<div class="opt-row"><button class="b-save" id="opt-save">💾 SALVAR</button></div>',1)
+idx=idx.replace('<button class="b-exp" id="opt-export">⬇ EXPORTAR</button>','<div class="opt-row"><button class="b-exp" id="opt-export">⬇ EXPORTAR</button></div>',1)
+
 write(OUT/'index.html',idx)
 # Original already externalized source data must remain bit-for-bit identical.
 for p in (BASE/'data').glob('*'):

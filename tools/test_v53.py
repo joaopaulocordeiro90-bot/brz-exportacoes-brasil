@@ -42,7 +42,57 @@ with sync_playwright() as p:
     candidate=browser.new_page(viewport={'width':1440,'height':1000},accept_downloads=True)
     baseline.route('http**://**/*',lambda route:route.abort())
     candidate.route('http**://**/*',lambda route:route.abort())
+    # Test actual public access screen without revealing or guessing the production password.
+    gatepage=browser.new_page(viewport={'width':1440,'height':1000})
+    gatepage.route('http**://**/*',lambda route:route.abort())
+    gatepage.goto((C/'index.html').as_uri(),wait_until='load',timeout=60000)
+    gate=gatepage.locator('#brz-access-gate')
+    assert gate.is_visible()
+    assert gatepage.locator('#brz-gate-heading').inner_text()=='Acesso ao painel'
+    assert gatepage.locator('.topnav').evaluate("(e)=>getComputedStyle(e).visibility")=='hidden'
+    gatepage.screenshot(path=str(screenshots/'access-desktop.png'))
+    gatepage.set_viewport_size({'width':390,'height':844})
+    gatepage.screenshot(path=str(screenshots/'access-mobile.png'))
+    field=gatepage.locator('#brz-gate-password')
+    field.fill('test-invalid-'+os.urandom(12).hex())
+    gatepage.locator('#brz-gate-show').click()
+    assert field.get_attribute('type')=='text'
+    gatepage.locator('#brz-gate-show').click()
+    gatepage.locator('#brz-gate-form button[type=submit]').click()
+    gatepage.wait_for_function("document.querySelector('#brz-gate-error').textContent.length>0")
+    assert gate.is_visible() and 'Senha incorreta' in gatepage.locator('#brz-gate-error').inner_text()
+    # Exercise the same PBKDF2 code with a synthetic test-only credential in a separate local fixture.
+    import tempfile,re
+    with tempfile.TemporaryDirectory() as tmp:
+        fixture=Path(tmp)
+        handler=(C/'js/core/gate-handler.js').read_text()
+        salt=bytes.fromhex(re.search(r"KDF_SALT='([0-9a-f]+)'",handler).group(1))
+        iters=int(re.search(r'ITERATIONS=(\d+)',handler).group(1))
+        pwd='fixture-'+os.urandom(16).hex()
+        digest=hashlib.pbkdf2_hmac('sha256',pwd.encode(),salt,iters).hex()
+        handler=re.sub(r"EXPECTED_HASH='[0-9a-f]+'","EXPECTED_HASH='"+digest+"'",handler,count=1)
+        (fixture/'index.html').write_text('<!doctype html><html><head><meta charset="utf-8"><style>'+(C/'css/brz-gate.css').read_text()+'</style></head><body>'+(R/'tools/reference-usa/gate-brasil.html').read_text()+'<script>'+handler+'</script></body></html>')
+        fp=browser.new_page()
+        fp.goto((fixture/'index.html').as_uri())
+        fp.locator('#brz-gate-password').fill(pwd)
+        fp.locator('#brz-gate-form button[type=submit]').click()
+        fp.locator('#brz-access-gate').wait_for(state='hidden',timeout=10000)
+        fp.close()
+    gatepage.close()
+    # Test granted-session UI only; the real production verifier remains unchanged.
+    candidate.add_init_script("try{sessionStorage.setItem('brz_brasil_local_gate_until_v2',String(Date.now()+3600000))}catch(e){}")
     a=visit(baseline,B);b=visit(candidate,C)
+    assert candidate.locator('#brz-access-gate').is_hidden()
+    candidate.evaluate('()=>show("scr-menu")')
+    assert candidate.locator('#scr-menu .newscard').count()==8
+    assert candidate.locator('#scr-menu .newscard .ov').count()==8
+    assert candidate.locator('#scr-menu .newscard').first.evaluate("(e)=>getComputedStyle(e).height")=='340px'
+    candidate.locator('#scr-menu .newscard[data-go="scr-base"]').focus()
+    candidate.keyboard.press('Enter')
+    assert candidate.locator('#scr-base').evaluate("(e)=>e.classList.contains('on')")
+    candidate.evaluate('()=>show("scr-menu")')
+    gate_checks={'visible_before_login':True,'invalid_rejected':True,'show_hide_password':True,'synthetic_credential_verified':True,'session_restore':True,'home_cards':8,'keyboard_entry':True,'production_password':'same USA verifier; plaintext not tested','security':'local interface gate, not protection of public files'}
+
     assert not a['errors'],a['errors']
     assert not b['errors'],b['errors']
     for key in ('data','screens','tabs','specs'):assert a[key]==b[key],(key,a[key],b[key])
@@ -101,7 +151,7 @@ with sync_playwright() as p:
         translation_screens[screen]={'pt_chars':len(pt),'en_chars':len(en),'roundtrip_equal':pt==restored}
     assert not b['errors'],b['errors']
     browser.close()
-report={'passed':True,'data_sha256':a['data'],'screen_parity':a['screens'],'desk_tab_parity':a['tabs'],'spec_hashes':a['specs'],'dynamic_types_tested':tested,'pageerrors':b['errors'],'languages':['pt','en'],'axis_fit':fit_checks,'date_translation_checks':translation_checks,'translation_screens':translation_screens,'screenshots':sorted(x.name for x in screenshots.glob('*.png')),'limitations':['Automated parity does not substitute for visual review or exhaustive translation audit.']}
+report={'passed':True,'data_sha256':a['data'],'screen_parity':a['screens'],'desk_tab_parity':a['tabs'],'spec_hashes':a['specs'],'dynamic_types_tested':tested,'pageerrors':b['errors'],'languages':['pt','en'],'axis_fit':fit_checks,'gate':gate_checks,'date_translation_checks':translation_checks,'translation_screens':translation_screens,'screenshots':sorted(x.name for x in screenshots.glob('*.png')),'limitations':['Automated parity does not substitute for visual review or exhaustive translation audit.']}
 (C/'docs/parity-v53.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 m=json.loads((C/'manifest.json').read_text());m['status']='automated_parity_passed_visual_review_pending';m['files']=[{'path':str(f.relative_to(C)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted(C.rglob('*')) if f.is_file() and f.name!='manifest.json'];(C/'manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2))
 print(json.dumps(report,ensure_ascii=False))
