@@ -2,9 +2,9 @@
   "source_version": "V52",
   "candidate": "V53",
   "unchanged_data": {
-    "cargonavi-data.js": "93a3d5006f8800da13f987b407bcc52f8d2de3718db90f9291673a9263d735ed",
     "brz-physical-data.js": "510e39fe22aab16f42588e6b63be83bd72bfbf4a5df6e8ad764c021e0bb22158",
-    "corn-program-data.js": "af12dde18ab2edc3869820432f4c507df21db61f6a0bf9a29c8d7e112c54c3e0"
+    "corn-program-data.js": "af12dde18ab2edc3869820432f4c507df21db61f6a0bf9a29c8d7e112c54c3e0",
+    "cargonavi-data.js": "93a3d5006f8800da13f987b407bcc52f8d2de3718db90f9291673a9263d735ed"
   },
   "extracted_literals": {
     "MDIC": {

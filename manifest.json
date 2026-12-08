@@ -47,6 +47,31 @@
       "sha256": "4fc7ba507c16ee3ca7812be979be58ab2ee1ecf16b509e03235f108cfcf5c7ca"
     },
     {
+      "path": "assets/images/card-base.jpg",
+      "bytes": 161004,
+      "sha256": "5ae6d187c5c2dc02be42244607c8d3b09d590b0a6c8766caaf4ba6cbd83ec91b"
+    },
+    {
+      "path": "assets/images/card-milho.jpg",
+      "bytes": 159589,
+      "sha256": "943d9cecabbbd53c3344616c40971474688b3a64231130e380f0e826d0fa4e48"
+    },
+    {
+      "path": "assets/images/card-portos.jpg",
+      "bytes": 59826,
+      "sha256": "61eeb5a2e4abac5a64a07218018e8048686a41d72e599b2cbd4e27c2d129f8c8"
+    },
+    {
+      "path": "assets/images/card-soja.jpg",
+      "bytes": 85948,
+      "sha256": "d2e190e57cae27303f9058e70fa603f13499c85e1f8c89e001c107b6cf232781"
+    },
+    {
+      "path": "assets/images/card-vendas.jpg",
+      "bytes": 106542,
+      "sha256": "0fc7f9343ac1245eae75185f358699ad633a38b1b72d78503c71b8a751aeb662"
+    },
+    {
       "path": "css/01-base.css",
       "bytes": 36806,
       "sha256": "731c22709e6b12abca74e1300534dce31d117009cdd5441a94acdc8a25a89ff4"
@@ -57,6 +82,11 @@
       "sha256": "adc15b0d89a1928420fb1d0747be8146dfcee54372197239d7ede624f1bb9f70"
     },
     {
+      "path": "css/100-institutional-shell.css",
+      "bytes": 7600,
+      "sha256": "ac6777b5dfced0d52489cfd3c843c18597cc8092d17c5ecee16ae7de3251abf2"
+    },
+    {
       "path": "css/99-brz-standard.css",
       "bytes": 1135,
       "sha256": "86be702a823ab88858c545dc3317c51ae11a81bede04ad79c0db9b8a3a4631e8"
@@ -65,6 +95,11 @@
       "path": "css/brz-desk-style.css",
       "bytes": 9801,
       "sha256": "fd278b35d3789d21227ee801e947dd2120d58aec81361465d8f47431ad61898d"
+    },
+    {
+      "path": "css/brz-gate.css",
+      "bytes": 3341,
+      "sha256": "d8d36562b4d24d5aacf4172cb79fca63b0dc06218c271f57e721f498b54b21d2"
     },
     {
       "path": "css/brz-physical-style.css",
@@ -104,12 +139,12 @@
     {
       "path": "docs/migration-v53.json",
       "bytes": 1940,
-      "sha256": "afec9c51df75a2835866e0989233d732d40f3febaf054d98a95609a2cf889640"
+      "sha256": "0723a5093250a68d847cd3ed11b0c3fd6e8e2ad93f001ee0afec258c4c638e00"
     },
     {
       "path": "docs/parity-v53.json",
-      "bytes": 8860,
-      "sha256": "479234bfdb882977caf857e53fe3f6e02129bce6d7f76ce59108d8d735ec1737"
+      "bytes": 9286,
+      "sha256": "d1fa80d45f4453d18deca5fe647fde4f1cacfc802d86b1690f631641f923c269"
     },
     {
       "path": "docs/v52-audit-browser.json",
@@ -123,8 +158,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 1490740,
-      "sha256": "979a24e658db1cf61f806d426bda6cee5aeb67e0ee673aa522020bbb0ff0dd5f"
+      "bytes": 1279702,
+      "sha256": "00c41f067e641a77c01e89116be1e52b19c678926b8f4cacc81e89edfc370b42"
     },
     {
       "path": "js/charts/axis-fit.js",
@@ -143,13 +178,23 @@
     },
     {
       "path": "js/core/brz-core.js",
-      "bytes": 141132,
-      "sha256": "8005ff09013db62759e029948406f2b09583104d81edb86da124566497c996f8"
+      "bytes": 141138,
+      "sha256": "7d035e84e0c911c8a5daab91dbfea6291f3df460d8a580aff740b4e8065f732d"
     },
     {
       "path": "js/core/brz-i18n.js",
       "bytes": 47389,
       "sha256": "4dad3c5e44a1a1642a676eb2c9d59453f3b9415a01048cc53d2f33a8e2f2c914"
+    },
+    {
+      "path": "js/core/gate-handler.js",
+      "bytes": 3513,
+      "sha256": "eab4dd0773500a14a855ee5f8e56e869e6e157ce2fc4bca41c827bca0e1d5fbf"
+    },
+    {
+      "path": "js/core/home-accessibility.js",
+      "bytes": 177,
+      "sha256": "f86ec8e5e094b8c2c48faf9f5cf08472ecb19f49d67f2013b1ca4682a3882e3e"
     },
     {
       "path": "js/modules/brz-desk-model.js",

@@ -183,6 +183,17 @@
       "fit": "1"
     }
   },
+  "gate": {
+    "visible_before_login": true,
+    "invalid_rejected": true,
+    "show_hide_password": true,
+    "synthetic_credential_verified": true,
+    "session_restore": true,
+    "home_cards": 8,
+    "keyboard_entry": true,
+    "production_password": "same USA verifier; plaintext not tested",
+    "security": "local interface gate, not protection of public files"
+  },
   "date_translation_checks": [
     {
       "pt": "Fonte: Agrinvest BRZ · *dez/26 parcial até 04/dez",
@@ -262,8 +273,8 @@
   ],
   "translation_screens": {
     "scr-menu": {
-      "pt_chars": 675,
-      "en_chars": 629,
+      "pt_chars": 666,
+      "en_chars": 641,
       "roundtrip_equal": true
     },
     "scr-exp": {
@@ -303,6 +314,8 @@
     }
   },
   "screenshots": [
+    "access-desktop.png",
+    "access-mobile.png",
     "mdic-axis-fit-1440.png",
     "mdic-axis-fit-390.png",
     "scr-base-en.png",

@@ -972,7 +972,7 @@ document.getElementById('opt-export').onclick=()=>{
   const html=window.BRZStandaloneHTML?window.BRZStandaloneHTML():('<!DOCTYPE html>\n'+document.documentElement.outerHTML);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
-  a.download='BRZ EXP SOYBEAN (52).html';
+  a.download='BRZ_Exportacoes_Brasil_V53.html';
   a.click();
   buildTypoPanel();
   document.querySelectorAll('.p-card').forEach(injectDynBtn);
