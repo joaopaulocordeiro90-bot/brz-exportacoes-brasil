@@ -183,18 +183,145 @@
       "fit": "1"
     }
   },
+  "date_translation_checks": [
+    {
+      "pt": "Fonte: Agrinvest BRZ · *dez/26 parcial até 04/dez",
+      "expected": "Source: Agrinvest BRZ · *Dec/26 partial through Dec 4",
+      "actual": "Source: Agrinvest BRZ · *Dec/26 partial through Dec 4"
+    },
+    {
+      "pt": "Em Mi t · dez/26 parcial até dia 04",
+      "expected": "In Mmt · partial Dec/26 through day 4",
+      "actual": "In Mmt · partial Dec/26 through day 4"
+    },
+    {
+      "pt": "27/nov/26 · 04/dez/25 · 04/dez/26",
+      "expected": "Nov 27/26 · Dec 4/25 · Dec 4/26",
+      "actual": "Nov 27/26 · Dec 4/25 · Dec 4/26"
+    },
+    {
+      "pt": "Em Mi t · jan–nov; dez/26 parcial",
+      "expected": "In Mmt · Jan–Nov; partial Dec/26",
+      "actual": "In Mmt · Jan–Nov; partial Dec/26"
+    },
+    {
+      "pt": "Ao ritmo de embarque de novembro",
+      "expected": "At the November shipment pace",
+      "actual": "At the November shipment pace"
+    },
+    {
+      "pt": "Fonte: Agrinvest BRZ · *dez/26 parcial até 06/nov",
+      "expected": "Source: Agrinvest BRZ · *Dec/26 partial through Nov 6",
+      "actual": "Source: Agrinvest BRZ · *Dec/26 partial through Nov 6"
+    },
+    {
+      "pt": "Fonte: Agrinvest BRZ · *dez/26 parcial · índice sobre junho",
+      "expected": "Source: Agrinvest BRZ · *partial Dec/26 · index versus June",
+      "actual": "Source: Agrinvest BRZ · *partial Dec/26 · index versus June"
+    },
+    {
+      "pt": "Em Mi t - semanal, abr/23 a dez/26",
+      "expected": "In Mmt - weekly, Apr/23 to Dec/26",
+      "actual": "In Mmt - weekly, Apr/23 to Dec/26"
+    },
+    {
+      "pt": "Em mil t - média mensal, jan/24 a dez/26",
+      "expected": "In kt - monthly average, Jan/24 to Dec/26",
+      "actual": "In kt - monthly average, Jan/24 to Dec/26"
+    },
+    {
+      "pt": "Em Mi t · dez/26 parcial até dia 6",
+      "expected": "In Mmt · partial Dec/26 through day 6",
+      "actual": "In Mmt · partial Dec/26 through day 6"
+    },
+    {
+      "pt": "jan–nov/2026",
+      "expected": "Jan–Nov/2026",
+      "actual": "Jan–Nov/2026"
+    },
+    {
+      "pt": "Em Mi t · série oficial; 2026 até novembro",
+      "expected": "In Mmt · official series; 2026 through November",
+      "actual": "In Mmt · official series; 2026 through November"
+    },
+    {
+      "pt": "Embarcado China — out",
+      "expected": "Shipped to China — Oct",
+      "actual": "Shipped to China — Oct"
+    },
+    {
+      "pt": "Fonte: SECEX/MDIC · dados oficiais até nov/26",
+      "expected": "Source: SECEX/MDIC · official data through Nov/26",
+      "actual": "Source: SECEX/MDIC · official data through Nov/26"
+    },
+    {
+      "pt": "Acumulado jan–nov/2026 · participação no total",
+      "expected": "Cumulative Jan–Nov/2026 · share of total",
+      "actual": "Cumulative Jan–Nov/2026 · share of total"
+    }
+  ],
+  "translation_screens": {
+    "scr-menu": {
+      "pt_chars": 675,
+      "en_chars": 629,
+      "roundtrip_equal": true
+    },
+    "scr-exp": {
+      "pt_chars": 3514,
+      "en_chars": 3562,
+      "roundtrip_equal": true
+    },
+    "scr-lin": {
+      "pt_chars": 1313,
+      "en_chars": 1270,
+      "roundtrip_equal": true
+    },
+    "scr-corn": {
+      "pt_chars": 4417,
+      "en_chars": 4470,
+      "roundtrip_equal": true
+    },
+    "scr-mdic": {
+      "pt_chars": 1089,
+      "en_chars": 1085,
+      "roundtrip_equal": true
+    },
+    "scr-cg": {
+      "pt_chars": 3078,
+      "en_chars": 3076,
+      "roundtrip_equal": true
+    },
+    "scr-base": {
+      "pt_chars": 58147,
+      "en_chars": 58098,
+      "roundtrip_equal": true
+    },
+    "scr-desk": {
+      "pt_chars": 2875,
+      "en_chars": 2866,
+      "roundtrip_equal": true
+    }
+  },
   "screenshots": [
     "mdic-axis-fit-1440.png",
     "mdic-axis-fit-390.png",
+    "scr-base-en.png",
+    "scr-cg-en.png",
     "scr-corn-desktop.png",
+    "scr-corn-en.png",
     "scr-corn-mobile.png",
     "scr-desk-desktop.png",
+    "scr-desk-en.png",
     "scr-desk-mobile.png",
     "scr-exp-desktop.png",
+    "scr-exp-en.png",
     "scr-exp-mobile.png",
+    "scr-lin-en.png",
     "scr-mdic-desktop.png",
+    "scr-mdic-en.png",
     "scr-mdic-mobile.png",
     "scr-menu-desktop.png",
+    "scr-menu-en.png",
     "scr-menu-mobile.png"
   ],
   "limitations": [
