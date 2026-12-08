@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import json, hashlib, os, subprocess, shutil
+from playwright.sync_api import sync_playwright
+R=Path(__file__).resolve().parents[1]; B=R/'.v52-baseline'; C=R/'.v53-candidate'; screenshots=R/'v53-screenshots';screenshots.mkdir(exist_ok=True)
+for f in C.rglob('*.js'): subprocess.run(['node','--check',str(f)],check=True,capture_output=True)
+def dig(v):return hashlib.sha256(json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+screens=['scr-exp','scr-lin','scr-corn','scr-mdic','scr-cg','scr-base','scr-desk']
+tabs=['program','commitment','pipeline','execution','official','corridors','radar']
+def capture(page):
+    return page.evaluate("""()=>({mdic:MDIC,db:DB,physical:BRZ_PHYSICAL_PAYLOAD,operational:CORN_PROGRAM})""")
+def visit(page,folder):
+    errs=[]
+    page.on('pageerror',lambda e:errs.append(str(e)))
+    page.goto((folder/'index.html').as_uri(),wait_until='load',timeout=60000)
+    page.wait_for_function('typeof BRZ_PHYSICAL_READY !== "undefined"',timeout=30000)
+    page.evaluate('async()=>{await BRZ_PHYSICAL_READY}')
+    page.wait_for_timeout(500)
+    result={'data':dig(capture(page)),'screens':{},'tabs':{},'specs':{}}
+    for s in screens:
+        page.evaluate('(id)=>show(id)',s);page.wait_for_timeout(120)
+        result['screens'][s]=page.evaluate("""s=>({cards:document.querySelectorAll('#'+s+' .p-card').length,svg:document.querySelectorAll('#'+s+' svg').length})""",s)
+        if s!='scr-desk':
+            specs=page.evaluate("""s=>[...document.querySelectorAll('#'+s+' .p-card[data-card]')].filter(c=>c.querySelector('.chart')).map(c=>{try{return [c.dataset.card,specFor(c.dataset.card,c)]}catch(e){return [c.dataset.card,{error:String(e)}]}})""",s)
+            result['specs'][s]=dig(specs)
+    for tab in tabs:
+        page.locator('[data-desk-tab="'+tab+'"]').click(timeout=6000);page.wait_for_timeout(100)
+        result['tabs'][tab]=page.evaluate("""()=>({cards:document.querySelectorAll('#desk-content .p-card').length,svg:document.querySelectorAll('#desk-content svg').length,kpi:[...document.querySelectorAll('#desk-content .desk-kpis')].map(x=>x.innerText)})""")
+    page.evaluate('()=>show("scr-mdic")')
+    for prod in ['Soja','Milho','Frango','Suíno']:
+        page.locator('[data-mdic="'+prod+'"]').click(timeout=6000)
+        assert page.evaluate('()=>MDIC_CUR')==prod
+    page.evaluate('()=>BRZI18N.set("en")')
+    assert page.evaluate('()=>BRZI18N.current()') in ('en','en-US')
+    page.evaluate('()=>BRZI18N.set("pt")')
+    result['errors']=errs
+    return result
+with sync_playwright() as p:
+    executable=shutil.which('google-chrome') or shutil.which('chromium')
+    browser=p.chromium.launch(executable_path=executable,headless=True,args=['--no-sandbox','--allow-file-access-from-files','--disable-dev-shm-usage'])
+    baseline=browser.new_page(viewport={'width':1440,'height':1000})
+    candidate=browser.new_page(viewport={'width':1440,'height':1000},accept_downloads=True)
+    baseline.route('http**://**/*',lambda route:route.abort())
+    candidate.route('http**://**/*',lambda route:route.abort())
+    a=visit(baseline,B);b=visit(candidate,C)
+    assert not a['errors'],a['errors']
+    assert not b['errors'],b['errors']
+    for key in ('data','screens','tabs','specs'):assert a[key]==b[key],(key,a[key],b[key])
+    tested={}
+    for screen in ('scr-exp','scr-lin','scr-corn','scr-mdic','scr-cg'):
+        candidate.evaluate('(s)=>show(s)',screen)
+        cards=candidate.evaluate("""s=>[...document.querySelectorAll('#'+s+' .p-card[data-card]')].filter(c=>c.querySelector('.mini.dyn')&&c.getBoundingClientRect().width>0).map(c=>{try{let sp=specFor(c.dataset.card,c);return [c.dataset.card,sp&&sp.kind,sp&&brzNativeCompatible(sp)]}catch(e){return null}}).filter(Boolean)""",screen)
+        for id,kind,native in cards:
+            if not kind or kind in tested:continue
+            card=candidate.locator('[data-card="'+id+'"]').first
+            card.locator('.mini.dyn').click(timeout=6000)
+            card.locator('.chart.dynon').wait_for(timeout=10000)
+            if native:
+                card.locator('.ndyn-svg svg').wait_for(timeout=10000)
+            else:
+                card.locator('.chart.dynon svg').first.wait_for(timeout=10000)
+            tested[kind]={'id':id,'native':native}
+            card.locator('.mini.dyn').click(timeout=6000)
+            candidate.wait_for_timeout(60)
+    assert tested and any(v['native'] for v in tested.values()),tested
+    for screen in ['scr-menu','scr-exp','scr-corn','scr-mdic','scr-desk']:
+        candidate.evaluate('(s)=>show(s)',screen);candidate.wait_for_timeout(120)
+        candidate.screenshot(path=str(screenshots/(screen+'-desktop.png')),full_page=False)
+    candidate.set_viewport_size({'width':390,'height':844})
+    for screen in ['scr-menu','scr-exp','scr-corn','scr-mdic','scr-desk']:
+        candidate.evaluate('(s)=>show(s)',screen);candidate.wait_for_timeout(120)
+        candidate.screenshot(path=str(screenshots/(screen+'-mobile.png')),full_page=False)
+    assert not b['errors'],b['errors']
+    browser.close()
+report={'passed':True,'data_sha256':a['data'],'screen_parity':a['screens'],'desk_tab_parity':a['tabs'],'spec_hashes':a['specs'],'dynamic_types_tested':tested,'pageerrors':b['errors'],'languages':['pt','en'],'screenshots':sorted(x.name for x in screenshots.glob('*.png')),'limitations':['Automated parity does not substitute for visual review or exhaustive translation audit.']}
+(C/'docs/parity-v53.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+m=json.loads((C/'manifest.json').read_text());m['status']='automated_parity_passed_visual_review_pending';m['files']=[{'path':str(f.relative_to(C)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted(C.rglob('*')) if f.is_file() and f.name!='manifest.json'];(C/'manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2))
+print(json.dumps(report,ensure_ascii=False))

@@ -2,7 +2,7 @@ name: Publish BRZ Exportações Brasil
 on:
   push:
     branches: [main]
-    paths: [site.zip]
+    paths: ['index.html','css/**','js/**','data/**','docs/**','manifest.json','.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,22 +16,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate and extract site
+      - name: Verify manifest and stage only site files
         run: |
           python - <<'PY'
-          import zipfile, pathlib, hashlib, json
-          root = pathlib.Path('public').resolve()
-          with zipfile.ZipFile('site.zip') as z:
-              for item in z.infolist():
-                  target = (root / item.filename).resolve()
-                  if not target.is_relative_to(root):
-                      raise ValueError('Invalid archive path')
-              z.extractall(root)
-          manifest = json.loads((root / 'manifest.json').read_text())
-          for f in manifest['files']:
-              data = (root / f['path']).read_bytes()
-              assert hashlib.sha256(data).hexdigest() == f['sha256'], f['path']
-          assert (root / 'index.html').is_file()
+          from pathlib import Path
+          import json,hashlib,shutil
+          m=json.loads(Path('manifest.json').read_text())
+          assert m['status']=='automated_parity_passed_visual_review_pending'
+          root=Path('public').resolve()
+          for f in m['files']:
+              p=Path(f['path'])
+              d=(root/p).resolve()
+              assert d.is_relative_to(root)
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==f['sha256'],p
+              d.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,d)
+          shutil.copyfile('manifest.json',root/'manifest.json')
+          assert (root/'index.html').is_file()
           PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
