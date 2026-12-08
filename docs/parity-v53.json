@@ -147,7 +147,45 @@
     "pt",
     "en"
   ],
+  "axis_fit": {
+    "1440": {
+      "all": 15,
+      "visible": [
+        "2012",
+        "2014",
+        "2016",
+        "2018",
+        "2020",
+        "2022",
+        "2024",
+        "2026"
+      ],
+      "overlap": false,
+      "clipped": false,
+      "font": "13px",
+      "fit": "1"
+    },
+    "390": {
+      "all": 15,
+      "visible": [
+        "2012",
+        "2014",
+        "2016",
+        "2018",
+        "2020",
+        "2022",
+        "2024",
+        "2026"
+      ],
+      "overlap": false,
+      "clipped": false,
+      "font": "13px",
+      "fit": "1"
+    }
+  },
   "screenshots": [
+    "mdic-axis-fit-1440.png",
+    "mdic-axis-fit-390.png",
     "scr-corn-desktop.png",
     "scr-corn-mobile.png",
     "scr-desk-desktop.png",

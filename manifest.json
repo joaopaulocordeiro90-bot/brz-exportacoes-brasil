@@ -108,8 +108,8 @@
     },
     {
       "path": "docs/parity-v53.json",
-      "bytes": 4321,
-      "sha256": "5634ac697901372fbb3dff5b2a8c9c5739f81633e1f711e906d65fdd23cdbfaf"
+      "bytes": 4959,
+      "sha256": "6dd3518afaeeaf4a5ae935a7b0487dba6997518ca61c1396cde368af16b89720"
     },
     {
       "path": "docs/v52-audit-browser.json",
@@ -123,8 +123,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 1490674,
-      "sha256": "720d56761fa78b31b6bc0362c785bbb5d51dd3e0f23545b24f019e2eefc92117"
+      "bytes": 1490740,
+      "sha256": "979a24e658db1cf61f806d426bda6cee5aeb67e0ee673aa522020bbb0ff0dd5f"
+    },
+    {
+      "path": "js/charts/axis-fit.js",
+      "bytes": 3909,
+      "sha256": "479478eec5d43204549fa0b9204084844a30aad0b75ae70087279de475df9f11"
     },
     {
       "path": "js/charts/brz-desk-svg.js",
@@ -138,8 +143,8 @@
     },
     {
       "path": "js/core/brz-core.js",
-      "bytes": 140732,
-      "sha256": "e934e1bce6177c2a034611e614aa769a8378c342230fc5e024a16d5360d440d4"
+      "bytes": 141132,
+      "sha256": "8005ff09013db62759e029948406f2b09583104d81edb86da124566497c996f8"
     },
     {
       "path": "js/core/brz-i18n.js",

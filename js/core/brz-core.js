@@ -688,6 +688,8 @@ function chartToImage(card){
     const cs=getComputedStyle(card);
     const clone=svg.cloneNode(true);
     clone.querySelectorAll('.sel').forEach(el=>el.classList.remove('sel'));
+    const originalMarks=svg.querySelectorAll('text, path, line'), clonedMarks=clone.querySelectorAll('text, path, line');
+    originalMarks.forEach((el,i)=>{const c=clonedMarks[i],s=getComputedStyle(el);if(!c)return;if(el.tagName.toLowerCase()==='text'){c.style.fontSize=s.fontSize;c.style.visibility=s.visibility;}if(el.hasAttribute('stroke-dasharray'))c.style.strokeDasharray=s.strokeDasharray;});
     clone.querySelectorAll('use').forEach(u=>{
       const img=document.createElementNS('http://www.w3.org/2000/svg','image');
       ['x','y','width','height','opacity','transform'].forEach(a=>{const v=u.getAttribute(a); if(v)img.setAttribute(a,v);});
