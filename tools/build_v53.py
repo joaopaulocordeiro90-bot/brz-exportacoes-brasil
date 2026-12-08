@@ -101,6 +101,15 @@ write(OUT/'css/99-brz-standard.css',style)
 idx=replace_once(idx,'</head>','<link rel="stylesheet" href="css/02-dinamico-nativo.css" data-brz-module="1">\n<link rel="stylesheet" href="css/99-brz-standard.css" data-brz-module="1">\n</head>')
 write(OUT/'js/charts/axis-fit.js',read(ROOT/'tools/axis-fit.js'))
 idx=replace_once(idx,'</body>','<script src="js/charts/axis-fit.js" data-brz-module="1"></script>\n</body>')
+# Correct legacy translation literals without changing PT sources or data.
+i18n_path=OUT/'js/core/brz-i18n.js'
+i18n=read(i18n_path)
+fixes=json.loads(read(ROOT/'tools/i18n-date-fixes.json'))
+for pt,en in fixes.items():
+    pat=r'(?m)(^\s*'+re.escape(json.dumps(pt,ensure_ascii=False))+r'\s*:\s*)"(?:[^"\\]|\\.)*"'
+    i18n,n=re.subn(pat,lambda m:m.group(1)+json.dumps(en,ensure_ascii=False),i18n)
+    assert n>=1,pt
+write(i18n_path,i18n)
 write(OUT/'index.html',idx)
 # Original already externalized source data must remain bit-for-bit identical.
 for p in (BASE/'data').glob('*'):

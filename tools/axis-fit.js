@@ -4,7 +4,7 @@
 const selector='.p-card .chart:not(.dynon) > svg[viewBox]';
 let raf=0;
 const original=new WeakMap(), hidden=new WeakMap();
-const timeLabel=/^(?:\d{4}|\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?|jan|fev|feb|mar|abr|apr|mai|may|jun|jul|ago|aug|set|sep|out|oct|nov|dez|dec)(?:\/\d{2,4})?$/i;
+const timeLabel=/^(?:\d{4}|\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?|jan|fev|feb|mar|abr|apr|mai|may|jun|jul|ago|aug|set|sep|out|oct|nov|dez|dec)(?:\/\d{2,4})?\*?$/i;
 function box(svg,e){
   try{
     const b=e.getBBox(),root=svg.getScreenCTM(),m=e.getScreenCTM();

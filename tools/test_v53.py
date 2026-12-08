@@ -81,9 +81,27 @@ with sync_playwright() as p:
         assert fit.get('fit')=='1' and fit['all']>=8 and not fit['overlap'] and not fit['clipped'] and fit['font']=='13px',fit
         fit_checks[str(width)]=fit
         candidate.screenshot(path=str(screenshots/('mdic-axis-fit-'+str(width)+'.png')),full_page=False)
+    fixes=json.loads((R/'tools/i18n-date-fixes.json').read_text())
+    translation_checks=candidate.evaluate("""fixes=>Object.entries(fixes).map(([pt,en])=>({pt,expected:en,actual:BRZI18N.toEnglish(pt)}))""",fixes)
+    assert all(x['actual']==x['expected'] for x in translation_checks),translation_checks
+    candidate.set_viewport_size({'width':1440,'height':1000})
+    translation_screens={}
+    for screen in ('scr-menu','scr-exp','scr-lin','scr-corn','scr-mdic','scr-cg','scr-base','scr-desk'):
+        candidate.evaluate('()=>BRZI18N.set("pt")')
+        candidate.evaluate('(s)=>show(s)',screen)
+        candidate.wait_for_timeout(80)
+        pt=candidate.evaluate('(s)=>document.getElementById(s)?.innerText||""',screen)
+        candidate.evaluate('()=>BRZI18N.set("en")')
+        candidate.wait_for_timeout(100)
+        en=candidate.evaluate('(s)=>document.getElementById(s)?.innerText||""',screen)
+        candidate.screenshot(path=str(screenshots/(screen+'-en.png')),full_page=False)
+        candidate.evaluate('()=>BRZI18N.set("pt")')
+        candidate.wait_for_timeout(80)
+        restored=candidate.evaluate('(s)=>document.getElementById(s)?.innerText||""',screen)
+        translation_screens[screen]={'pt_chars':len(pt),'en_chars':len(en),'roundtrip_equal':pt==restored}
     assert not b['errors'],b['errors']
     browser.close()
-report={'passed':True,'data_sha256':a['data'],'screen_parity':a['screens'],'desk_tab_parity':a['tabs'],'spec_hashes':a['specs'],'dynamic_types_tested':tested,'pageerrors':b['errors'],'languages':['pt','en'],'axis_fit':fit_checks,'screenshots':sorted(x.name for x in screenshots.glob('*.png')),'limitations':['Automated parity does not substitute for visual review or exhaustive translation audit.']}
+report={'passed':True,'data_sha256':a['data'],'screen_parity':a['screens'],'desk_tab_parity':a['tabs'],'spec_hashes':a['specs'],'dynamic_types_tested':tested,'pageerrors':b['errors'],'languages':['pt','en'],'axis_fit':fit_checks,'date_translation_checks':translation_checks,'translation_screens':translation_screens,'screenshots':sorted(x.name for x in screenshots.glob('*.png')),'limitations':['Automated parity does not substitute for visual review or exhaustive translation audit.']}
 (C/'docs/parity-v53.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 m=json.loads((C/'manifest.json').read_text());m['status']='automated_parity_passed_visual_review_pending';m['files']=[{'path':str(f.relative_to(C)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted(C.rglob('*')) if f.is_file() and f.name!='manifest.json'];(C/'manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2))
 print(json.dumps(report,ensure_ascii=False))
