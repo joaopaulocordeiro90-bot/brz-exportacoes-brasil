@@ -70,9 +70,20 @@ with sync_playwright() as p:
     for screen in ['scr-menu','scr-exp','scr-corn','scr-mdic','scr-desk']:
         candidate.evaluate('(s)=>show(s)',screen);candidate.wait_for_timeout(120)
         candidate.screenshot(path=str(screenshots/(screen+'-mobile.png')),full_page=False)
+    fit_checks={}
+    for width in (1440,390):
+        candidate.set_viewport_size({'width':width,'height':844})
+        candidate.evaluate('()=>show("scr-mdic")')
+        candidate.locator('[data-mdic="Suíno"]').click(timeout=6000)
+        candidate.evaluate('()=>BRZ_AXIS_FIT.run()')
+        candidate.wait_for_timeout(200)
+        fit=candidate.evaluate("""()=>{const svg=[...document.querySelectorAll('#scr-mdic .p-card .chart > svg')].find(s=>s.getBoundingClientRect().width>0&&[...s.querySelectorAll('text.xlab')].filter(e=>/^20[0-9]{2}$/.test(e.textContent.trim())).length>=8);if(!svg)return {error:'annual chart not found'};const r=svg.getBoundingClientRect(),all=[...svg.querySelectorAll('text.xlab')].filter(e=>/^20[0-9]{2}$/.test(e.textContent.trim())),vis=all.filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>({label:e.textContent,r:e.getBoundingClientRect()})).sort((a,b)=>a.r.left-b.r.left);const overlap=vis.some((a,i)=>i&&a.r.left<vis[i-1].r.right-.5);const clipped=[...svg.querySelectorAll('text.ytick,text.xlab')].filter(e=>getComputedStyle(e).visibility!=='hidden').some(e=>{const b=e.getBoundingClientRect();return b.width&&(b.left<r.left-.8||b.right>r.right+.8||b.top<r.top-.8||b.bottom>r.bottom+.8)});return {all:all.length,visible:vis.map(a=>a.label),overlap,clipped,font:getComputedStyle(all[0]).fontSize,fit:svg.dataset.brzAxisFit}}""")
+        assert fit.get('fit')=='1' and fit['all']>=8 and not fit['overlap'] and not fit['clipped'] and fit['font']=='13px',fit
+        fit_checks[str(width)]=fit
+        candidate.screenshot(path=str(screenshots/('mdic-axis-fit-'+str(width)+'.png')),full_page=False)
     assert not b['errors'],b['errors']
     browser.close()
-report={'passed':True,'data_sha256':a['data'],'screen_parity':a['screens'],'desk_tab_parity':a['tabs'],'spec_hashes':a['specs'],'dynamic_types_tested':tested,'pageerrors':b['errors'],'languages':['pt','en'],'screenshots':sorted(x.name for x in screenshots.glob('*.png')),'limitations':['Automated parity does not substitute for visual review or exhaustive translation audit.']}
+report={'passed':True,'data_sha256':a['data'],'screen_parity':a['screens'],'desk_tab_parity':a['tabs'],'spec_hashes':a['specs'],'dynamic_types_tested':tested,'pageerrors':b['errors'],'languages':['pt','en'],'axis_fit':fit_checks,'screenshots':sorted(x.name for x in screenshots.glob('*.png')),'limitations':['Automated parity does not substitute for visual review or exhaustive translation audit.']}
 (C/'docs/parity-v53.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 m=json.loads((C/'manifest.json').read_text());m['status']='automated_parity_passed_visual_review_pending';m['files']=[{'path':str(f.relative_to(C)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted(C.rglob('*')) if f.is_file() and f.name!='manifest.json'];(C/'manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2))
 print(json.dumps(report,ensure_ascii=False))

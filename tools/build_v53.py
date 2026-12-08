@@ -74,6 +74,7 @@ core=replace_once(core,"  try{ await ensureECharts(); }\n  catch(e){ toast('Sem 
 core=replace_once(core,"  const fsY=big?11:(_T[3]||8.5), fsX=big?11:(_T[4]||8.5);","  const fsY=(_T[3]||13), fsX=(_T[4]||13);")
 core=replace_once(core,"legend:Object.assign({top:0,left:0,","legend:Object.assign({top:0,right:0,")
 # Fallback/reference strokes in charts only, not edit outlines or crosshair overlays.
+core=replace_once(core,"    clone.querySelectorAll('.sel').forEach(el=>el.classList.remove('sel'));","    clone.querySelectorAll('.sel').forEach(el=>el.classList.remove('sel'));\n    const originalMarks=svg.querySelectorAll('text, path, line'), clonedMarks=clone.querySelectorAll('text, path, line');\n    originalMarks.forEach((el,i)=>{const c=clonedMarks[i],s=getComputedStyle(el);if(!c)return;if(el.tagName.toLowerCase()==='text'){c.style.fontSize=s.fontSize;c.style.visibility=s.visibility;}if(el.hasAttribute('stroke-dasharray'))c.style.strokeDasharray=s.strokeDasharray;});")
 write(core_path,core)
 # Read original typography state; change only X/Y sizes, retain all user choices.
 m=re.search(r'data-typo="([^"]*)"',idx)
@@ -98,6 +99,8 @@ html,body,button,input,select,textarea,table.db{font-family:var(--font)!importan
 '''
 write(OUT/'css/99-brz-standard.css',style)
 idx=replace_once(idx,'</head>','<link rel="stylesheet" href="css/02-dinamico-nativo.css" data-brz-module="1">\n<link rel="stylesheet" href="css/99-brz-standard.css" data-brz-module="1">\n</head>')
+write(OUT/'js/charts/axis-fit.js',read(ROOT/'tools/axis-fit.js'))
+idx=replace_once(idx,'</body>','<script src="js/charts/axis-fit.js" data-brz-module="1"></script>\n</body>')
 write(OUT/'index.html',idx)
 # Original already externalized source data must remain bit-for-bit identical.
 for p in (BASE/'data').glob('*'):
