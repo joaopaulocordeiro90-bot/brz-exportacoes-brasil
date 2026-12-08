@@ -1,0 +1,10 @@
+
+.desk-control-btn,.desk-scope button,.mdic-physical-scope button{font:700 11px var(--font);padding:7px 10px;background:#fff;border:1px solid #BDCFDB;border-radius:6px;color:#1A3A5C;cursor:pointer;min-height:32px}
+.desk-control-btn:hover,.desk-scope button:hover,.mdic-physical-scope button:hover{background:#E8F3F1;border-color:#0D9488}
+.desk-scope{background:#F0F6F8;border:1px solid #D5E2E9;border-left:3px solid #0D9488;border-radius:7px;margin:0 0 16px;padding:12px 15px;font:400 11px/1.6 var(--font);color:#334155}
+.desk-scope>b{font-weight:600}.desk-scope details{margin-top:5px}.desk-scope summary{cursor:pointer;color:#1A3A5C}.desk-scope details p{margin:5px 0;font-size:10px}
+.desk-filters select[data-desk-filter="urf"],.desk-filters select[data-desk-filter="country"]{max-width:240px}
+.mdic-physical-scope{width:900px;max-width:96vw;margin:9px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#F0F6F8;border:1px solid #D5E2E9;border-radius:6px;color:#334155;font:400 11px/1.5 var(--font)}
+.mdic-physical-scope button{white-space:nowrap;flex:none;font-size:10px}
+@media(max-width:600px){.mdic-physical-scope{align-items:flex-start;flex-direction:column}.desk-filters select[data-desk-filter="urf"],.desk-filters select[data-desk-filter="country"]{max-width:86vw}}
+

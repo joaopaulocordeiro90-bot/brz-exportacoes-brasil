@@ -1,0 +1,12 @@
+/* BRZ institutional skin: adapted to V52 DOM, not a wholesale CSS replacement. */
+:root{--font:'Arial Nova Cond','Arial Nova Condensed','Arial Narrow',Arial,sans-serif;--cond:var(--font)}
+html,body,button,input,select,textarea,table.db{font-family:var(--font)!important}
+.p-card .cardtools{align-items:flex-end}
+.p-card .lg,.dyn-legend{justify-content:flex-end}
+.ndyn-top{flex-direction:row-reverse}
+.ndyn-leg{justify-content:flex-end;margin-left:auto}
+.p-card .chart svg .ytick,.p-card .chart svg .xlab{font-size:13px;fill:#000}
+.p-card .chart svg path[stroke-dasharray],.p-card .chart svg line[stroke-dasharray]:not([data-ui]){stroke-dasharray:none}
+.p-card .chart svg [data-ui] [stroke-dasharray]{stroke-dasharray:3 3}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr);gap:16px}.p-card{min-width:0}.topnav .brand{flex-shrink:0}.pgrid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:520px){.topnav{gap:6px;padding:0 8px}.topnav .brand b{font-size:12px}.p-card-h{flex-wrap:wrap}.p-card .cardtools{margin-left:auto;max-width:100%}.lg{max-width:100%}.ndyn-top{flex-wrap:wrap}.ndyn-leg{max-width:100%}}

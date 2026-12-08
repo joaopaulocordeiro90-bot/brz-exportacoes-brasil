@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "data_sha256": "528b0024ba18a90184a41741f75d229d19c98a218375c1dc766dbf3724a897ba",
+  "screen_parity": {
+    "scr-exp": {
+      "cards": 17,
+      "svg": 17
+    },
+    "scr-lin": {
+      "cards": 9,
+      "svg": 9
+    },
+    "scr-corn": {
+      "cards": 20,
+      "svg": 20
+    },
+    "scr-mdic": {
+      "cards": 25,
+      "svg": 25
+    },
+    "scr-cg": {
+      "cards": 6,
+      "svg": 6
+    },
+    "scr-base": {
+      "cards": 0,
+      "svg": 0
+    },
+    "scr-desk": {
+      "cards": 10,
+      "svg": 10
+    }
+  },
+  "desk_tab_parity": {
+    "program": {
+      "cards": 10,
+      "svg": 10,
+      "kpi": [
+        "COMMITMENT\n111,800\nMi t\n+3,3% vs 2025 · 04/dez\nEMBARCADO NO ANO\n109,211\nMi t\nRealizado operacional\nNOMEAÇÕES ATIVAS\n2,590\nMi t\n2,3% do commitment\nRITMO DE 28 DIAS\n163\nmil t/d.u.\n06/nov → 04/dez"
+      ]
+    },
+    "commitment": {
+      "cards": 12,
+      "svg": 12,
+      "kpi": [
+        "EMBARCADO ACUMULADO\n109,211\nMi t\nConsolidado operacional · 04/dez/2026\nNOMEADO NO MESMO CORTE\n2,590\nMi t\n04/dez/2026\nCOMPROMETIDO\n111,800\nMi t\n+3,3% vs 2025\nFILA EXPORTADORA ELEGÍVEL\n2,590\nMi t\n04/dez/2026 · Cargonave"
+      ]
+    },
+    "pipeline": {
+      "cards": 8,
+      "svg": 8,
+      "kpi": [
+        "PIPELINE EXPORTADOR\n2,590\nMi t\n42 parcelas de carga\nAGUARDANDO\n2,162\nMi t\n34 escalas\nESPERA DECORRIDA MEDIANA\n11,0\ndias\n16/34 escalas com chegada válida\nDESTINO C/P OU NÃO INFORMADO\n25,6\n%\n0,662 Mi t"
+      ]
+    },
+    "execution": {
+      "cards": 8,
+      "svg": 8,
+      "kpi": [
+        "PIPELINE NO FIM\n2,590\nMi t\n04/dez/2026\nBASE NOMEADA INICIAL\n3,180\nMi t\n53 escalas; TBN excluído\nSAILED OBSERVADO NA BASE\n65,9\n%\nVolume inicial das escalas\nTBN NA POSIÇÃO INICIAL\n0,199\nMi t\nSem vínculo longitudinal"
+      ]
+    },
+    "official": {
+      "cards": 8,
+      "svg": 8,
+      "kpi": [
+        "EMBARCADO OFICIAL\n110,36\nMi t\njan–nov/2026\nVARIAÇÃO ANUAL\n+5,3\n%\n5,57 Mi t de diferença\nPRINCIPAL DESTINO\nChina\n70,0% do período\nCOBERTURA DAS ROTAS\n75,3\n%\nPorto → país incorporado"
+      ]
+    },
+    "corridors": {
+      "cards": 8,
+      "svg": 8,
+      "kpi": [
+        "VOLUME DO RECORTE\n110,362\nMi t\njan–nov/2026\nVARIAÇÃO ANUAL\n5,3\n%\nMesmos meses de 2025\nCORREDORES CONJUNTOS\n689\nUF → URF → país\nPRINCIPAL DESTINO\nChina\n70,0%"
+      ]
+    },
+    "radar": {
+      "cards": 0,
+      "svg": 0,
+      "kpi": []
+    }
+  },
+  "spec_hashes": {
+    "scr-exp": "eeaee33a7017173caa37ee17e2eb38b2658633ec5a3bd9c70861064b3df80a5e",
+    "scr-lin": "ad20860dc40ae9d542af0989b22b03f10e9abf5a989817d11d9b9e8e8dc357a4",
+    "scr-corn": "8bd7b260c363f3fde6767860c1b1941c3959e04c969949fb829b27b2bbf7d7ac",
+    "scr-mdic": "ea2967025b2331ddabe43762b3ea78d9a486e051b3b274216f79dc291d9bbf15",
+    "scr-cg": "fd90240834d513b376e4054b86da300e4776e307f634a125771ba8ebf691170f",
+    "scr-base": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "dynamic_types_tested": {
+    "line": {
+      "id": "e1",
+      "native": true
+    },
+    "bandline": {
+      "id": "e2",
+      "native": false
+    },
+    "bars": {
+      "id": "e3",
+      "native": false
+    },
+    "donutCompare": {
+      "id": "e4",
+      "native": false
+    },
+    "hbars": {
+      "id": "e5",
+      "native": true
+    },
+    "xline": {
+      "id": "e7",
+      "native": true
+    },
+    "wfall": {
+      "id": "e10",
+      "native": false
+    },
+    "tline": {
+      "id": "e15",
+      "native": true
+    },
+    "tstack": {
+      "id": "l2",
+      "native": false
+    },
+    "dumb": {
+      "id": "l3",
+      "native": false
+    },
+    "donut": {
+      "id": "l4",
+      "native": false
+    },
+    "heat": {
+      "id": "l5",
+      "native": false
+    },
+    "tbars": {
+      "id": "l9",
+      "native": true
+    }
+  },
+  "pageerrors": [],
+  "languages": [
+    "pt",
+    "en"
+  ],
+  "screenshots": [
+    "scr-corn-desktop.png",
+    "scr-corn-mobile.png",
+    "scr-desk-desktop.png",
+    "scr-desk-mobile.png",
+    "scr-exp-desktop.png",
+    "scr-exp-mobile.png",
+    "scr-mdic-desktop.png",
+    "scr-mdic-mobile.png",
+    "scr-menu-desktop.png",
+    "scr-menu-mobile.png"
+  ],
+  "limitations": [
+    "Automated parity does not substitute for visual review or exhaustive translation audit."
+  ]
+}

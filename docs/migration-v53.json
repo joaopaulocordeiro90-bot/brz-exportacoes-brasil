@@ -1,0 +1,60 @@
+{
+  "source_version": "V52",
+  "candidate": "V53",
+  "unchanged_data": {
+    "brz-physical-data.js": "510e39fe22aab16f42588e6b63be83bd72bfbf4a5df6e8ad764c021e0bb22158",
+    "corn-program-data.js": "af12dde18ab2edc3869820432f4c507df21db61f6a0bf9a29c8d7e112c54c3e0",
+    "cargonavi-data.js": "93a3d5006f8800da13f987b407bcc52f8d2de3718db90f9291673a9263d735ed"
+  },
+  "extracted_literals": {
+    "MDIC": {
+      "bytes": 474780,
+      "sha256": "6395fe0d17b544d531bff2fa2da95aca0f21885e6ba6b73889c7970b0d3e1f8a",
+      "path": "data/mdic-legacy.js"
+    },
+    "DB": {
+      "bytes": 133004,
+      "sha256": "36b77a89b074b5408313e83d64852f31a7ab8e32af75670d4dae0ec66d693be5",
+      "path": "data/operational-legacy.js"
+    }
+  },
+  "inline_state_sha256": "a5c5e3a223ba707db4ed0db84664b80f3b652e5fc866a7210ef56f0ebd082a39",
+  "reference": {
+    "repository": "joaopaulocordeiro90-bot/brz-exportacoes-usa",
+    "files": [
+      {
+        "path": "js/charts/dyn-native.js",
+        "git_blob_sha": "28ba188b6b965a4a38fa9814fa4add0a28206c45"
+      },
+      {
+        "path": "css/02-e88-dinamico.css",
+        "git_blob_sha": "20dde6579b09c0480644cd8ce096b4a4694e1ad7"
+      },
+      {
+        "path": "js/charts/q-zoom.js",
+        "git_blob_sha": "1b450ca39a4a03c79147158c8a3b2419aef58157"
+      },
+      {
+        "path": "css/04-s31-zoom.css",
+        "git_blob_sha": "8de3c162aae270345f5963af68a70f21dd8d252d"
+      },
+      {
+        "path": "css/01-base.css",
+        "git_blob_sha": "6526aa3df96fb15333ed72496607c3ae83382eee"
+      }
+    ]
+  },
+  "native_types": [
+    "line",
+    "tline",
+    "xline",
+    "hbars",
+    "tbars",
+    "unstacked bars"
+  ],
+  "specialized_charts": "V52 renderer retained",
+  "limitations": [
+    "Axis labels requested at 13 px; visual fit must be checked by screen and viewport",
+    "The shared engine is adapted only for compatible charts; not a claim of identical rendering for all specialized views"
+  ]
+}
