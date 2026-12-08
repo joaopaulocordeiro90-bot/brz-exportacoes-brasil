@@ -1,0 +1,49 @@
+name: Publish BRZ Exportações Brasil
+on:
+  push:
+    branches: [main]
+    paths: [site.zip]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: brz-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and extract site
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib, hashlib, json
+          root = pathlib.Path('public').resolve()
+          with zipfile.ZipFile('site.zip') as z:
+              for item in z.infolist():
+                  target = (root / item.filename).resolve()
+                  if not target.is_relative_to(root):
+                      raise ValueError('Invalid archive path')
+              z.extractall(root)
+          manifest = json.loads((root / 'manifest.json').read_text())
+          for f in manifest['files']:
+              data = (root / f['path']).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == f['sha256'], f['path']
+          assert (root / 'index.html').is_file()
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
