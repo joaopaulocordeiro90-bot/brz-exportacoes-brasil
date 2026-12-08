@@ -1,0 +1,41 @@
+name: V53 - Materializar e auditar
+on:
+  push:
+    branches: [v53-padronizacao]
+    paths: ['tools/**', '.github/workflows/v53-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/build_v53.py
+      - run: pip install playwright
+      - run: |
+          if ! command -v google-chrome && ! command -v chromium; then
+            python -m playwright install --with-deps chromium
+          fi
+      - run: python tools/test_v53.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v53-audit
+          path: |
+            .v53-candidate/docs/
+            v53-screenshots/
+          include-hidden-files: true
+      - name: Commit validated modules to candidate branch
+        if: github.ref == 'refs/heads/v53-padronizacao'
+        run: |
+          cp -a .v53-candidate/. .
+          git add index.html assets css js data docs manifest.json README.md .nojekyll .gitignore
+          git config user.name "BRZ migration"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "V53: materialize modules after parity tests"
+          git push origin HEAD:v53-padronizacao

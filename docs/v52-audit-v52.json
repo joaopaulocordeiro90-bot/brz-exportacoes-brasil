@@ -1,0 +1,383 @@
+{
+  "status": "candidate_offline_browser_passed_not_deployed",
+  "source_cutoffs": {
+    "cargonave": "2026-12-04",
+    "consolidatedPrograms": {
+      "Soja": "2026-12-04",
+      "Milho": "2026-12-04",
+      "Farelo": "2026-12-04",
+      "Óleo": "2026-12-04",
+      "Sorgo": "2026-12-04"
+    },
+    "official": "2026-11",
+    "officialByProduct": {
+      "Soja": "2026-11",
+      "Milho": "2026-11",
+      "Farelo": "2026-11",
+      "Óleo": "2026-11",
+      "Algodão": "2026-11",
+      "Bovino": "2026-11",
+      "DDG": "2026-11",
+      "Trigo": "2026-11",
+      "Açúcar": "2026-11",
+      "Café": "2026-11",
+      "Frango": "2026-10",
+      "Laranja": "2026-11",
+      "Suíno": "2026-11"
+    },
+    "latestCargoUnknownQuantity": 0
+  },
+  "cargonave_new": [
+    {
+      "date": "2026-11-19",
+      "rows": 469,
+      "linked_calls": 422,
+      "active_qty_t": 15113688.34,
+      "unknown_quantity": 1,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-11-23",
+      "rows": 469,
+      "linked_calls": 408,
+      "active_qty_t": 12956067.09,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-11-24",
+      "rows": 490,
+      "linked_calls": 424,
+      "active_qty_t": 13866383.09,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-11-25",
+      "rows": 500,
+      "linked_calls": 436,
+      "active_qty_t": 13915564.09,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-11-26",
+      "rows": 508,
+      "linked_calls": 453,
+      "active_qty_t": 13983153.09,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-11-27",
+      "rows": 527,
+      "linked_calls": 460,
+      "active_qty_t": 14872051.09,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-11-30",
+      "rows": 534,
+      "linked_calls": 463,
+      "active_qty_t": 14202222.85,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-12-01",
+      "rows": 554,
+      "linked_calls": 474,
+      "active_qty_t": 14860043.85,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-12-02",
+      "rows": 294,
+      "linked_calls": 227,
+      "active_qty_t": 14819293.85,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-12-03",
+      "rows": 314,
+      "linked_calls": 250,
+      "active_qty_t": 15296751.85,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    },
+    {
+      "date": "2026-12-04",
+      "rows": 323,
+      "linked_calls": 268,
+      "active_qty_t": 15467852.85,
+      "unknown_quantity": 0,
+      "invalid_dates": 0
+    }
+  ],
+  "lineup_programs": {
+    "Soja": {
+      "new_rows": 10,
+      "through": "2026-12-04",
+      "overlap_differences_retained": [],
+      "last": {
+        "date": "2026-12-04",
+        "month_total": 0.24785,
+        "month_shipped": 0.24785,
+        "nominations": 2.58964,
+        "month_china_total": 0.13963,
+        "month_china": 0.13963,
+        "china_nominations": 1.09243,
+        "china_nom_delta": -0.020890000000000075,
+        "ytd_shipped": 109.21052999999999,
+        "commitment": 111.80017
+      }
+    },
+    "Milho": {
+      "new_rows": 11,
+      "through": "2026-12-04",
+      "overlap_differences_retained": [],
+      "last": {
+        "date": "2026-12-04",
+        "month_total": 0.83913,
+        "month_shipped": 0.87503,
+        "nominations": 7.29762,
+        "month_china_total": 8.33985120510154,
+        "month_china": 0.0,
+        "china_nominations": 0.24925,
+        "ytd_shipped": 32.1571,
+        "commitment": 39.45472
+      }
+    },
+    "Farelo": {
+      "new_rows": 11,
+      "through": "2026-12-04",
+      "overlap_differences_retained": [],
+      "last": {
+        "date": "2026-12-04",
+        "month_total": null,
+        "month_shipped": 0.06604,
+        "nominations": 1.5787,
+        "region_shipped": 0.05614345799999999,
+        "region_nominations": 0.21630000000000002,
+        "ytd_shipped": 22.960240000000002,
+        "commitment": 24.538940000000004,
+        "sourceRow": 678
+      }
+    },
+    "Óleo": {
+      "new_rows": 11,
+      "through": "2026-12-04",
+      "overlap_differences_retained": [],
+      "last": {
+        "date": "2026-12-04",
+        "month_total": null,
+        "month_shipped": 0.0373,
+        "nominations": 0.10618,
+        "region_shipped": 0.0,
+        "region_nominations": 0.08,
+        "ytd_shipped": 1.8887399999999999,
+        "commitment": 1.9949199999999998,
+        "sourceRow": 678
+      }
+    },
+    "Sorgo": {
+      "new_rows": 11,
+      "through": "2026-12-04",
+      "overlap_differences_retained": [
+        "2026-11-03"
+      ],
+      "last": {
+        "date": "2026-12-04",
+        "month_shipped": 0.0,
+        "nominations": 0.1262,
+        "ytd_shipped": 2.8083299999999998,
+        "commitment": 2.9345299999999996,
+        "month_total": null,
+        "sourceRow": 73
+      }
+    }
+  },
+  "official": {
+    "Soja": {
+      "rows": 24384,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 3867029869,
+      "historical_changed_keys": 77,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Milho": {
+      "rows": 23331,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 6908797205,
+      "historical_changed_keys": 74,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Farelo": {
+      "rows": 19188,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 2913577894,
+      "historical_changed_keys": 10,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Óleo": {
+      "rows": 3997,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 134812430,
+      "historical_changed_keys": 5,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Algodão": {
+      "rows": 13750,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 382023563,
+      "historical_changed_keys": 49,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Bovino": {
+      "rows": 112749,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 257106399,
+      "historical_changed_keys": 3,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "DDG": {
+      "rows": 903,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 30319075,
+      "historical_changed_keys": 0,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Trigo": {
+      "rows": 650,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 180000065,
+      "historical_changed_keys": 0,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Açúcar": {
+      "rows": 21305,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 2629649562,
+      "historical_changed_keys": 70,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Café": {
+      "rows": 49242,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 244197515,
+      "historical_changed_keys": 13,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Frango": {
+      "rows": 223752,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [
+        "02071200"
+      ],
+      "new_source_kg_nov": 79166425,
+      "historical_changed_keys": 0,
+      "source_start": 2017,
+      "skipped_nondata_rows": 0,
+      "status": "November incomplete: retained validated October dataset",
+      "retained_cutoff": "2026-10"
+    },
+    "Laranja": {
+      "rows": 8142,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 164262783,
+      "historical_changed_keys": 6,
+      "source_start": 2012,
+      "skipped_nondata_rows": 0
+    },
+    "Suíno": {
+      "rows": 92163,
+      "scope_preserved": true,
+      "missing_legacy_ncm": [],
+      "new_source_kg_nov": 117484484,
+      "historical_changed_keys": 4,
+      "source_start": 2015,
+      "skipped_nondata_rows": 0
+    }
+  },
+  "legacy_mapping_validation": {
+    "Soja": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Milho": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Farelo": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Óleo": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Algodão": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Bovino": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "DDG": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Trigo": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Açúcar": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Café": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Frango": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Laranja": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    },
+    "Suíno": {
+      "historical_mapping_differences_gt_0_3_kt": []
+    }
+  },
+  "original_snapshots": 71,
+  "updated_snapshots": 82,
+  "new_matching_ambiguous": 216,
+  "source_files_not_in_package": true,
+  "known_frango_gap": "November file contains 79.166425 kt and omits 16 NCMs with >1 kt in October; held through October.",
+  "browser": "Offline Chromium execution passed for seven screens, seven desk tabs, four MDIC product filters and PT/EN switch; actual HTTP navigation was blocked by environment administrator.",
+  "github": "GitHub Actions deployment workflow created; site.zip upload and Pages configuration pending",
+  "validation_notes": [
+    "Cargonave 11 new snapshots; existing historical records untouched; link inference remains conservative; POB inferred LDNG, original value preserved.",
+    "MDIC: 12 products through November, Frango held October because November file misses substantial NCMs.",
+    "Lineup: soybean has 10 additional observations, other four programs have 11; exact dates as reported.",
+    "Legacy historical dimensional aggregation compared against original; all products passed tolerance 0.3 kt per annual subgroup.",
+    "November 20 is Brazilian public holiday and no Cargonave report is included; 09/11 remains missing.",
+    "Operational consolidated corn nomination total (7.29762 Mi t) and port-level sum (7.213361 Mi t) differ by 84,259 t; both source series retained, not forced to reconcile.",
+    "Corn source 04/12 month_china_total 8.33985120510154 Mi t is anomalous relative to month_shipped 0.87503; source value retained, not used as current observed shipment to China."
+  ]
+}

@@ -1,0 +1,1 @@
+document.addEventListener('keydown',e=>{const el=e.target.closest('#scr-menu .newscard[role="button"]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click();}});

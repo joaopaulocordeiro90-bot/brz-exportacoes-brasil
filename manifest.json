@@ -1,0 +1,240 @@
+{
+  "base": "BRZ_EXP_SOYBEAN_51.html",
+  "version": "V53",
+  "prepared": "2026-12-07",
+  "source_cutoffs": {
+    "cargonave": "2026-12-04",
+    "consolidatedPrograms": {
+      "Soja": "2026-12-04",
+      "Milho": "2026-12-04",
+      "Farelo": "2026-12-04",
+      "Óleo": "2026-12-04",
+      "Sorgo": "2026-12-04"
+    },
+    "official": "2026-11",
+    "officialByProduct": {
+      "Soja": "2026-11",
+      "Milho": "2026-11",
+      "Farelo": "2026-11",
+      "Óleo": "2026-11",
+      "Algodão": "2026-11",
+      "Bovino": "2026-11",
+      "DDG": "2026-11",
+      "Trigo": "2026-11",
+      "Açúcar": "2026-11",
+      "Café": "2026-11",
+      "Frango": "2026-10",
+      "Laranja": "2026-11",
+      "Suíno": "2026-11"
+    },
+    "latestCargoUnknownQuantity": 0
+  },
+  "status": "automated_parity_passed_visual_review_pending",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 36,
+      "sha256": "1c1ecb35613f47a0156ac18069a8934a685d16ee486725089adc7041063e07f9"
+    },
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "README.md",
+      "bytes": 369,
+      "sha256": "4fc7ba507c16ee3ca7812be979be58ab2ee1ecf16b509e03235f108cfcf5c7ca"
+    },
+    {
+      "path": "assets/images/card-base.jpg",
+      "bytes": 161004,
+      "sha256": "5ae6d187c5c2dc02be42244607c8d3b09d590b0a6c8766caaf4ba6cbd83ec91b"
+    },
+    {
+      "path": "assets/images/card-indicadores.svg",
+      "bytes": 5818,
+      "sha256": "579da111d489e7371c8a466bce09968fd6dab8fff77c353b15bd9b544c3357c8"
+    },
+    {
+      "path": "assets/images/card-milho.jpg",
+      "bytes": 159589,
+      "sha256": "943d9cecabbbd53c3344616c40971474688b3a64231130e380f0e826d0fa4e48"
+    },
+    {
+      "path": "assets/images/card-portos.jpg",
+      "bytes": 59826,
+      "sha256": "61eeb5a2e4abac5a64a07218018e8048686a41d72e599b2cbd4e27c2d129f8c8"
+    },
+    {
+      "path": "assets/images/card-safras.jpg",
+      "bytes": 122308,
+      "sha256": "f3777532eb858b658b04c59b3714b10cb52ef7ae90c45b2a3ecf1270e78f9d4e"
+    },
+    {
+      "path": "assets/images/card-soja.jpg",
+      "bytes": 85948,
+      "sha256": "d2e190e57cae27303f9058e70fa603f13499c85e1f8c89e001c107b6cf232781"
+    },
+    {
+      "path": "css/01-base.css",
+      "bytes": 36806,
+      "sha256": "731c22709e6b12abca74e1300534dce31d117009cdd5441a94acdc8a25a89ff4"
+    },
+    {
+      "path": "css/02-dinamico-nativo.css",
+      "bytes": 2694,
+      "sha256": "adc15b0d89a1928420fb1d0747be8146dfcee54372197239d7ede624f1bb9f70"
+    },
+    {
+      "path": "css/100-institutional-shell.css",
+      "bytes": 7837,
+      "sha256": "787ab884aa4a226a4a2714a2f52076b7614c834a043edbbf723e560354afd781"
+    },
+    {
+      "path": "css/99-brz-standard.css",
+      "bytes": 1135,
+      "sha256": "86be702a823ab88858c545dc3317c51ae11a81bede04ad79c0db9b8a3a4631e8"
+    },
+    {
+      "path": "css/brz-desk-style.css",
+      "bytes": 9801,
+      "sha256": "fd278b35d3789d21227ee801e947dd2120d58aec81361465d8f47431ad61898d"
+    },
+    {
+      "path": "css/brz-gate.css",
+      "bytes": 3341,
+      "sha256": "d8d36562b4d24d5aacf4172cb79fca63b0dc06218c271f57e721f498b54b21d2"
+    },
+    {
+      "path": "css/brz-physical-style.css",
+      "bytes": 1334,
+      "sha256": "482cf31885572e909b04bd4a2d1da2eca117f24483063e0bba2db56728fb1b8a"
+    },
+    {
+      "path": "css/brz-programs-style.css",
+      "bytes": 435,
+      "sha256": "3a7d621fb728751c903f033467b92141b396816eda501c2ce848d591cf694509"
+    },
+    {
+      "path": "data/brz-physical-data.js",
+      "bytes": 11776313,
+      "sha256": "510e39fe22aab16f42588e6b63be83bd72bfbf4a5df6e8ad764c021e0bb22158"
+    },
+    {
+      "path": "data/cargonavi-data.js",
+      "bytes": 29806,
+      "sha256": "93a3d5006f8800da13f987b407bcc52f8d2de3718db90f9291673a9263d735ed"
+    },
+    {
+      "path": "data/corn-program-data.js",
+      "bytes": 175214,
+      "sha256": "af12dde18ab2edc3869820432f4c507df21db61f6a0bf9a29c8d7e112c54c3e0"
+    },
+    {
+      "path": "data/mdic-legacy.js",
+      "bytes": 474781,
+      "sha256": "8312dd01ea9f386200f483e18cd5f98326ddfd8cbd772b9f93cadd397299dc8b"
+    },
+    {
+      "path": "data/operational-legacy.js",
+      "bytes": 133005,
+      "sha256": "ecbd7cb7bb794c61869a5b66c9054b53c957005a27e1b0b21fae434ce0ab5b50"
+    },
+    {
+      "path": "docs/migration-v53.json",
+      "bytes": 1940,
+      "sha256": "0723a5093250a68d847cd3ed11b0c3fd6e8e2ad93f001ee0afec258c4c638e00"
+    },
+    {
+      "path": "docs/parity-v53.json",
+      "bytes": 9416,
+      "sha256": "69551cc039ac7b3e6e3ebf8a44367450a3598dbdd18904056cb03f46b64403c9"
+    },
+    {
+      "path": "docs/v52-audit-browser.json",
+      "bytes": 3610,
+      "sha256": "cbaeec12e08d34218de0a549941cef8f32508683b64011538bdbfbc7d0d3d023"
+    },
+    {
+      "path": "docs/v52-audit-v52.json",
+      "bytes": 10863,
+      "sha256": "d0ba137ec945fb16b7e0d88089785e1db69f78ade870dd5839848fcfd07042c9"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1279741,
+      "sha256": "09926e867a5ef41f8eea8fde143c3be158d13a3b0b1c5b76d380e2bb23dd067d"
+    },
+    {
+      "path": "js/charts/axis-fit.js",
+      "bytes": 3912,
+      "sha256": "3d7bbe06586c8ad3a7b1456af283b383b06b08d2dcb386bac46c4a82a8061c31"
+    },
+    {
+      "path": "js/charts/brz-desk-svg.js",
+      "bytes": 14001,
+      "sha256": "a9bb17632ff912fe0056f6e26b97112a997f049433873883f09570311f5904e2"
+    },
+    {
+      "path": "js/charts/dyn-native.js",
+      "bytes": 39376,
+      "sha256": "5660b37a8072db716fee4c9eb956a2a44bc53517102158412d19492649dc74a4"
+    },
+    {
+      "path": "js/core/brz-core.js",
+      "bytes": 141138,
+      "sha256": "7d035e84e0c911c8a5daab91dbfea6291f3df460d8a580aff740b4e8065f732d"
+    },
+    {
+      "path": "js/core/brz-i18n.js",
+      "bytes": 47389,
+      "sha256": "4dad3c5e44a1a1642a676eb2c9d59453f3b9415a01048cc53d2f33a8e2f2c914"
+    },
+    {
+      "path": "js/core/gate-handler.js",
+      "bytes": 3513,
+      "sha256": "eab4dd0773500a14a855ee5f8e56e869e6e157ce2fc4bca41c827bca0e1d5fbf"
+    },
+    {
+      "path": "js/core/home-accessibility.js",
+      "bytes": 177,
+      "sha256": "f86ec8e5e094b8c2c48faf9f5cf08472ecb19f49d67f2013b1ca4682a3882e3e"
+    },
+    {
+      "path": "js/modules/brz-desk-model.js",
+      "bytes": 35077,
+      "sha256": "a99fd81fa9e842cacd551a182b4d4b96a835c3a9f863d389c168bfbed2d13155"
+    },
+    {
+      "path": "js/modules/brz-desk-ui.js",
+      "bytes": 37454,
+      "sha256": "fdc7e6ec5792d8d0d4bfa5af08d396eb3592c273eb7aff4adb9319b847b686e3"
+    },
+    {
+      "path": "js/modules/brz-physical-loader.js",
+      "bytes": 4431,
+      "sha256": "183bdaaf34f9ddd9e340e5de7e607e2cfc4c9a7abfff104e5be2cecfe857193e"
+    },
+    {
+      "path": "js/modules/brz-physical-model.js",
+      "bytes": 28355,
+      "sha256": "c27722c6dd72b58a9d5f26d9ff842399381b6b0aefe2a3f58aca993a26f338ff"
+    },
+    {
+      "path": "js/modules/brz-programs-model.js",
+      "bytes": 26617,
+      "sha256": "55e66cafabd9ce1442d114e233946ab7ed260cc9f656928aadcafa5534e10020"
+    },
+    {
+      "path": "js/modules/cargonavi-dashboard.js",
+      "bytes": 75883,
+      "sha256": "c3c44cee8037f487b1465c4bf278982be066ff1dfc39aa1bb970fc561e6c048b"
+    },
+    {
+      "path": "js/modules/corn-entry-background.js",
+      "bytes": 241,
+      "sha256": "8019df2bc307578cbbb39c9402b84ccbc2ea42085af0fc7855e26bdc3199b79b"
+    }
+  ]
+}

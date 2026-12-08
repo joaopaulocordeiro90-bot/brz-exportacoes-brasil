@@ -1,0 +1,48 @@
+{
+  "repository": "joaopaulocordeiro90-bot/brz-exportacoes-usa",
+  "commit": "eee5ded2db30f96aab6393742ea8465f8e7da7d5",
+  "reference": [
+    {
+      "path": "index.html",
+      "sha": "0bae93c7e586901d0858ddabb5affe0d4dbda58c"
+    },
+    {
+      "path": "css/brz-gate.css",
+      "sha": "051315115168499485b2f27bccd69a4a6d1a36d5"
+    },
+    {
+      "path": "js/core/gate-handler.js",
+      "sha": "b0261c0cae32620b48ddd9f8fdcf4dbbf2d17715"
+    },
+    {
+      "path": "css/01-base.css",
+      "sha": "6526aa3df96fb15333ed72496607c3ae83382eee"
+    },
+    {
+      "path": "css/06-e88-home.css",
+      "sha": "014aced56d1cab094d35c2d474734d9faa71ff57"
+    },
+    {
+      "path": "js/charts/fit.js",
+      "sha": "d6055469dfeff8885d5987b691f3485d3850a436"
+    }
+  ],
+  "assets": [
+    {
+      "name": "card-base.jpg",
+      "sha": "db03dcac88ab77d07ca131e6f7e62fcd58bb55b4"
+    },
+    {
+      "name": "card-milho.jpg",
+      "sha": "8a5edc1c556045f146ef304cd5f74e41f26fe399"
+    },
+    {
+      "name": "card-soja.jpg",
+      "sha": "04d39f16e5ceb17fb1a768faf5c4262d18e4392e"
+    },
+    {
+      "name": "card-vendas.jpg",
+      "sha": "6480db7df9d0eec6e260cc5680a212bd20d2bad8"
+    }
+  ]
+}

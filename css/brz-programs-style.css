@@ -1,0 +1,5 @@
+
+.programs-entry{background:#164252!important;border-top-color:#C4AD72!important}
+.desk-filters input[data-desk-target]{min-height:34px;max-width:160px;padding:6px 9px;border:1px solid #D3DDE5;border-radius:5px;font:inherit;color:#122C46;background:#fff}
+.desk-scope details{margin-top:12px}.desk-scope .desk-radar{margin-top:12px;max-width:100%;overflow:auto}
+.desk-scope .desk-radar td,.desk-scope .desk-radar th{white-space:nowrap}

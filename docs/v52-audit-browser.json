@@ -1,0 +1,94 @@
+{
+  "tests": [
+    {
+      "screen": "scr-exp",
+      "text": "← menu\nExportações Brasileiras de Soja\nPosição 04/dez/2026\nPosição operacional: 04/12/2026\nSECEX/MDIC: jan–nov/2026\nComm",
+      "cards": 17,
+      "svg": 17
+    },
+    {
+      "screen": "scr-lin",
+      "text": "← menu\nLine-up por Portos — evolução das nomeações\nLineup total\nEm Mi t - semanal, abr/23 a dez/26\nsemanal\nmédia 13 sem\n",
+      "cards": 9,
+      "svg": 9
+    },
+    {
+      "screen": "scr-corn",
+      "text": "← menu\nPrograma de Exportação de Milho\nPosição 04/dez/2026\nPosição operacional: 04/12/2026\nSECEX/MDIC: jan–nov/2026\nComm",
+      "cards": 20,
+      "svg": 20
+    },
+    {
+      "screen": "scr-mdic",
+      "text": "← menu\nExportações MDIC — UF · Porto · País\nSoja\nMilho\nFarelo\nÓleo bruto\nAlgodão\nBovino\nResíduos de milho\nTrigo\nAçúcar\nC",
+      "cards": 25,
+      "svg": 25
+    },
+    {
+      "screen": "scr-cg",
+      "text": "← menu\nLine-up Cargonavi — Inteligência de fluxo marítimo\n\nFotografia operacional do arquivo diário anexado\n\nPosição 04/",
+      "cards": 6,
+      "svg": 6
+    },
+    {
+      "screen": "scr-base",
+      "text": "Base de Dados — Exportações da Soja\nBase de Dados — Line-up por Portos\n+ Adicionar linha\n+ Adicionar coluna\n⬇ Exportar E",
+      "cards": 0,
+      "svg": 0
+    },
+    {
+      "screen": "scr-desk",
+      "text": "AGRINVEST COMMODITIES / BRZ\nMesa de Análise de Exportação\n\nPrograma, execução e corredores de escoamento. O que mudou, o",
+      "cards": 10,
+      "svg": 10
+    },
+    {
+      "deskTab": "program",
+      "cards": 10,
+      "svg": 10,
+      "text": "COMMITMENT\n111,800\nMi t\n+3,3% vs 2025 · 04/dez\nEMBARCADO NO ANO\n109,211\nMi t\nRealizado operacional\nNOMEAÇÕES ATIVAS\n2,590\nMi t\n2,3% do commitment\nRITMO DE 28 DI"
+    },
+    {
+      "deskTab": "commitment",
+      "cards": 12,
+      "svg": 12,
+      "text": "EMBARCADO ACUMULADO\n109,211\nMi t\nConsolidado operacional · 04/dez/2026\nNOMEADO NO MESMO CORTE\n2,590\nMi t\n04/dez/2026\nCOMPROMETIDO\n111,800\nMi t\n+3,3% vs 2025\nFIL"
+    },
+    {
+      "deskTab": "pipeline",
+      "cards": 8,
+      "svg": 8,
+      "text": "PIPELINE EXPORTADOR\n2,590\nMi t\n42 parcelas de carga\nAGUARDANDO\n2,162\nMi t\n34 escalas\nESPERA DECORRIDA MEDIANA\n11,0\ndias\n16/34 escalas com chegada válida\nDESTINO"
+    },
+    {
+      "deskTab": "execution",
+      "cards": 8,
+      "svg": 8,
+      "text": "PIPELINE NO FIM\n2,590\nMi t\n04/dez/2026\nBASE NOMEADA INICIAL\n3,180\nMi t\n53 escalas; TBN excluído\nSAILED OBSERVADO NA BASE\n65,9\n%\nVolume inicial das escalas\nTBN N"
+    },
+    {
+      "deskTab": "official",
+      "cards": 8,
+      "svg": 8,
+      "text": "EMBARCADO OFICIAL\n110,36\nMi t\njan–nov/2026\nVARIAÇÃO ANUAL\n+5,3\n%\n5,57 Mi t de diferença\nPRINCIPAL DESTINO\nChina\n70,0% do período\nCOBERTURA DAS ROTAS\n75,3\n%\nPort"
+    },
+    {
+      "deskTab": "corridors",
+      "cards": 8,
+      "svg": 8,
+      "text": "VOLUME DO RECORTE\n110,362\nMi t\njan–nov/2026\nVARIAÇÃO ANUAL\n5,3\n%\nMesmos meses de 2025\nCORREDORES CONJUNTOS\n689\nUF → URF → país\nPRINCIPAL DESTINO\nChina\n70,0%\nCOB"
+    },
+    {
+      "deskTab": "radar",
+      "cards": 0,
+      "svg": 0,
+      "text": "Produto\tYTD · Mi t ↓\tYTD a/a\tΔ YTD · Mi t\tMês · Mi t\tMês a/a\tChina %\tRotas detalhadas %\nSoja\t110,362\t+5,3%\t+5,567\t3,867\t-7,9%\t70,0\t75,3\nMilho\t32,230\t-7,4%\t-2,59"
+    },
+    {
+      "language": "en"
+    }
+  ],
+  "pageerrors": [],
+  "console_warnings": [],
+  "passed": true
+}
