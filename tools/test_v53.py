@@ -91,7 +91,11 @@ with sync_playwright() as p:
     candidate.keyboard.press('Enter')
     assert candidate.locator('#scr-base').evaluate("(e)=>e.classList.contains('on')")
     candidate.evaluate('()=>show("scr-menu")')
-    gate_checks={'visible_before_login':True,'invalid_rejected':True,'show_hide_password':True,'synthetic_credential_verified':True,'session_restore':True,'home_cards':8,'keyboard_entry':True,'production_password':'same USA verifier; plaintext not tested','security':'local interface gate, not protection of public files'}
+    navfit=candidate.locator('#topmenu').evaluate("(e)=>({width:e.clientWidth,scroll:e.scrollWidth})")
+    assert navfit['scroll']<=navfit['width']+2,navfit
+    assert 'card-indicadores.svg' in candidate.locator('#scr-menu [data-go="scr-desk"]').get_attribute('style')
+    assert 'card-safras.jpg' in candidate.locator('#scr-menu [data-programs-open]').get_attribute('style')
+    gate_checks={'visible_before_login':True,'invalid_rejected':True,'show_hide_password':True,'synthetic_credential_verified':True,'session_restore':True,'home_cards':8,'keyboard_entry':True,'desktop_nav':navfit,'home_art':'Safras institutional imagery; no US flag','production_password':'same USA verifier; plaintext not tested','security':'local interface gate, not protection of public files'}
 
     assert not a['errors'],a['errors']
     assert not b['errors'],b['errors']

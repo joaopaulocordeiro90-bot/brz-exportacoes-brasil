@@ -15,8 +15,16 @@
       "sha": "04d39f16e5ceb17fb1a768faf5c4262d18e4392e"
     },
     {
-      "name": "card-vendas.jpg",
-      "sha": "6480db7df9d0eec6e260cc5680a212bd20d2bad8"
+      "name": "card-safras.jpg",
+      "sha": "90402af134a83f9dcad7350c3941cccca2c7e401",
+      "repository": "joaopaulocordeiro90-bot/brz-safras",
+      "commit": "9c9535675860308ddc103b189f47b5146e1b9138"
+    },
+    {
+      "name": "card-indicadores.svg",
+      "sha": "5307f96b9244329bc14e2891d43f106c9e7369d6",
+      "repository": "joaopaulocordeiro90-bot/brz-safras",
+      "commit": "9c9535675860308ddc103b189f47b5146e1b9138"
     }
   ]
 }

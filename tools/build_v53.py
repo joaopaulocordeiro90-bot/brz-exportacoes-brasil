@@ -127,7 +127,7 @@ import urllib.request, base64
 asset_spec=json.loads(read(ROOT/'tools/reference-usa/assets.json'))
 for f in asset_spec['files']:
     path='assets/images/'+f['name']
-    url='https://raw.githubusercontent.com/'+asset_spec['repository']+'/'+asset_spec['commit']+'/'+path
+    url='https://raw.githubusercontent.com/'+f.get('repository',asset_spec['repository'])+'/'+f.get('commit',asset_spec['commit'])+'/'+path
     req=urllib.request.Request(url,headers={'User-Agent':'BRZ-migration/1.0'})
     with urllib.request.urlopen(req,timeout=30) as response: raw=response.read()
     assert hashlib.sha1(('blob '+str(len(raw))+'\0').encode()+raw).hexdigest()==f['sha'],path
@@ -144,8 +144,8 @@ portpath='assets/images/card-portos.'+suffix
 (OUT/portpath).write_bytes(base64.b64decode(encoded))
 # Same card shell as USA and Safras; keep all seven destinations and add their standard Base card.
 homecards=[
- ('data-programs-open="Sorgo" data-desk-owned="1"','assets/images/card-soja.jpg','Programas por produto','Embarcado, nomeado e comprometido · cobertura por produto · Equipe Agrinvest','data-programs-title','data-programs-sub','gen'),
- ('data-go="scr-desk" data-desk-owned="1"','assets/images/card-vendas.jpg','Mesa de Análise','Programa · ritmo · pipeline · fluxos oficiais · Equipe Agrinvest','data-desk-title','data-desk-entry-sub','gen'),
+ ('data-programs-open="Sorgo" data-desk-owned="1"','assets/images/card-safras.jpg','Programas por produto','Embarcado, nomeado e comprometido · cobertura por produto · Equipe Agrinvest','data-programs-title','data-programs-sub','gen'),
+ ('data-go="scr-desk" data-desk-owned="1"','assets/images/card-indicadores.svg','Mesa de Análise','Programa · ritmo · pipeline · fluxos oficiais · Equipe Agrinvest','data-desk-title','data-desk-entry-sub','gen'),
  ('data-go="scr-exp"','assets/images/card-soja.jpg','Exportações Brasileiras de Soja','Análise de exportações · Equipe Agrinvest','','',''),
  ('data-go="scr-corn"','assets/images/card-milho.jpg','Programa de Exportação de Milho','Commitment · embarques · nomeações · portos · Equipe Agrinvest','','',''),
  ('data-go="scr-lin"',portpath,'Line-up por Portos','Nomeações por porto · Equipe Agrinvest','','',''),
@@ -158,7 +158,7 @@ for attrs,img,title,sub,ta,sa,cls in homecards:
 h.append('</div></div>\n')
 idx=idx[:start]+'\n'.join(h)+idx[end:]
 # Preserve offline standalone export: do not retain the cloud gate, and inline photo assets.
-idx=replace_once(idx,' const copy=document.documentElement.cloneNode(true);',' const copy=document.documentElement.cloneNode(true);\n copy.querySelectorAll("[data-brz-cloud]").forEach(el=>el.remove());copy.classList.remove("brz-access-granted");\n copy.querySelectorAll("#scr-menu .newscard").forEach(el=>{const m=el.style.backgroundImage.match(/url\\(["\\\']?(assets\\/images\\/[^"\\\')]+)["\\\']?\\)/);if(!m)return;const x=new XMLHttpRequest();x.open("GET",m[1],false);x.overrideMimeType("text/plain; charset=x-user-defined");x.send();if(x.status!==200&&x.status!==0)throw Error("Falha ao incorporar "+m[1]);const bytes=Array.from(x.responseText,c=>String.fromCharCode(c.charCodeAt(0)&255)).join("");el.style.backgroundImage="url(data:image/"+(m[1].endsWith(".png")?"png":"jpeg")+";base64,"+btoa(bytes)+")";});')
+idx=replace_once(idx,' const copy=document.documentElement.cloneNode(true);',' const copy=document.documentElement.cloneNode(true);\n copy.querySelectorAll("[data-brz-cloud]").forEach(el=>el.remove());copy.classList.remove("brz-access-granted");\n copy.querySelectorAll("#scr-menu .newscard").forEach(el=>{const m=el.style.backgroundImage.match(/url\\(["\\\']?(assets\\/images\\/[^"\\\')]+)["\\\']?\\)/);if(!m)return;const x=new XMLHttpRequest();x.open("GET",m[1],false);x.overrideMimeType("text/plain; charset=x-user-defined");x.send();if(x.status!==200&&x.status!==0)throw Error("Falha ao incorporar "+m[1]);const bytes=Array.from(x.responseText,c=>String.fromCharCode(c.charCodeAt(0)&255)).join("");el.style.backgroundImage="url(data:image/"+(m[1].endsWith(".svg")?"svg+xml":m[1].endsWith(".png")?"png":"jpeg")+";base64,"+btoa(bytes)+")";});')
 # Standard keyboard entry navigation, leaving existing event delegation intact.
 write(OUT/'js/core/home-accessibility.js',"""document.addEventListener('keydown',e=>{const el=e.target.closest('#scr-menu .newscard[role="button"]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click();}});""")
 idx=replace_once(idx,'</body>','<script src="js/core/home-accessibility.js" data-brz-module="1"></script>\n</body>')
