@@ -73,3 +73,7 @@ body{background:#FFFAFA}
 .opt-card .b-save{background:var(--teal);color:white}
 .opt-card .b-exp{background:var(--navy);color:white}
 @media(max-width:760px){.topnav{gap:8px;padding-left:10px;padding-right:10px}.topnav .brand span,.topnav .hint{display:none}#gear{padding:5px 7px}.lang-switch{gap:3px;padding-left:3px;padding-right:3px}.lang-switch button{width:41px}.grid2,.pgrid{grid-template-columns:1fr;width:96vw;gap:14px}.pgrid{padding:0;margin:16px auto}.p-card{height:278px}#scr-menu .newscard{height:250px}#scr-menu .newscard.wide{height:220px}}
+
+/* Keep the full desktop menu visible before the data-cut label. */
+@media(max-width:1600px){.topnav .hint{display:none}}
+@media(min-width:1000px) and (max-width:1250px){.topnav{gap:10px;padding:0 12px}.topmenu button{padding:7px 8px}}

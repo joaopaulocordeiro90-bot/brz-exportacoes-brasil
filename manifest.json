@@ -52,6 +52,11 @@
       "sha256": "5ae6d187c5c2dc02be42244607c8d3b09d590b0a6c8766caaf4ba6cbd83ec91b"
     },
     {
+      "path": "assets/images/card-indicadores.svg",
+      "bytes": 5818,
+      "sha256": "579da111d489e7371c8a466bce09968fd6dab8fff77c353b15bd9b544c3357c8"
+    },
+    {
       "path": "assets/images/card-milho.jpg",
       "bytes": 159589,
       "sha256": "943d9cecabbbd53c3344616c40971474688b3a64231130e380f0e826d0fa4e48"
@@ -62,14 +67,14 @@
       "sha256": "61eeb5a2e4abac5a64a07218018e8048686a41d72e599b2cbd4e27c2d129f8c8"
     },
     {
+      "path": "assets/images/card-safras.jpg",
+      "bytes": 122308,
+      "sha256": "f3777532eb858b658b04c59b3714b10cb52ef7ae90c45b2a3ecf1270e78f9d4e"
+    },
+    {
       "path": "assets/images/card-soja.jpg",
       "bytes": 85948,
       "sha256": "d2e190e57cae27303f9058e70fa603f13499c85e1f8c89e001c107b6cf232781"
-    },
-    {
-      "path": "assets/images/card-vendas.jpg",
-      "bytes": 106542,
-      "sha256": "0fc7f9343ac1245eae75185f358699ad633a38b1b72d78503c71b8a751aeb662"
     },
     {
       "path": "css/01-base.css",
@@ -83,8 +88,8 @@
     },
     {
       "path": "css/100-institutional-shell.css",
-      "bytes": 7600,
-      "sha256": "ac6777b5dfced0d52489cfd3c843c18597cc8092d17c5ecee16ae7de3251abf2"
+      "bytes": 7837,
+      "sha256": "787ab884aa4a226a4a2714a2f52076b7614c834a043edbbf723e560354afd781"
     },
     {
       "path": "css/99-brz-standard.css",
@@ -143,8 +148,8 @@
     },
     {
       "path": "docs/parity-v53.json",
-      "bytes": 9286,
-      "sha256": "d1fa80d45f4453d18deca5fe647fde4f1cacfc802d86b1690f631641f923c269"
+      "bytes": 9416,
+      "sha256": "69551cc039ac7b3e6e3ebf8a44367450a3598dbdd18904056cb03f46b64403c9"
     },
     {
       "path": "docs/v52-audit-browser.json",
@@ -158,8 +163,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 1279702,
-      "sha256": "00c41f067e641a77c01e89116be1e52b19c678926b8f4cacc81e89edfc370b42"
+      "bytes": 1279741,
+      "sha256": "09926e867a5ef41f8eea8fde143c3be158d13a3b0b1c5b76d380e2bb23dd067d"
     },
     {
       "path": "js/charts/axis-fit.js",

@@ -191,6 +191,11 @@
     "session_restore": true,
     "home_cards": 8,
     "keyboard_entry": true,
+    "desktop_nav": {
+      "width": 1025,
+      "scroll": 1025
+    },
+    "home_art": "Safras institutional imagery; no US flag",
     "production_password": "same USA verifier; plaintext not tested",
     "security": "local interface gate, not protection of public files"
   },
