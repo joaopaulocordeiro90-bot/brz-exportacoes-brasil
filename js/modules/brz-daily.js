@@ -90,7 +90,7 @@ function transitions(p,cutoff){
 }
 function pace(p,asof,port=''){
  const s=latest(asof||cut)||snapshots[0],d=s.snapshotDate,all=op(p),a=last(all,d),tr=transitions(p,d),ns=[7,14,30],unitDay=t('mil t/dia','kt/day'),windows=ns.map(n=>{const b=a?near(all,add(a.date,-n)):null,s0=near(snapshots,add(d,-n),'snapshotDate'),validOp=a&&b&&year(a.date)===year(b.date)&&days(b.date,a.date)>0,observed=s0?tr.events.filter(e=>e.date>s0.snapshotDate&&e.date<=d&&(!port||e.port===port)):null;
-  const total=observed?sum(observed.map(e=>e.volume)):null,elapsed=s0?days(s0.snapshotDate,d):null,opRate=validOp?rate(a.ytd_shipped,b.ytd_shipped,days(b.date,a.date))*1000:null,proxy=elapsed>0?total*1000/elapsed:null;
+  const total=observed?sum(observed.map(e=>e.volume)):null,elapsed=s0?days(s0.snapshotDate,d):null,opRate=validOp&&finite(a.ytd_shipped)&&finite(b.ytd_shipped)?rate(a.ytd_shipped,b.ytd_shipped,days(b.date,a.date))*1000:null,proxy=elapsed>0?total*1000/elapsed:null;
   return {n,operationalStart:b?.date,operationalEnd:a?.date,observedStart:s0?.snapshotDate,observedEnd:d,operationalRate:!port&&finite(opRate)?opRate:null,observedRate:proxy,observedVolume:total,observedDays:elapsed,observations:observed?.length??null};});
  const last7=windows[0],curr=stock(p,s,port),monthCurrent=vol(curr.filter(r=>BRZIntelligence.bucket(r,d)===1)),daysLeft=days(d,monthEnd(d))+1,required=daysLeft>0?monthCurrent*1000/daysLeft:null;
  const cutoff=last7.observedStart,ev=tr.events.filter(e=>cutoff&&e.date>cutoff&&(!port||e.port===port)),pp=new Map();for(const e of ev)pp.set(e.port,(pp.get(e.port)||0)+e.volume);const portTop=[...pp].sort((a,b)=>b[1]-a[1]).slice(0,8);
