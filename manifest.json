@@ -248,8 +248,8 @@
     },
     {
       "path": "js/modules/brz-daily.js",
-      "bytes": 22448,
-      "sha256": "ed826ef2a95a1aff1e1a639e40920a2423a3458789237182ef04dbaf454dfbba"
+      "bytes": 22494,
+      "sha256": "1ff787f9d1e71ffac92d3975de1459594ed06d398fe2b163fd15153d3aa7e927"
     },
     {
       "path": "js/modules/brz-desk-model.js",
