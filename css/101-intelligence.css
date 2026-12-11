@@ -23,3 +23,20 @@
 @media(min-width:1200px){.desk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1000px){.desk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.desk-grid,[data-v54-tab="overview"] .desk-grid,[data-v54-tab="arcs"] .desk-grid,[data-v54-tab="schedule"] .desk-grid{grid-template-columns:1fr}.desk-shell{width:96vw}.desk-screen .p-card.v54-card{height:286px}.desk-card.v54-card .cardtools{max-width:49%}}
+
+/* Publishing contract: original program card 438 × 286, independent from the dashboard width. */
+.desk-screen .p-card.v54-card{width:100%;max-width:438px;justify-self:center;height:286px}
+.desk-card.v54-card .p-card-h{display:flex;gap:8px;min-height:0;align-items:flex-start}
+.desk-card.v54-card .v54-card-heading{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.desk-card.v54-card .cardtools{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;justify-content:flex-start;max-width:44%;gap:3px;margin:0;border:0;padding:0}
+.desk-card.v54-card .lg{display:flex;flex:0 0 auto;min-height:0;max-width:100%;justify-content:flex-end;gap:4px 7px}
+.desk-card.v54-card .lg span b{font:600 9px var(--cond);color:#000}
+.desk-card.v54-card .pal{flex-wrap:wrap;justify-content:flex-end}
+.desk-card.v54-card .foot{display:flex!important;border:0;padding-top:2px;margin-top:3px;min-height:12px;color:#475569}
+.desk-card.v54-card .foot span{display:inline!important;max-width:85%;white-space:normal}
+.desk-card.v54-card .chart svg .ytick,.desk-card.v54-card .chart svg .xlab{fill:#000!important}
+.desk-card.v54-card .chart svg .val{fill:#1A3A5C!important}
+[data-v54-tab="overview"] .desk-grid,[data-v54-tab="arcs"] .desk-grid,[data-v54-tab="schedule"] .desk-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,438px),1fr))}
+@media(min-width:1200px) and (max-width:1699px){.desk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1700px){.desk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.desk-grid,[data-v54-tab="overview"] .desk-grid,[data-v54-tab="arcs"] .desk-grid,[data-v54-tab="schedule"] .desk-grid{grid-template-columns:1fr}}

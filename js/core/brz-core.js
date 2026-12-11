@@ -719,6 +719,23 @@ function fontOf(el){
 function drawTextEl(ctx,el,rc,k){
   if(!el) return;
   const r=el.getBoundingClientRect(); if(r.width===0) return;
+  if(el.closest('.v54-card')){
+    const f=fontOf(el),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),lines=[];
+    let node;
+    while(node=walker.nextNode()){
+      const range=document.createRange();
+      for(let i=0;i<node.length;i++){
+        range.setStart(node,i);range.setEnd(node,i+1);
+        const b=range.getBoundingClientRect();if(!b.width||!b.height)continue;
+        let line=lines.find(x=>Math.abs(x.top-b.top)<1);
+        if(!line){line={top:b.top,left:b.left,height:b.height,text:''};lines.push(line);}
+        line.text+=node.textContent[i];line.left=Math.min(line.left,b.left);
+      }
+    }
+    ctx.save();ctx.scale(k,k);ctx.font=f.font;ctx.fillStyle=f.color;ctx.textBaseline='alphabetic';
+    lines.sort((a,b)=>a.top-b.top).forEach(l=>ctx.fillText(l.text,l.left-rc.left,l.top-rc.top+l.height*.81));
+    ctx.restore();return;
+  }
   const f=fontOf(el);
   ctx.save(); ctx.scale(k,k);
   ctx.font=f.font; ctx.fillStyle=f.color; ctx.textBaseline='alphabetic';

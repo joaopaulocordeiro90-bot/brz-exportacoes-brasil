@@ -33,6 +33,11 @@ with sync_playwright() as p:
  card=page.locator('.desk-grid .p-card.v54-card').first
  assert card.locator('svg use[href="#brzlogo"]').count()==1
  rect=card.bounding_box()
+ assert abs(rect['width']-438)<2 and abs(rect['height']-286)<2,rect
+ geom=card.evaluate("""c=>{const a=c.querySelector('.v54-card-heading').getBoundingClientRect(),b=c.querySelector('.cardtools').getBoundingClientRect(),l=c.querySelector('.lg').getBoundingClientRect();return {headingRight:a.right,toolsLeft:b.left,legendRight:l.right,cardRight:c.getBoundingClientRect().right,sourceVisible:getComputedStyle(c.querySelector('.foot')).display!=='none'}}""")
+ assert geom['headingRight']<=geom['toolsLeft']+1 and geom['sourceVisible'],geom
+ checks['headerGeometry']=geom
+ card.screenshot(path=str(out/'card-screen.png'))
  with page.expect_download(timeout=20000) as event:card.locator('.mini.png').click()
  file=out/'original-export.png';event.value.save_as(str(file))
  raw=file.read_bytes();assert raw[:8]==b'\x89PNG\r\n\x1a\n'
