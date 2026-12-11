@@ -4,6 +4,7 @@
 const selector='.p-card .chart:not(.dynon) > svg[viewBox]';
 let raf=0;
 const original=new WeakMap(), hidden=new WeakMap();
+const monthDay=/^(?:\d{1,2}\s*\/\s*(?:jan|fev|feb|mar|abr|apr|mai|may|jun|jul|ago|aug|set|sep|out|oct|nov|dez|dec)(?:\/\d{2,4})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\s+\d{1,2}(?:,?\s+\d{2,4})?)$/i;
 const timeLabel=/^(?:\d{4}|\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?|jan|fev|feb|mar|abr|apr|mai|may|jun|jul|ago|aug|set|sep|out|oct|nov|dez|dec)(?:\/\d{2,4})?\*?$/i;
 function box(svg,e){
   try{
@@ -26,7 +27,7 @@ function conceal(e){
   e.dataset.brzTickHidden='1';e.style.visibility='hidden';
 }
 function thin(items,vertical){
-  if(items.length<5)return;
+  if(items.length<2)return;
   const start=vertical?'t':'l',end=vertical?'b':'r',margin=2;
   items.sort((a,b)=>a[start]-b[start]);
   let selected=null;
@@ -34,7 +35,7 @@ function thin(items,vertical){
     const keep=items.filter((_,i)=>i%step===0||i===items.length-1);
     if(keep.every((p,i)=>!i||p[start]>=keep[i-1][end]+margin)){selected=new Set(keep);break;}
   }
-  if(!selected)selected=new Set([items[0],items[items.length-1]]);
+  if(!selected){selected=new Set([items[0]]);if(items[items.length-1][start]>=items[0][end]+margin)selected.add(items[items.length-1]);}
   items.forEach(p=>{if(!selected.has(p))conceal(p.el);});
 }
 function layout(svg){
@@ -49,7 +50,7 @@ function layout(svg){
   const v=base.trim().split(/[\s,]+/).map(Number);
   if(v.length!==4||!v.every(Number.isFinite)||v[2]<=0||v[3]<=0)return;
   const byRow=new Map(),byColumn=new Map();
-  labels.filter(e=>timeLabel.test(e.textContent.trim())&&!e.hasAttribute('transform')).forEach(e=>{
+  labels.filter(e=>(timeLabel.test(e.textContent.trim())||monthDay.test(e.textContent.trim()))&&!e.hasAttribute('transform')).forEach(e=>{
     const p=box(svg,e);if(!p)return;
     if(e.classList.contains('xlab')&&e.getAttribute('text-anchor')==='middle'){
       const y=Math.round((p.t+p.b)/4)*2;

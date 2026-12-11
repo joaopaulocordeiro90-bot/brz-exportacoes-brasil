@@ -1,0 +1,35 @@
+name: V54.1 Full UI Review
+on:
+  push:
+    branches: [v54-1-revisao-integral]
+    paths: ['tools/build_v541.py','tools/test_v541.py','js/**','css/**','.github/workflows/v541-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/build_v541.py
+      - run: |
+          for f in js/core/*.js js/modules/*.js js/charts/*.js; do node --check "$f"; done
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: python tools/test_v541.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brz-v541-review
+          path: |
+            v541-review/
+            docs/v54-1-audit.json
+      - name: Materialize verified candidate
+        run: |
+          git config user.name "BRZ validation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html manifest.json docs/v54-1-audit.json
+          git diff --cached --quiet || git commit -m "V54.1 validated global layout candidate"
+          git push origin HEAD:v54-1-revisao-integral

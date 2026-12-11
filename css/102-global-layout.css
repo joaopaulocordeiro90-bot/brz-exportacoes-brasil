@@ -1,0 +1,39 @@
+/* V54.1 global layout — no change to data, calculation, or publishing palette. */
+:root{--brz-work:min(96vw,1800px);--brz-card-w:438px;--brz-card-h:286px;--brz-gap:16px}
+#scr-menu .pgrid{width:var(--brz-work);max-width:1800px;padding:0;margin:24px auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--brz-gap)}
+#scr-menu .newscard{height:250px;min-height:0!important}
+#scr-menu .newscard.wide{grid-column:auto;height:250px}
+#scr-menu .newscard .nc-body{left:20px;right:20px;bottom:18px!important}
+#scr-menu .newscard .nc-title{font-size:21px!important}
+#scr-menu .newscard .nc-sub{font-size:12px!important}
+#scr-exp .sect-h,#scr-corn .sect-h,#scr-lin .sect-h,#scr-mdic .sect-h,
+#scr-exp .program-sourcebar,#scr-corn .program-sourcebar,#scr-exp .program-kpis,#scr-corn .program-kpis,
+#scr-exp .desk-program-link,#scr-corn .desk-program-link,#scr-mdic .mdic-sel,#scr-mdic .mdic-physical-scope,
+#scr-cg .cg-shell,#scr-desk .desk-shell{width:var(--brz-work);max-width:1800px}
+#scr-cg .cg-analytics-head,#scr-cg .cg-analytics-kpis,#scr-cg .cg-story,#scr-cg .cg-analytics-empty{width:100%;max-width:100%}
+#scr-exp .grid2,#scr-corn .grid2,#scr-lin .grid2,#scr-mdic .grid2,#scr-cg .grid2,#scr-desk .desk-grid{width:var(--brz-work);max-width:1800px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--brz-card-w)),1fr));gap:var(--brz-gap);align-items:start}
+#scr-cg .grid2,#scr-desk .desk-grid{width:100%}
+#scr-mdic .grid2.mdic-g:not(.on){display:none}
+#scr-mdic .grid2.mdic-g.on{display:grid}
+#scr-exp .p-card,#scr-corn .p-card,#scr-lin .p-card,#scr-mdic .p-card,#scr-cg .grid2 .p-card,#scr-desk .desk-grid .p-card{box-sizing:border-box;width:100%;max-width:var(--brz-card-w);height:var(--brz-card-h);min-height:0;min-width:0;justify-self:center;grid-column:span 1!important;padding:10px 12px 8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 3px 13px rgba(15,38,56,.055);display:flex;flex-direction:column}
+#scr-desk .desk-grid .p-card .p-card-h,.screen .grid2 .p-card .p-card-h{display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:7px;flex-wrap:nowrap;flex:none;min-height:0;margin:0 0 6px}
+.screen .p-card .p-card-h>div:first-child:not(.cardtools){flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.screen .p-card .p-card-h>.p-card-t{min-width:0}
+.screen .p-card .cardtools{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;justify-content:flex-start;max-width:46%;min-width:0;gap:3px;padding:0;margin:0;border:0}
+.screen .p-card .lg{display:flex;flex:0 0 auto;max-width:100%;min-width:0;min-height:0;justify-content:flex-end;gap:4px 6px;padding:0}
+.screen .p-card .lg span{max-width:100%}
+.screen .p-card .lg span b{font:600 9px var(--cond);color:#000}
+.screen .p-card .pal{flex-wrap:wrap;justify-content:flex-end}
+.screen .p-card .chart{flex:1;min-height:0;padding:0;overflow:hidden}
+.screen .p-card .chart>svg{min-width:0;min-height:0;max-width:100%;width:100%;height:100%}
+.screen .p-card .foot{flex:none;min-height:12px;margin-top:3px;padding-top:2px;border:0;font:400 10px var(--cond);color:#475569;display:flex}
+.screen .p-card .foot span{white-space:normal;max-width:85%;line-height:1.2}
+#scr-desk .desk-tabs{width:100%;display:flex;flex-wrap:wrap;gap:4px}
+#scr-desk .desk-tabs button{flex:1 0 auto;min-height:34px}
+#scr-desk .desk-filter-note{max-width:540px}
+#scr-cg .cg-filterbar{width:100%}
+#scr-cg .cg-kpis{width:100%}
+#scr-cg .cg-table-wrap{max-width:100%;overflow:auto}
+#scr-desk .desk-head h1,#scr-exp .sect-h h1,#scr-corn .sect-h h1,#scr-mdic .sect-h h1,#scr-lin .sect-h h1,#scr-cg .cg-title{font-size:22px}
+@media(max-width:900px){#scr-menu .pgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+@media(max-width:760px){#scr-menu .newscard,#scr-menu .newscard.wide{height:220px}.screen .p-card .cardtools{max-width:48%}#scr-desk .desk-tabs button{flex:0 0 auto}.screen .program-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.screen .program-sourcebar{flex-wrap:wrap}}

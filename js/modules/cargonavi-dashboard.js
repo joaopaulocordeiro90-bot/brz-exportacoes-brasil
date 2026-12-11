@@ -25,7 +25,7 @@
   };
   if(!ANALYTICS_PRODUCTS[state.analyticsProduct])state.analyticsProduct='SB';
   const TR={
-    'Line-up Cargonavi':'Cargonavi Line-up',
+    'Line-up Cargonavi':'Cargonavi Line-up','Lineup Cargonave':'Cargonave lineup','Cargonave — Navios e programação portuária':'Cargonave — Vessels and port schedules','Cargas por situação, porto e destino na posição selecionada':'Cargo by status, port and destination in the selected snapshot','Programação semanal de atracação':'Weekly berthing schedule','Volume por situação e semana prevista':'Volume by status and scheduled week',
     'Navios · Portos · Commodities · Fluxos — Equipe Agrinvest':'Vessels · Ports · Commodities · Flows — Agrinvest Team',
     'Line-up Cargonavi — Inteligência de fluxo marítimo':'Cargonavi Line-up — Maritime flow intelligence',
     'Fotografia operacional do arquivo diário anexado':'Operational snapshot from the attached daily file',
@@ -113,7 +113,7 @@
     setSelect('cg-destination','Todos os destinos',uniq(rows,r=>r.destinationNorm).sort(),state.destination);
   }
   function setStatic(){
-    const pairs=[['[data-cg-entry-title]','Line-up Cargonavi'],['[data-cg-entry-sub]','Navios · Portos · Commodities · Fluxos — Equipe Agrinvest'],['[data-cg-title]','Line-up Cargonavi — Inteligência de fluxo marítimo'],['[data-cg-subtitle]','Fotografia operacional do arquivo diário anexado']];
+    const pairs=[['[data-cg-entry-title]','Lineup Cargonave'],['[data-cg-entry-sub]','Navios · Portos · Commodities · Fluxos — Equipe Agrinvest'],['[data-cg-title]','Cargonave — Navios e programação portuária'],['[data-cg-subtitle]','Cargas por situação, porto e destino na posição selecionada']];
     pairs.forEach(([sel,pt])=>document.querySelectorAll(sel).forEach(el=>el.textContent=t(pt)));
     const snap=$('cg-snapshot');if(snap&&sourceMeta)snap.textContent=t('Posição')+' '+fmtDate(sourceMeta.snapshotDate)+' · '+rows.length+' '+t('cargas');
     const search=$('cg-search');if(search)search.placeholder=t('Buscar navio, porto, trader, destino ou berço');
@@ -286,7 +286,7 @@
       series.forEach(sr=>{const v=sr.values[i]||0,h=146*v/mx;if(h<=0)return;y-=h;
         s+='<rect x="'+(x0+i*step+(step-bw)/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(h,.5).toFixed(1)+'" rx="1" fill="var('+sr.vr+')" fill-opacity="'+(isFut?0.55:1)+'"><title>'+esc(sr.name)+': '+mdicFmt(v,dec)+'</title></rect>';});
       const cx=x0+(i+.5)*step;
-      if(i%2===0||n<=8)s+='<text class="xlab etext" x="'+cx.toFixed(1)+'" y="172" text-anchor="middle">'+esc(fmtWeek(wk.key))+'</text>';});
+      if(i%Math.max(1,Math.ceil(n/6))===0)s+='<text class="xlab etext" x="'+cx.toFixed(1)+'" y="172" text-anchor="middle">'+esc(fmtWeek(wk.key))+'</text>';});
     // linha do agora
     if(nowWk>=0&&nowWk<n){const lx=x0+nowWk*step;s+='<line x1="'+lx.toFixed(1)+'" y1="10" x2="'+lx.toFixed(1)+'" y2="160" stroke="#B5963E" stroke-width="1.3" stroke-dasharray="3 2"></line><text class="val etext" x="'+(lx+2).toFixed(1)+'" y="16" text-anchor="start" style="fill:#B5963E">'+esc(t('hoje'))+'</text>';}
     return s+'</svg>';
@@ -396,7 +396,7 @@
         const queue=groupBy(data.filter(r=>r.status==='WTNG'),r=>r.port).slice(0,8);
         const wkX=weeks.map(w=>w.key);
         return [
-          {id:'cgo1',t:t('Curva de embarques'),s:t('Volume semanal por status · linha = hoje'),chips:chipsStatus,svg:cgForwardCurve('cgo1',weeks,stSeries,nowIdx,U.dec),wide:true},
+          {id:'cgo1',t:t('Programação semanal de atracação'),s:t('Volume por situação e semana prevista'),chips:chipsStatus,svg:cgForwardCurve('cgo1',weeks,stSeries,nowIdx,U.dec),wide:true},
           {id:'cgo2',t:t('Volume aguardando por porto'),s:t('Fila aguardando por porto (aguardando)'),chips:[],svg:mdicHBars('cgo2',queue.map(x=>[cgShortPort(x.key),sv(x.qty)]),'--c3',U.dec)},
           {id:'cgo3',t:t('Espera mediana por porto'),s:t('Dias entre chegada e atracação'),chips:[],svg:mdicHBars('cgo3',waitPort.map(x=>[cgShortPort(x.key),x.wait]),'--c6',0)},
           {id:'cgo4',t:t('Demanda da China no tempo'),s:t('% do volume semanal destinado à China'),chips:[],svg:mdicLines('cgo4',[{v:'--c1',pts:chinaShare}],weeks.map(w=>fmtWeek(w.key)),0,'%')},

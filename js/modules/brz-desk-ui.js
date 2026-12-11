@@ -9,7 +9,7 @@
  Object.assign(state,{commitProduct:initial.commitProduct||'Soja',commitAsOf:initial.commitAsOf||'',commitBenchmark:initial.commitBenchmark||'ly',commitHeat:initial.commitHeat||'share',programTargets:initial.programTargets||{}});
  Object.assign(state,{scheduleProduct:initial.scheduleProduct||'Milho',scheduleDate:initial.scheduleDate||'',schedulePort:initial.schedulePort||'',arcProduct:initial.arcProduct||'Milho',arcSource:initial.arcSource||'legacy',arcYear:initial.arcYear||'2026'});
  const allowedTabs=['overview','commitment','arcs','schedule','execution','official','pipeline','program','corridors','radar'];if(!allowedTabs.includes(state.tab))state.tab='overview';
- let cache=initial.cache||{},currentSpecs={},model=null,intel=null,result=null,viewKey='',ready=false;
+ let pendingNav=null,cache=initial.cache||{},currentSpecs={},model=null,intel=null,result=null,viewKey='',ready=false;
  const lang=()=>window.BRZI18N?.current()||document.documentElement.lang||'pt-BR',en=()=>lang()==='en',t=(pt,eng)=>en()?eng:pt;
  const colors=()=>BRZDeskModel.palette;
  const product=()=>state.tab==='schedule'?state.scheduleProduct:state.tab==='arcs'?state.arcProduct:state.tab==='overview'?'Todos':state.tab==='commitment'?state.commitProduct:state.tab==='pipeline'?state.pipelineProduct:state.tab==='execution'?state.executionProduct:state.tab==='corridors'?state.flowProduct:state.tab==='official'?state.officialProduct:state.programProduct;
@@ -99,7 +99,7 @@
   '<div class="desk-palette-bank">'+t('Paleta','Palette')+' '+colors().map((c,i)=>'<input type="color" class="lgc" data-var="--c'+(i+1)+'" value="'+c+'" title="'+t('Cor ','Color ')+(i+1)+'">').join('')+'</div><div class="chart">'+BRZDeskSVG.render(sp,{lang:lang()})+'</div><div class="foot"><span class="etext">'+E(sp.source)+'</span><button class="dx-method" data-dx-action="data">'+t('Método','Method')+'</button></div>';}
  function renderCards(){
   const grid=$('desk-grid');result.specs.forEach(sp=>{
-   const card=document.createElement('div'),key=viewKey+'|'+sp.id,saved=cache[key],base=cardHTML(sp);card.className='p-card desk-card'+(sp.v54?' v54-card':'');card.dataset.card=sp.id;card.dataset.deskKey=key;card.dataset.orig=base;card.dataset.style=cardStyle;card.setAttribute('style',saved?.style||cardStyle);card.innerHTML=saved?.html||base;card._dxType=saved?.type||null;card._dxHidden=saved?.hidden||[];card._dxZoom=null;
+   const card=document.createElement('div'),key='layout54.1|'+viewKey+'|'+sp.id,saved=cache[key],base=cardHTML(sp);card.className='p-card desk-card v54-card';card.dataset.card=sp.id;card.dataset.deskKey=key;card.dataset.orig=base;card.dataset.style=cardStyle;card.setAttribute('style',saved?.style||cardStyle);card.innerHTML=saved?.html||base;card._dxType=saved?.type||null;card._dxHidden=saved?.hidden||[];card._dxZoom=null;
    grid.appendChild(card);wirePal(card);window.injectDynBtn(card);syncLegend(card);if(!saved)window.typoApplyCard?.(card);
    card.querySelectorAll('.pal button[title]').forEach(b=>b.setAttribute('aria-label',b.title));
    const bt=card.querySelector('[data-dx-action="type"]');if(bt&&!['line','bandline','bars','mixed'].includes(sp.kind))bt.style.display='none';
@@ -134,7 +134,7 @@
   else if(state.tab==='corridors')result=model.corridors(state.flowProduct,state.period,state);
   else result=null;
   if(state.tab==='commitment'&&intel.known(state.commitProduct)){const s=intel.schedule(state.commitProduct,state.commitAsOf);result.specs.unshift({...s.specs[0],id:'dx-v54-product-month'});}
-  currentSpecs=Object.fromEntries((result?.specs||[]).map(s=>[s.id,s]));viewKey=[state.tab,product(),state.period,state.port,state.asof,state.executionDate,state.startDate,state.execPort,state.uf,state.urf,state.country,state.ncm,state.scope,state.commitAsOf,state.commitBenchmark,state.programTargets[state.commitProduct+':'+(state.commitAsOf||data().flow.snapshotDate).slice(0,4)],state.commitHeat,state.scheduleProduct,state.scheduleDate,state.schedulePort,state.arcProduct,state.arcSource,state.arcYear,lang()].join('|');root.dataset.v54Tab=state.tab;root.innerHTML=skeleton();$('desk-filters').innerHTML=filters();
+  if(result?.specs)result.specs=result.specs.map(s=>({...s,v54:true}));currentSpecs=Object.fromEntries((result?.specs||[]).map(s=>[s.id,s]));viewKey=[state.tab,product(),state.period,state.port,state.asof,state.executionDate,state.startDate,state.execPort,state.uf,state.urf,state.country,state.ncm,state.scope,state.commitAsOf,state.commitBenchmark,state.programTargets[state.commitProduct+':'+(state.commitAsOf||data().flow.snapshotDate).slice(0,4)],state.commitHeat,state.scheduleProduct,state.scheduleDate,state.schedulePort,state.arcProduct,state.arcSource,state.arcYear,lang()].join('|');root.dataset.v54Tab=state.tab;root.innerHTML=skeleton();syncNav();$('desk-filters').innerHTML=filters();
   if(state.tab==='radar')$('desk-content').innerHTML=radar();else{const grid='<div class="desk-grid" id="desk-grid"></div>';const cov=coverage();$('desk-content').innerHTML=summary()+(state.tab==='schedule'||state.tab==='arcs'?grid+cov:cov+grid);renderCards();}
   document.querySelectorAll('[data-programs-title]').forEach(e=>e.textContent=t('Programas por produto','Programs by product'));document.querySelectorAll('[data-programs-sub]').forEach(e=>e.textContent=t('Embarcado, nomeado e comprometido. Sorgo, trigo e os demais produtos, com cobertura e datas explícitas.','Shipped, nominated and committed. Sorghum, wheat and the other products, with explicit scope and dates.'));document.querySelectorAll('[data-desk-title]').forEach(e=>e.textContent=t('Inteligência','Intelligence'));document.querySelectorAll('[data-desk-entry-sub]').forEach(e=>e.textContent=t('Visão geral · programas · arcos · embarques por mês · execução','Overview · programs · corridors · monthly schedule · execution'));
  }
@@ -176,7 +176,23 @@
  function exportSlice(){const table=result?.detail;if(!table)return;const cell=x=>'"'+(typeof x==='number'?String(x).replace('.',en()?'.':','):String(x??'').replace(/^[=+@-]/,"'$&")).replace(/"/g,'""')+'"',csv='\ufeff'+[table.headers,...table.rows].map(r=>r.map(cell).join(';')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='BRZ_'+state.tab+'_'+product().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+'_'+result.cutoff+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
  bindHover(root);
  document.addEventListener('click',e=>{const b=e.target.closest('[data-desk-product-link]');if(b){stash();state.programProduct=b.dataset.deskProductLink;state.tab='program';render(false);show('scr-desk');}});
- document.addEventListener('click',e=>{const b=e.target.closest('[data-programs-open]');if(b){stash();state.tab='commitment';state.commitProduct=b.dataset.programsOpen||'Soja';state.commitAsOf='';render(false);show('scr-desk');}});
+ function syncNav(){
+  if(!document.getElementById('scr-desk')?.classList.contains('on'))return;
+  document.querySelectorAll('.topmenu button').forEach(b=>{const on=state.tab==='commitment'?b.hasAttribute('data-programs-open'):b.dataset.go==='scr-desk'&&!b.hasAttribute('data-programs-open');b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+ }
+ function openDesk(tab,prod){
+  if(ready)stash();
+  state.tab=tab;if(tab==='commitment'){state.commitProduct=BRZProgramsModel.catalog[prod]?prod:'Soja';state.commitAsOf='';}
+  show('scr-desk');syncNav();
+  if(!ready){pendingNav={tab,prod};return;}
+  render(false);syncNav();
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-programs-open], .topmenu [data-go="scr-desk"], #scr-menu [data-go="scr-desk"]');
+  if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  openDesk(b.hasAttribute('data-programs-open')?'commitment':'overview',b.dataset.programsOpen||'Soja');
+ },true);
  document.addEventListener('keydown',e=>{const b=e.target.closest('.desk-entry');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click();}});
  const rawSpec=specFor;specFor=function(id,card){
   if(id&&id.startsWith('dx-'))return spec(id);
@@ -199,7 +215,7 @@
  const originalLanguageSet=window.BRZI18N.set;window.BRZI18N.set=function(language){stash();originalLanguageSet(language);render(false);};
  $('lang-switch')?.addEventListener('click',()=>setTimeout(()=>render(),0));
  window.BRZDesk={state,render,spec,model:()=>model,result:()=>result,table:id=>BRZDeskSVG.table(spec(id),en()),modal,downloadCSV};
- function init(){if(!window.CG_LINEUP_PAYLOAD||!window.BRZ_PHYSICAL_PAYLOAD||ready)return;ready=true;const existing=Object.keys(MDIC);if(!existing.includes(state.officialProduct))state.officialProduct='Soja';if(!existing.includes(state.flowProduct))state.flowProduct='Soja';if(!BRZDeskModel.codes[state.pipelineProduct])state.pipelineProduct='Soja';if(!BRZDeskModel.codes[state.executionProduct])state.executionProduct='Soja';if(!['Soja','Milho'].includes(state.programProduct))state.programProduct='Soja';if(!BRZProgramsModel.catalog[state.commitProduct])state.commitProduct='Soja';render(false);}
+ function init(){if(!window.CG_LINEUP_PAYLOAD||!window.BRZ_PHYSICAL_PAYLOAD||ready)return;ready=true;const existing=Object.keys(MDIC);if(!existing.includes(state.officialProduct))state.officialProduct='Soja';if(!existing.includes(state.flowProduct))state.flowProduct='Soja';if(!BRZDeskModel.codes[state.pipelineProduct])state.pipelineProduct='Soja';if(!BRZDeskModel.codes[state.executionProduct])state.executionProduct='Soja';if(!['Soja','Milho'].includes(state.programProduct))state.programProduct='Soja';if(!BRZProgramsModel.catalog[state.commitProduct])state.commitProduct='Soja';if(pendingNav){const p=pendingNav;pendingNav=null;openDesk(p.tab,p.prod);}else render(false);}
  window.addEventListener('brz:cargo-ready',init,{once:true});window.addEventListener('brz:physical-ready',init,{once:true});if(window.CG_LINEUP_PAYLOAD&&window.BRZ_PHYSICAL_PAYLOAD)init();else root.innerHTML='<div class="desk-empty">'+t('Carregando as bases incorporadas…','Loading embedded data…')+'</div>';
 })();
 

@@ -719,7 +719,7 @@ function fontOf(el){
 function drawTextEl(ctx,el,rc,k){
   if(!el) return;
   const r=el.getBoundingClientRect(); if(r.width===0) return;
-  if(el.closest('.v54-card')){
+  if(el.closest('.p-card')&&el.getClientRects().length){
     const f=fontOf(el),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),lines=[];
     let node;
     while(node=walker.nextNode()){
