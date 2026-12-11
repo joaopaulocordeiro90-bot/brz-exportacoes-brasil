@@ -1,0 +1,75 @@
+name: Import Cargonave and Lineup data patch
+on:
+  push:
+    branches: [main]
+    paths: ['BRZ_Exportacoes_2026-12-09_patch.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: brz-cargonave-ingest
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and apply combined data patch
+        run: python tools/apply_lineup_20261209.py BRZ_Exportacoes_2026-12-09_patch.zip
+      - name: Syntax checks
+        run: |
+          for f in data/brz-physical-data.js data/cargonavi-data.js data/corn-program-data.js data/operational-legacy.js js/core/brz-i18n.js; do node --check "$f"; done
+      - name: Browser verification
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json
+          m=json.loads(Path('manifest.json').read_text());expected=m['cargonaveCutoff']
+          assert expected=='2026-12-09'
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox','--allow-file-access-from-files'])
+              page=browser.new_page(viewport={'width':1440,'height':1000})
+              errors=[]
+              page.on('pageerror',lambda err:errors.append(str(err)))
+              page.route('http**://**/*',lambda route:route.abort())
+              page.add_init_script("try{sessionStorage.setItem('brz_brasil_local_gate_until_v2',String(Date.now()+3600000));localStorage.setItem('brz_soja_state',JSON.stringify({sourceRevision:'v52-homologacao-2026-12-07',ts:Date.now()+86400000,cards:{},db:{exp:{rows:[]},lin:{rows:[]}}}))}catch(e){}")
+              page.goto(Path('index.html').resolve().as_uri(),wait_until='load',timeout=60000)
+              page.evaluate('async()=>{await BRZ_PHYSICAL_READY}')
+              assert page.evaluate('()=>BRZ_PHYSICAL_PAYLOAD.snapshotDate')==expected
+              assert page.evaluate('()=>BRZ_PHYSICAL_PAYLOAD.snapshots.length')==85
+              assert page.evaluate('()=>Object.values(BRZ_PHYSICAL_PAYLOAD.programs).every(p=>p.rows.at(-1).date==="2026-12-09")')
+              assert page.evaluate('()=>DB.exp.rows.at(-1)[0]===DB.lin.rows.at(-1)[0]&&DB.exp.rows.at(-1)[0]==="2026-12-09"')
+              assert page.evaluate('()=>CORN_PROGRAM.snapshotDate==="2026-12-09"&&CORN_PROGRAM.operationalRows.at(-1)[0]==="2026-12-09"')
+              for screen,values in [('scr-exp',['109,679','2,381','112,060']),('scr-corn',['33,565','7,031','40,595'])]:
+                  page.evaluate('(s)=>show(s)',screen)
+                  assert page.locator('#'+screen+' .program-kpi b').all_inner_texts()[:3]==values
+                  assert '09/dez' in page.locator('#'+screen+' .program-cutoff').inner_text()
+              for screen in ['scr-menu','scr-exp','scr-corn','scr-lin','scr-mdic','scr-base','scr-desk','scr-cg']:
+                  page.evaluate('(s)=>show(s)',screen);page.wait_for_timeout(100)
+                  assert page.locator('#'+screen).evaluate("(e)=>e.classList.contains('on')")
+              page.locator('[data-cg-tab="history"]').click()
+              page.wait_for_timeout(300)
+              assert page.locator('#cg-dashboard').inner_text().strip()
+              page.evaluate('()=>BRZI18N.set("en")')
+              assert page.evaluate('()=>BRZI18N.toEnglish("Posição 09/dez/2026")')=='Snapshot Dec 9, 2026'
+              page.evaluate('()=>BRZI18N.set("pt")')
+              assert not errors,errors
+              browser.close()
+          print('Browser checks passed')
+          PY
+      - name: Commit validated modules and date labels
+        run: |
+          git config user.name "BRZ data update"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/brz-physical-data.js data/cargonavi-data.js data/corn-program-data.js data/operational-legacy.js docs/cargonave-2026-12-09-audit.json docs/lineup-2026-12-09-audit.json index.html js/core/brz-i18n.js manifest.json
+          git diff --cached --quiet || git commit -m "Update Cargonave and consolidated Lineup through Dec 9 (validated)"
+          git push origin HEAD:main
+      - name: Trigger verified Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
