@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/99-brz-standard.css" data-brz-module="1">
 <link rel="stylesheet" href="css/100-institutional-shell.css" data-brz-module="1">
 <link rel="stylesheet" href="css/brz-gate.css" data-brz-cloud="1">
+<link rel="stylesheet" href="css/101-intelligence.css" data-brz-module="1">
 </head>
 <body class="" data-typo="{&quot;sizes&quot;:{&quot;0&quot;:14,&quot;1&quot;:12,&quot;2&quot;:9,&quot;3&quot;:13,&quot;4&quot;:13,&quot;5&quot;:10},&quot;foot&quot;:false}">
 <div data-brz-cloud="1" id="brz-access-gate" data-noi18n="" role="dialog" aria-modal="true" aria-labelledby="brz-gate-heading">
@@ -45,7 +46,7 @@
   <div class="topnav-left"><div class="brand"><b>BRZ</b><span>Exportações Brasil</span></div></div>
   <nav class="topmenu" id="topmenu">
     <button class="active" data-go="scr-menu">Inicial</button>
-    <button data-go="scr-desk" data-desk-title data-desk-owned="1">Mesa de Análise</button>
+    <button data-go="scr-desk" data-desk-title data-desk-owned="1">Inteligência</button>
     <button data-programs-open="Soja" data-programs-title data-desk-owned="1">Programas por produto</button>
     <button data-go="scr-exp" class="">Exportações de Soja</button>
     <button data-go="scr-corn" class="">Programa de Milho</button>
@@ -55,7 +56,7 @@
     <button data-go="scr-base" class="">Base</button>
     <button data-go="scr-opcoes" class="">Opções</button>
   </nav>
-  <span class="hint" id="dt">Operacional 09/dez/2026 · MDIC nov/2026 · V53</span>
+  <span class="hint" id="dt">Operacional 09/dez/2026 · MDIC nov/2026 · V54</span>
   <button id="gear" title="Ativar/desativar modo edição" class="">⚙ Edição</button>
   <div class="lang-switch" id="lang-switch" role="group" aria-label="Idioma">
     <button type="button" class="active" data-lang="pt-BR" title="Português (Brasil)" aria-label="Português (Brasil)" aria-pressed="true">
@@ -88,7 +89,7 @@
 </div>
 <div class="screen on" id="scr-menu"><div class="pgrid">
 <div class="newscard gen" data-programs-open="Sorgo" data-desk-owned="1" role="button" tabindex="0" style="background-image:url(assets/images/card-safras.jpg)"><div class="ov"></div><div class="nc-body"><div class="nc-title" data-programs-title>Programas por produto</div><div class="nc-sub" data-programs-sub>Embarcado, nomeado e comprometido · cobertura por produto · Equipe Agrinvest</div></div></div>
-<div class="newscard gen" data-go="scr-desk" data-desk-owned="1" role="button" tabindex="0" style="background-image:url(assets/images/card-indicadores.svg)"><div class="ov"></div><div class="nc-body"><div class="nc-title" data-desk-title>Mesa de Análise</div><div class="nc-sub" data-desk-entry-sub>Programa · ritmo · pipeline · fluxos oficiais · Equipe Agrinvest</div></div></div>
+<div class="newscard gen" data-go="scr-desk" data-desk-owned="1" role="button" tabindex="0" style="background-image:url(assets/images/card-indicadores.svg)"><div class="ov"></div><div class="nc-body"><div class="nc-title" data-desk-title>Inteligência</div><div class="nc-sub" data-desk-entry-sub>Programa · ritmo · pipeline · fluxos oficiais · Equipe Agrinvest</div></div></div>
 <div class="newscard " data-go="scr-exp" role="button" tabindex="0" style="background-image:url(assets/images/card-soja.jpg)"><div class="ov"></div><div class="nc-body"><div class="nc-title" >Exportações Brasileiras de Soja</div><div class="nc-sub" >Análise de exportações · Equipe Agrinvest</div></div></div>
 <div class="newscard " data-go="scr-corn" role="button" tabindex="0" style="background-image:url(assets/images/card-milho.jpg)"><div class="ov"></div><div class="nc-body"><div class="nc-title" >Programa de Exportação de Milho</div><div class="nc-sub" >Commitment · embarques · nomeações · portos · Equipe Agrinvest</div></div></div>
 <div class="newscard " data-go="scr-lin" role="button" tabindex="0" style="background-image:url(assets/images/card-portos.jpg)"><div class="ov"></div><div class="nc-body"><div class="nc-title" >Line-up por Portos</div><div class="nc-sub" >Nomeações por porto · Equipe Agrinvest</div></div></div>
@@ -389,6 +390,7 @@ window.BRZStandaloneHTML=function(){
 <script id="brz-physical-model" src="js/modules/brz-physical-model.js" data-brz-module="1"></script>
 <script id="brz-physical-loader" src="js/modules/brz-physical-loader.js" data-brz-module="1"></script>
 <script id="brz-programs-model" src="js/modules/brz-programs-model.js" data-brz-module="1"></script>
+<script src="js/modules/brz-intelligence.js" data-brz-module="1"></script>
 <script id="brz-desk-ui" src="js/modules/brz-desk-ui.js" data-brz-module="1"></script>
 <script src="js/charts/axis-fit.js" data-brz-module="1"></script>
 <script src="js/core/home-accessibility.js" data-brz-module="1"></script>
