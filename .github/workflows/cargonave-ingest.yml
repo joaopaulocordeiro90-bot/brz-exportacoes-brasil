@@ -1,0 +1,64 @@
+name: Import Cargonave data patch
+on:
+  push:
+    branches: [main]
+    paths: ['BRZ_Cargonave_*_patch.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: brz-cargonave-ingest
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and apply only data modules
+        shell: bash
+        run: |
+          patch=$(find . -maxdepth 1 -name 'BRZ_Cargonave_*_patch.zip' -printf '%f\n' | sort | tail -1)
+          test -n "$patch"
+          python tools/apply_cargonave_patch.py "$patch"
+      - name: Browser smoke test
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json
+          expected=json.loads(Path('manifest.json').read_text())['cargonaveCutoff']
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox','--allow-file-access-from-files'])
+              page=browser.new_page(viewport={'width':1440,'height':1000})
+              errors=[]
+              page.on('pageerror',lambda err:errors.append(str(err)))
+              page.route('http**://**/*',lambda route:route.abort())
+              page.add_init_script("try{sessionStorage.setItem('brz_brasil_local_gate_until_v2',String(Date.now()+3600000))}catch(e){}")
+              page.goto(Path('index.html').resolve().as_uri(),wait_until='load',timeout=60000)
+              page.evaluate('async()=>{await BRZ_PHYSICAL_READY}')
+              assert page.evaluate('()=>BRZ_PHYSICAL_PAYLOAD.snapshotDate')==expected
+              page.evaluate('()=>show("scr-cg")')
+              page.locator('#cg-snapshot').wait_for()
+              page.locator('[data-cg-tab="history"]').click()
+              page.wait_for_timeout(300)
+              assert page.locator('#cg-dashboard').inner_text().strip()
+              page.evaluate('()=>show("scr-desk")')
+              page.wait_for_timeout(300)
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Commit validated data
+        run: |
+          git config user.name "BRZ data update"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/brz-physical-data.js data/cargonavi-data.js docs/cargonave-*-audit.json manifest.json
+          git diff --cached --quiet || git commit -m "Update Cargonave snapshots (validated append-only patch)"
+          git push origin HEAD:main
+      - name: Trigger verified Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
