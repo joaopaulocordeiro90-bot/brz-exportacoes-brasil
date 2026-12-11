@@ -10,8 +10,9 @@ def once(a,b):
  assert s.count(a)==1,(a,s.count(a))
  s=s.replace(a,b,1)
 # Same login, legacy cards and screens; added module is loaded alongside existing models.
-once('<script src="js/modules/brz-desk-ui.js"','<script src="js/modules/brz-intelligence.js" data-brz-module="1"></script>\n<script src="js/modules/brz-desk-ui.js"')
-once('</head>','<link rel="stylesheet" href="css/101-intelligence.css" data-brz-module="1">\n</head>')
+if 'src="js/modules/brz-intelligence.js"' not in s:
+ once('<script id="brz-desk-ui" src="js/modules/brz-desk-ui.js"','<script src="js/modules/brz-intelligence.js" data-brz-module="1"></script>\n<script id="brz-desk-ui" src="js/modules/brz-desk-ui.js"')
+if 'href="css/101-intelligence.css"' not in s:once('</head>','<link rel="stylesheet" href="css/101-intelligence.css" data-brz-module="1">\n</head>')
 # Retain existing page entrance and all destinations, make the hub name explicit.
 s=s.replace('Mesa de Análise</button>','Inteligência</button>',1).replace('Mesa de Análise</div>','Inteligência</div>',1)
 s=s.replace('MDIC nov/2026 · V53','MDIC nov/2026 · V54')
