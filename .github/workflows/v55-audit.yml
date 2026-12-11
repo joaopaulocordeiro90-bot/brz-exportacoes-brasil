@@ -1,0 +1,35 @@
+name: Validate V55 daily intelligence
+on:
+  push:
+    branches: [v55-radar-ritmo]
+    paths: ['tools/build_v55.py','tools/test_v55.py','js/**','.github/workflows/v55-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/build_v55.py
+      - run: |
+          for f in js/modules/*.js js/core/*.js js/charts/*.js; do node --check "$f"; done
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: python tools/test_v55.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brz-v55-review
+          path: |
+            v55-review/
+            docs/v55-audit.json
+      - name: Commit validated candidate
+        run: |
+          git config user.name "BRZ validation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html manifest.json docs/v55-audit.json
+          git diff --cached --quiet || git commit -m "V55 validated daily intelligence candidate"
+          git push origin HEAD:v55-radar-ritmo
