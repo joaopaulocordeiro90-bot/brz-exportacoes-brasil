@@ -14,6 +14,13 @@
     0,
     0
   ],
+  "headerGeometry": {
+    "headingRight": 269.921875,
+    "toolsLeft": 277.921875,
+    "legendRight": 459.1875,
+    "cardRight": 472.1875,
+    "sourceVisible": true
+  },
   "png": [
     1314,
     858

@@ -93,8 +93,8 @@
     },
     {
       "path": "css/101-intelligence.css",
-      "bytes": 2394,
-      "sha256": "d7fd35f65934ba8d369e8cb70323719434aa7d9555110a99ef2e5e6a4012cd04"
+      "bytes": 4090,
+      "sha256": "6847141da161f0ee0851dea0918a0fb0c091d97e38b48be5ee6e6cb09c33cbff"
     },
     {
       "path": "css/99-brz-standard.css",
@@ -193,8 +193,8 @@
     },
     {
       "path": "js/charts/brz-desk-svg.js",
-      "bytes": 14142,
-      "sha256": "ba87436dbe962b653dd554f1bd05cba3df5ba2b6e42cd4f58f8ed00dd09de99f"
+      "bytes": 14487,
+      "sha256": "177cf88cf66776d4217b6c485dfc9baeaf9ea6cb4da946420ee2f8b114b00381"
     },
     {
       "path": "js/charts/dyn-native.js",
@@ -203,8 +203,8 @@
     },
     {
       "path": "js/core/brz-core.js",
-      "bytes": 141138,
-      "sha256": "7d035e84e0c911c8a5daab91dbfea6291f3df460d8a580aff740b4e8065f732d"
+      "bytes": 142000,
+      "sha256": "dee5638cca65181f020e95104d1573da667833aa977c32e4123b1b970f26fffb"
     },
     {
       "path": "js/core/brz-i18n.js",
@@ -228,13 +228,13 @@
     },
     {
       "path": "js/modules/brz-desk-ui.js",
-      "bytes": 43310,
-      "sha256": "b80f521e145e541daa6201a694ee3718b07fb6c694cbc4b1ba7f0ef313444521"
+      "bytes": 43394,
+      "sha256": "11d89cbd72c2887c0202be77c7dbe0519ae8d36dff89ef89b6d1c928452259f6"
     },
     {
       "path": "js/modules/brz-intelligence.js",
-      "bytes": 15837,
-      "sha256": "31a5d2697f3883945ba066863486ee90519231ec7988c3e533c6a7d78b037d50"
+      "bytes": 15860,
+      "sha256": "8835f17f3fdc5bb2cebde8177d83cc32f6b078c3f60942586634af3c2b54dc6f"
     },
     {
       "path": "js/modules/brz-physical-loader.js",
@@ -263,8 +263,8 @@
     },
     {
       "path": "docs/v54-audit.json",
-      "bytes": 695,
-      "sha256": "63a8631d914525845e9e5f1aeb2ffb485d859cc3c432cca2bc50b3a29bd0071e"
+      "bytes": 865,
+      "sha256": "bb9f2a482f98613e0d86530bfb60811bf64db577d0538a0a92897f3d1a1ed7a6"
     }
   ],
   "cargonaveCutoff": "2026-12-09",
