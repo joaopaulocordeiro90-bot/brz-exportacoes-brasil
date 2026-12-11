@@ -1,6 +1,6 @@
 {
   "base": "BRZ_EXP_SOYBEAN_51.html",
-  "version": "V54.1",
+  "version": "V55",
   "prepared": "2026-12-07",
   "source_cutoffs": {
     "cargonave": "2026-12-04",
@@ -182,6 +182,11 @@
       "sha256": "d0ba137ec945fb16b7e0d88089785e1db69f78ade870dd5839848fcfd07042c9"
     },
     {
+      "path": "docs/v54-1-audit.json",
+      "bytes": 454,
+      "sha256": "c9bbf9137cd9dda66508340ba7f6efd1ea992169fde26c28cd6240a940e85b58"
+    },
+    {
       "path": "docs/v54-1-review.md",
       "bytes": 903,
       "sha256": "bbc8972cb24f5d4a10a09e20812200e28bc1e7be0c5f67ddaf6a172bc8d71825"
@@ -197,9 +202,14 @@
       "sha256": "5a6d5ff77658da83d4ff3c0999d0a356d7b2e8c2770190e558392f0384b35551"
     },
     {
+      "path": "docs/v55-methodology.md",
+      "bytes": 1675,
+      "sha256": "447811d8487cae28cbf7a33c1d42d9e9b7ce013cde27c36d5972b40ed1d3d93d"
+    },
+    {
       "path": "index.html",
-      "bytes": 1280560,
-      "sha256": "c8c02b8c6e50fed7b8b874a1ccbf9f95e158ecf3d0dfe6428a8598adc56f2746"
+      "bytes": 1280626,
+      "sha256": "3118b5853f386392b238b392032cc63c76aadb7e8b6b759b37038951e1c68a89"
     },
     {
       "path": "js/charts/axis-fit.js",
@@ -237,14 +247,19 @@
       "sha256": "f86ec8e5e094b8c2c48faf9f5cf08472ecb19f49d67f2013b1ca4682a3882e3e"
     },
     {
+      "path": "js/modules/brz-daily.js",
+      "bytes": 22448,
+      "sha256": "ed826ef2a95a1aff1e1a639e40920a2423a3458789237182ef04dbaf454dfbba"
+    },
+    {
       "path": "js/modules/brz-desk-model.js",
       "bytes": 35077,
       "sha256": "a99fd81fa9e842cacd551a182b4d4b96a835c3a9f863d389c168bfbed2d13155"
     },
     {
       "path": "js/modules/brz-desk-ui.js",
-      "bytes": 44364,
-      "sha256": "8484066cf5b901732ca7581982d96a1570306bffbef7cb97cdc4c83009decede"
+      "bytes": 47491,
+      "sha256": "7e1663309575770683d2f243c0ad0ae0ea54a83ec584f1f2c798e268d4311163"
     },
     {
       "path": "js/modules/brz-intelligence.js",
@@ -277,9 +292,9 @@
       "sha256": "8019df2bc307578cbbb39c9402b84ccbc2ea42085af0fc7855e26bdc3199b79b"
     },
     {
-      "path": "docs/v54-1-audit.json",
-      "bytes": 454,
-      "sha256": "c9bbf9137cd9dda66508340ba7f6efd1ea992169fde26c28cd6240a940e85b58"
+      "path": "docs/v55-audit.json",
+      "bytes": 6753,
+      "sha256": "dbe4e6462b208119b5441cf6aa01691c1b2b6db4c8f4ed23d83b5e2e1ddc8773"
     }
   ],
   "cargonaveCutoff": "2026-12-09",
