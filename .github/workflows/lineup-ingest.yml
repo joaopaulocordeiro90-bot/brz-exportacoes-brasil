@@ -2,7 +2,7 @@ name: Import Cargonave and Lineup data patch
 on:
   push:
     branches: [main]
-    paths: ['BRZ_Exportacoes_2026-12-09_patch.zip']
+    paths: ['BRZ_Exportacoes_2026-12-09_patch.zip', 'tools/ingest/20261209/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,6 +16,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Reconstruct verified package from direct text transfer
+        run: |
+          if [ ! -f BRZ_Exportacoes_2026-12-09_patch.zip ]; then
+            cat tools/ingest/20261209/part-*.txt > /tmp/brz-delta.b64
+            python tools/reconstruct_lineup_20261209.py . /tmp/brz-delta.b64 BRZ_Exportacoes_2026-12-09_patch.zip
+          fi
       - name: Validate and apply combined data patch
         run: python tools/apply_lineup_20261209.py BRZ_Exportacoes_2026-12-09_patch.zip
       - name: Syntax checks
