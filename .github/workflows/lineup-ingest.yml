@@ -2,7 +2,7 @@ name: Import Cargonave and Lineup data patch
 on:
   push:
     branches: [main]
-    paths: ['BRZ_Exportacoes_2026-12-09_patch.zip', 'tools/ingest/20261209/**']
+    paths: ['BRZ_Exportacoes_2026-12-09_patch.zip', 'tools/ingest/20261209/**', '.github/workflows/lineup-ingest.yml', 'tools/reconstruct_lineup_20261209.py', 'tools/apply_lineup_20261209.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13.5'
+          python-version: '3.13'
       - name: Reconstruct verified package from direct text transfer
         run: |
           if [ ! -f BRZ_Exportacoes_2026-12-09_patch.zip ]; then
