@@ -118,18 +118,18 @@
     },
     {
       "path": "data/brz-physical-data.js",
-      "bytes": 11776313,
-      "sha256": "510e39fe22aab16f42588e6b63be83bd72bfbf4a5df6e8ad764c021e0bb22158"
+      "bytes": 11602357,
+      "sha256": "2dbb742d3e6f1aa9989ccd7c5ad7cfae3ec9c3f69d53697d2da531b3c3500da5"
     },
     {
       "path": "data/cargonavi-data.js",
-      "bytes": 29806,
-      "sha256": "93a3d5006f8800da13f987b407bcc52f8d2de3718db90f9291673a9263d735ed"
+      "bytes": 31074,
+      "sha256": "05e68095c79ed72ffe5bdf91ba1e3818b1592780f4d231d8f614b8a1039d8331"
     },
     {
       "path": "data/corn-program-data.js",
-      "bytes": 175214,
-      "sha256": "af12dde18ab2edc3869820432f4c507df21db61f6a0bf9a29c8d7e112c54c3e0"
+      "bytes": 174885,
+      "sha256": "a67295199b330d30a3931b28d5ab8f0092fe0dd2eb3002819757145b6ef4d1b8"
     },
     {
       "path": "data/mdic-legacy.js",
@@ -138,8 +138,18 @@
     },
     {
       "path": "data/operational-legacy.js",
-      "bytes": 133005,
-      "sha256": "ecbd7cb7bb794c61869a5b66c9054b53c957005a27e1b0b21fae434ce0ab5b50"
+      "bytes": 133557,
+      "sha256": "90b8f2fb2bc46880d802fb6a526e368442f7bba2a36950c696aa8a37e326fac1"
+    },
+    {
+      "path": "docs/cargonave-2026-12-09-audit.json",
+      "bytes": 5428,
+      "sha256": "bc154d4b1a4f23c7d54a0cd80cd33b75d4a65209bac5aae91057a085e1fd0462"
+    },
+    {
+      "path": "docs/lineup-2026-12-09-audit.json",
+      "bytes": 13349,
+      "sha256": "7a170f637bd143864505fab92c2c70948b214648b2a9e0b966a822d8c8a2adef"
     },
     {
       "path": "docs/migration-v53.json",
@@ -163,8 +173,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 1279741,
-      "sha256": "09926e867a5ef41f8eea8fde143c3be158d13a3b0b1c5b76d380e2bb23dd067d"
+      "bytes": 1280303,
+      "sha256": "f95bdec4f95b77d36a23cfbdf15e033ca084ae50e8eae4e578f4a0419561360a"
     },
     {
       "path": "js/charts/axis-fit.js",
@@ -188,8 +198,8 @@
     },
     {
       "path": "js/core/brz-i18n.js",
-      "bytes": 47389,
-      "sha256": "4dad3c5e44a1a1642a676eb2c9d59453f3b9415a01048cc53d2f33a8e2f2c914"
+      "bytes": 50542,
+      "sha256": "aedbf4e92ee06d98671a24ab002e5c62125f0718262edc5e0884b511bc0aed1c"
     },
     {
       "path": "js/core/gate-handler.js",
@@ -236,5 +246,13 @@
       "bytes": 241,
       "sha256": "8019df2bc307578cbbb39c9402b84ccbc2ea42085af0fc7855e26bdc3199b79b"
     }
-  ]
+  ],
+  "cargonaveCutoff": "2026-12-09",
+  "programCutoffs": {
+    "Soja": "2026-12-09",
+    "Milho": "2026-12-09",
+    "Farelo": "2026-12-09",
+    "Óleo": "2026-12-09",
+    "Sorgo": "2026-12-09"
+  }
 }

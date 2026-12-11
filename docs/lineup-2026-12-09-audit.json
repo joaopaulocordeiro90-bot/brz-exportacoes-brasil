@@ -1,0 +1,497 @@
+{
+  "baseVersion": "V53",
+  "cargonaveCutoff": "2026-12-09",
+  "programCutoffs": {
+    "Soja": "2026-12-09",
+    "Milho": "2026-12-09",
+    "Farelo": "2026-12-09",
+    "Óleo": "2026-12-09",
+    "Sorgo": "2026-12-09"
+  },
+  "officialCutoff": "2026-11",
+  "sourceFile": "Lineup Exportação.xlsx",
+  "sourceSHA256": "00ef1ae99db33aaa99615a50aa879118e37c40334807a569212d30e8bc9739cb",
+  "oldModuleSHA256": {
+    "data/brz-physical-data.js": "510e39fe22aab16f42588e6b63be83bd72bfbf4a5df6e8ad764c021e0bb22158",
+    "data/cargonavi-data.js": "93a3d5006f8800da13f987b407bcc52f8d2de3718db90f9291673a9263d735ed",
+    "data/corn-program-data.js": "af12dde18ab2edc3869820432f4c507df21db61f6a0bf9a29c8d7e112c54c3e0",
+    "data/operational-legacy.js": "ecbd7cb7bb794c61869a5b66c9054b53c957005a27e1b0b21fae434ce0ab5b50"
+  },
+  "newModuleSHA256": {
+    "data/brz-physical-data.js": "2dbb742d3e6f1aa9989ccd7c5ad7cfae3ec9c3f69d53697d2da531b3c3500da5",
+    "data/cargonavi-data.js": "05e68095c79ed72ffe5bdf91ba1e3818b1592780f4d231d8f614b8a1039d8331",
+    "data/corn-program-data.js": "a67295199b330d30a3931b28d5ab8f0092fe0dd2eb3002819757145b6ef4d1b8",
+    "data/operational-legacy.js": "90b8f2fb2bc46880d802fb6a526e368442f7bba2a36950c696aa8a37e326fac1"
+  },
+  "intermediateCargonaveSHA256": {
+    "data/brz-physical-data.js": "ff5dd284015cd43ff49a13824cb7ac63d92e0ab54e16baa1774f08613838b73c",
+    "data/cargonavi-data.js": "05e68095c79ed72ffe5bdf91ba1e3818b1592780f4d231d8f614b8a1039d8331"
+  },
+  "programs": {
+    "Soja": {
+      "previous": {
+        "date": "2026-12-04",
+        "month_total": 0.24785,
+        "month_shipped": 0.24785,
+        "nominations": 2.58964,
+        "month_china_total": 0.13963,
+        "month_china": 0.13963,
+        "china_nominations": 1.09243,
+        "china_nom_delta": -0.020890000000000075,
+        "ytd_shipped": 109.21052999999999,
+        "commitment": 111.80017
+      },
+      "latest": {
+        "date": "2026-12-09",
+        "month_total": 0.7162,
+        "month_shipped": 0.7162,
+        "nominations": 2.38142,
+        "month_china_total": 0.39114,
+        "month_china": 0.39114,
+        "china_nominations": 0.97321,
+        "china_nom_delta": 0.10938999999999999,
+        "ytd_shipped": 109.67887999999999,
+        "commitment": 112.0603
+      },
+      "added": 3
+    },
+    "Milho": {
+      "previous": {
+        "date": "2026-12-04",
+        "month_total": 0.83913,
+        "month_shipped": 0.87503,
+        "nominations": 7.29762,
+        "month_china_total": 8.33985120510154,
+        "month_china": 0.0,
+        "china_nominations": 0.24925,
+        "ytd_shipped": 32.1571,
+        "commitment": 39.45472
+      },
+      "latest": {
+        "date": "2026-12-09",
+        "month_total": 2.18235,
+        "month_shipped": 2.28255,
+        "nominations": 7.03054,
+        "month_china_total": 3.0801252984600556,
+        "month_china": 0,
+        "china_nominations": 0.24925,
+        "ytd_shipped": 33.56462,
+        "commitment": 40.59516
+      },
+      "added": 3
+    },
+    "Farelo": {
+      "previous": {
+        "date": "2026-12-04",
+        "month_total": null,
+        "month_shipped": 0.06604,
+        "nominations": 1.5787,
+        "region_shipped": 0.05614345799999999,
+        "region_nominations": 0.21630000000000002,
+        "ytd_shipped": 22.960240000000002,
+        "commitment": 24.538940000000004,
+        "sourceRow": 678
+      },
+      "latest": {
+        "date": "2026-12-09",
+        "month_total": null,
+        "month_shipped": 0.48647,
+        "nominations": 1.647,
+        "region_shipped": 0.21931638099999998,
+        "region_nominations": 0.18030000000000002,
+        "ytd_shipped": 23.380670000000002,
+        "commitment": 25.02767,
+        "sourceRow": 681
+      },
+      "added": 3
+    },
+    "Óleo": {
+      "previous": {
+        "date": "2026-12-04",
+        "month_total": null,
+        "month_shipped": 0.0373,
+        "nominations": 0.10618,
+        "region_shipped": 0.0,
+        "region_nominations": 0.08,
+        "ytd_shipped": 1.8887399999999999,
+        "commitment": 1.9949199999999998,
+        "sourceRow": 678
+      },
+      "latest": {
+        "date": "2026-12-09",
+        "month_total": null,
+        "month_shipped": 0.0423,
+        "nominations": 0.10118,
+        "region_shipped": 0.0115,
+        "region_nominations": 0.075,
+        "ytd_shipped": 1.89374,
+        "commitment": 1.99492,
+        "sourceRow": 681
+      },
+      "added": 3
+    },
+    "Sorgo": {
+      "previous": {
+        "date": "2026-12-04",
+        "month_shipped": 0.0,
+        "nominations": 0.1262,
+        "ytd_shipped": 2.8083299999999998,
+        "commitment": 2.9345299999999996,
+        "month_total": null,
+        "sourceRow": 73
+      },
+      "latest": {
+        "date": "2026-12-09",
+        "month_shipped": 0.0,
+        "nominations": 0.1262,
+        "ytd_shipped": 2.8083299999999998,
+        "commitment": 2.9345299999999996,
+        "month_total": null,
+        "sourceRow": 76
+      },
+      "added": 3
+    }
+  },
+  "added": {
+    "Soja": [
+      {
+        "date": "2026-12-07",
+        "month_total": null,
+        "month_shipped": 0.62531,
+        "nominations": 2.40426,
+        "month_china_total": null,
+        "month_china": 0.30024,
+        "china_nominations": 0.93182,
+        "china_nom_delta": -0.16061000000000003,
+        "ytd_shipped": 109.58798999999999,
+        "commitment": 111.99224999999998
+      },
+      {
+        "date": "2026-12-08",
+        "month_total": null,
+        "month_shipped": 0.6903,
+        "nominations": 2.136,
+        "month_china_total": null,
+        "month_china": 0.36524,
+        "china_nominations": 0.86382,
+        "china_nom_delta": -0.06799999999999995,
+        "ytd_shipped": 109.65297999999999,
+        "commitment": 111.78897999999998
+      },
+      {
+        "date": "2026-12-09",
+        "month_total": 0.7162,
+        "month_shipped": 0.7162,
+        "nominations": 2.38142,
+        "month_china_total": 0.39114,
+        "month_china": 0.39114,
+        "china_nominations": 0.97321,
+        "china_nom_delta": 0.10938999999999999,
+        "ytd_shipped": 109.67887999999999,
+        "commitment": 112.0603
+      }
+    ],
+    "Milho": [
+      {
+        "date": "2026-12-07",
+        "month_total": null,
+        "month_shipped": 1.6798,
+        "nominations": 6.78956,
+        "month_china_total": null,
+        "month_china": 0,
+        "china_nominations": 0.24925,
+        "ytd_shipped": 32.96187,
+        "commitment": 39.75143
+      },
+      {
+        "date": "2026-12-08",
+        "month_total": null,
+        "month_shipped": 2.18235,
+        "nominations": 6.37506,
+        "month_china_total": null,
+        "month_china": 0,
+        "china_nominations": 0.24925,
+        "ytd_shipped": 33.46442,
+        "commitment": 39.839479999999995
+      },
+      {
+        "date": "2026-12-09",
+        "month_total": 2.18235,
+        "month_shipped": 2.28255,
+        "nominations": 7.03054,
+        "month_china_total": 3.0801252984600556,
+        "month_china": 0,
+        "china_nominations": 0.24925,
+        "ytd_shipped": 33.56462,
+        "commitment": 40.59516
+      }
+    ],
+    "Farelo": [
+      {
+        "date": "2026-12-07",
+        "month_total": null,
+        "month_shipped": 0.18203,
+        "nominations": 1.70636,
+        "region_shipped": 0.109795224,
+        "region_nominations": 0.1673,
+        "ytd_shipped": 23.076230000000002,
+        "commitment": 24.782590000000003,
+        "sourceRow": 679
+      },
+      {
+        "date": "2026-12-08",
+        "month_total": null,
+        "month_shipped": 0.35854,
+        "nominations": 1.52851,
+        "region_shipped": 0.15925111099999997,
+        "region_nominations": 0.18530000000000002,
+        "ytd_shipped": 23.252740000000003,
+        "commitment": 24.781250000000004,
+        "sourceRow": 680
+      },
+      {
+        "date": "2026-12-09",
+        "month_total": null,
+        "month_shipped": 0.48647,
+        "nominations": 1.647,
+        "region_shipped": 0.21931638099999998,
+        "region_nominations": 0.18030000000000002,
+        "ytd_shipped": 23.380670000000002,
+        "commitment": 25.02767,
+        "sourceRow": 681
+      }
+    ],
+    "Óleo": [
+      {
+        "date": "2026-12-07",
+        "month_total": null,
+        "month_shipped": 0.0423,
+        "nominations": 0.10118,
+        "region_shipped": 0.0115,
+        "region_nominations": 0.075,
+        "ytd_shipped": 1.89374,
+        "commitment": 1.99492,
+        "sourceRow": 679
+      },
+      {
+        "date": "2026-12-08",
+        "month_total": null,
+        "month_shipped": 0.0423,
+        "nominations": 0.10118,
+        "region_shipped": 0.0115,
+        "region_nominations": 0.075,
+        "ytd_shipped": 1.89374,
+        "commitment": 1.99492,
+        "sourceRow": 680
+      },
+      {
+        "date": "2026-12-09",
+        "month_total": null,
+        "month_shipped": 0.0423,
+        "nominations": 0.10118,
+        "region_shipped": 0.0115,
+        "region_nominations": 0.075,
+        "ytd_shipped": 1.89374,
+        "commitment": 1.99492,
+        "sourceRow": 681
+      }
+    ],
+    "Sorgo": [
+      {
+        "date": "2026-12-07",
+        "month_shipped": 0.0,
+        "nominations": 0.1262,
+        "ytd_shipped": 2.8083299999999998,
+        "commitment": 2.9345299999999996,
+        "month_total": null,
+        "sourceRow": 74
+      },
+      {
+        "date": "2026-12-08",
+        "month_shipped": 0.0,
+        "nominations": 0.1262,
+        "ytd_shipped": 2.8083299999999998,
+        "commitment": 2.9345299999999996,
+        "month_total": null,
+        "sourceRow": 75
+      },
+      {
+        "date": "2026-12-09",
+        "month_shipped": 0.0,
+        "nominations": 0.1262,
+        "ytd_shipped": 2.8083299999999998,
+        "commitment": 2.9345299999999996,
+        "month_total": null,
+        "sourceRow": 76
+      }
+    ]
+  },
+  "cornPortRowsAdded": [
+    [
+      "2026-12-07",
+      2.7005299999999997,
+      0.853943,
+      1.038749,
+      0.56229,
+      0.34905,
+      0.428599,
+      0.319445,
+      0.0,
+      0.0,
+      0.01425,
+      0.2737,
+      0.0,
+      6.540556,
+      2.0989780000000002
+    ],
+    [
+      "2026-12-08",
+      2.3516459999999997,
+      0.8208949999999999,
+      0.976783,
+      0.5236900000000001,
+      0.34905,
+      0.360999,
+      0.281445,
+      0.0,
+      0.0,
+      0.01425,
+      0.3277,
+      0.0,
+      6.0064579999999985,
+      1.9893299999999998
+    ],
+    [
+      "2026-12-09",
+      2.58504,
+      0.9992300000000001,
+      0.9797829999999998,
+      0.52369,
+      0.42505000000000004,
+      0.235999,
+      0.281445,
+      0.0,
+      0.0,
+      0.0,
+      0.3277,
+      0.0,
+      6.357936999999999,
+      2.229415
+    ]
+  ],
+  "soyPortRowsAdded": [
+    [
+      "2026-12-07",
+      791.8439999999999,
+      344.711,
+      460.685,
+      276.323,
+      65,
+      172,
+      132,
+      0,
+      161.7,
+      0,
+      0
+    ],
+    [
+      "2026-12-08",
+      797.107,
+      270.211,
+      258.685,
+      276.323,
+      0,
+      104,
+      132,
+      0,
+      161.7,
+      0,
+      0
+    ],
+    [
+      "2026-12-09",
+      797.107,
+      244.10727,
+      460.685,
+      276.323,
+      0,
+      172,
+      201.5,
+      0,
+      161.7,
+      0,
+      0
+    ]
+  ],
+  "exceptions": [
+    {
+      "date": "2026-12-07",
+      "product": "Milho",
+      "type": "consolidated_vs_port_nominations",
+      "consolidatedMiT": 6.78956,
+      "portMiT": 6.540556,
+      "differenceMiT": 0.24900400000000023
+    },
+    {
+      "date": "2026-12-08",
+      "product": "Soja",
+      "type": "consolidated_vs_port_nominations",
+      "consolidatedMiT": 2.136,
+      "portMiT": 2.0000259999999996,
+      "differenceMiT": 0.13597400000000048
+    },
+    {
+      "date": "2026-12-08",
+      "product": "Milho",
+      "type": "consolidated_vs_port_nominations",
+      "consolidatedMiT": 6.37506,
+      "portMiT": 6.0064579999999985,
+      "differenceMiT": 0.3686020000000019
+    },
+    {
+      "date": "2026-12-09",
+      "product": "Soja",
+      "type": "consolidated_vs_port_nominations",
+      "consolidatedMiT": 2.38142,
+      "portMiT": 2.3134222700000002,
+      "differenceMiT": 0.06799772999999965
+    },
+    {
+      "date": "2026-12-09",
+      "product": "Milho",
+      "type": "consolidated_vs_port_nominations",
+      "consolidatedMiT": 7.03054,
+      "portMiT": 6.357936999999999,
+      "differenceMiT": 0.6726030000000014
+    },
+    {
+      "date": "2026-12-09",
+      "product": "Milho",
+      "type": "monthly_china_total_inconsistent",
+      "source_month_china_total": 3.0801252984600556,
+      "month_shipped": 2.28255,
+      "month_china": 0,
+      "action": "preserved raw; do not use as reconciled China shipped"
+    }
+  ],
+  "comparison": {
+    "Soja": {
+      "activeIncludingDischarge": 2.38142227,
+      "waitingLoading": 2.38142227,
+      "consolidated": 2.38142
+    },
+    "Milho": {
+      "activeIncludingDischarge": 7.087375,
+      "waitingLoading": 7.053543,
+      "consolidated": 7.03054
+    }
+  },
+  "historicalRowsPreserved": true,
+  "newSnapshots": 85,
+  "notes": [
+    "Historical source revisions not applied; only 07, 08, 09 Dec appended. Previous partial totals kept as original snapshot observations.",
+    "Cached workbook values read from OOXML; source formulas not recalculated.",
+    "No MDIC changes.",
+    "Sorgo is reported coverage since Aug 17, not assumed YTD."
+  ]
+}

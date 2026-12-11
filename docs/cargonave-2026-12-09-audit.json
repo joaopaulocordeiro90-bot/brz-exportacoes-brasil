@@ -1,0 +1,184 @@
+{
+  "baseCommit": "819133a6518baa29bbbf502bb08db36e4338b3d4",
+  "baseVersion": "V53",
+  "oldSnapshots": 82,
+  "newSnapshots": 85,
+  "overlaps": [
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "updates": [
+    {
+      "date": "2026-12-07",
+      "sha256": "07348a0ef584555f7ff6b4d4078ab068cdd31b81277a9191687af356bfb0e88c",
+      "summary": {
+        "date": "2026-12-07",
+        "file": "CARGONAVE 12.07.2026.xlsx",
+        "rows": 339,
+        "totalQty": 17461678.207,
+        "activeQty": 14591529.75,
+        "activeLines": 282,
+        "activeCalls": 281,
+        "activeVessels": 264,
+        "byStatus": {
+          "LDNG": 1521503.0,
+          "WTNG": 12931734.75,
+          "SAILED": 2870148.456999999,
+          "DISCH": 138292.0
+        },
+        "activeCargo": {
+          "MZ": 6812562.0,
+          "SB": 2404263.0,
+          "OTHER": 5374704.75
+        },
+        "activePorts": {
+          "PARANAGUÁ": 3039935.75,
+          "ANTONINA": 29910.0,
+          "SANTOS": 5806486.0,
+          "RIO GRANDE": 877186.0,
+          "SÃO FRANCISCO DO SUL": 690599.0,
+          "TUBARÃO": 434700.0,
+          "ITAQUI": 1088813.0,
+          "ITACOATIARA": 595895.0,
+          "BARCARENA": 853943.0,
+          "ARATU": 132000.0,
+          "IMBITUBA": 27500.0,
+          "SANTARÉM": 945312.0,
+          "SANTANA": 24250.0,
+          "RIO DE JANEIRO": 23000.0,
+          "BELÉM": 22000.0
+        },
+        "unknownQuantity": 0,
+        "portsForwardFilled": 0,
+        "statusesNormalized": 0
+      },
+      "matching": {
+        "linked": 282,
+        "new": 53,
+        "ambiguous": 18,
+        "anonymous": 15
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "sha256": "e1c8bb2d9c4268beac8e15079167a487b9c6d3d91302644d91a85fc9453e8897",
+      "summary": {
+        "date": "2026-12-08",
+        "file": "CARGONAVE 12.08.2026.xlsx",
+        "rows": 343,
+        "totalQty": 17491597.137,
+        "activeQty": 13877395.23,
+        "activeLines": 272,
+        "activeCalls": 271,
+        "activeVessels": 263,
+        "byStatus": {
+          "LDNG": 1556864.0,
+          "WTNG": 12152788.23,
+          "SAILED": 3614201.906999999,
+          "DISCH": 167743.0
+        },
+        "activeCargo": {
+          "MZ": 6431896.0,
+          "SB": 2136026.0,
+          "OTHER": 5309473.23
+        },
+        "activePorts": {
+          "PARANAGUÁ": 2877732.75,
+          "ANTONINA": 29910.0,
+          "SANTOS": 5201222.48,
+          "RIO GRANDE": 886899.0,
+          "SÃO FRANCISCO DO SUL": 745599.0,
+          "TUBARÃO": 423700.0,
+          "ITAQUI": 1082879.0,
+          "ITACOATIARA": 557895.0,
+          "BARCARENA": 885895.0,
+          "ARATU": 132000.0,
+          "IMBITUBA": 27500.0,
+          "SANTARÉM": 923081.0,
+          "SANTANA": 24250.0,
+          "RIO DE JANEIRO": 23000.0,
+          "RECIFE": 33832.0,
+          "BELÉM": 22000.0
+        },
+        "unknownQuantity": 0,
+        "portsForwardFilled": 0,
+        "statusesNormalized": 0
+      },
+      "matching": {
+        "linked": 288,
+        "new": 50,
+        "ambiguous": 16,
+        "anonymous": 5
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "sha256": "9cb99d0cd883339a94cf1d1ac44574803d89196e4cafbda3d72d5b2178b36a36",
+      "summary": {
+        "date": "2026-12-09",
+        "file": "CARGONAVE 12.09.2026.xlsx",
+        "rows": 370,
+        "totalQty": 18935773.927,
+        "activeQty": 14996787.02,
+        "activeLines": 290,
+        "activeCalls": 290,
+        "activeVessels": 272,
+        "byStatus": {
+          "LDNG": 1657634.0,
+          "WTNG": 13148810.02,
+          "SAILED": 3938986.906999999,
+          "DISCH": 190343.0
+        },
+        "activeCargo": {
+          "MZ": 7087375.0,
+          "SB": 2381422.27,
+          "OTHER": 5527989.75
+        },
+        "activePorts": {
+          "PARANAGUÁ": 2813982.75,
+          "ANTONINA": 29910.0,
+          "SANTOS": 5906283.0,
+          "RIO GRANDE": 860795.27,
+          "SÃO FRANCISCO DO SUL": 688599.0,
+          "TUBARÃO": 423700.0,
+          "ITAQUI": 1105479.0,
+          "ITACOATIARA": 557895.0,
+          "BARCARENA": 1253230.0,
+          "ARATU": 262500.0,
+          "IMBITUBA": 27500.0,
+          "SANTARÉM": 988081.0,
+          "RIO DE JANEIRO": 23000.0,
+          "RECIFE": 33832.0,
+          "BELÉM": 22000.0
+        },
+        "unknownQuantity": 0,
+        "portsForwardFilled": 0,
+        "statusesNormalized": 0
+      },
+      "matching": {
+        "linked": 305,
+        "new": 59,
+        "ambiguous": 19,
+        "anonymous": 14
+      }
+    }
+  ],
+  "oldModuleSHA256": {
+    "data/brz-physical-data.js": "510e39fe22aab16f42588e6b63be83bd72bfbf4a5df6e8ad764c021e0bb22158",
+    "data/cargonavi-data.js": "93a3d5006f8800da13f987b407bcc52f8d2de3718db90f9291673a9263d735ed"
+  },
+  "newModuleSHA256": {
+    "data/brz-physical-data.js": "ff5dd284015cd43ff49a13824cb7ac63d92e0ab54e16baa1774f08613838b73c",
+    "data/cargonavi-data.js": "05e68095c79ed72ffe5bdf91ba1e3818b1592780f4d231d8f614b8a1039d8331"
+  },
+  "historicalSnapshotsPreserved": true,
+  "officialAndProgramsPreserved": true,
+  "consolidatedProgramCutoff": "2026-12-04",
+  "officialCutoff": "2026-11",
+  "cargonaveCutoff": "2026-12-09",
+  "limitations": [
+    "Longitudinal matching is a conservative implementation of the documented V52 method; the original matching parser was not available for a byte-identical implementation.",
+    "Browser and deployment tests pending."
+  ]
+}
