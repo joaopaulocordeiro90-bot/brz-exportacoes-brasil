@@ -33,15 +33,15 @@
     'cargas':'cargo lines','carga':'cargo line','escalas':'port calls','escala':'port call','navios':'vessels','navio':'vessel',
     'Buscar navio, porto, trader, destino ou berço':'Search vessel, port, charterer, destination or berth',
     'Todos os portos':'All ports','Todas as commodities':'All commodities','Todos os status':'All statuses','Todos os traders':'All charterers','Todos os destinos':'All destinations',
-    'Limpar':'Clear','Visão Geral':'Overview','Portos & Berços':'Ports & Berths','Fluxos & Traders':'Flows & Charterers','Navios':'Vessels','Análises':'Analytics','Histórico':'History','posições':'snapshots','Posições':'Snapshots','Última posição':'Latest snapshot','Sobre a primeira posição':'Versus first snapshot','Cobertura comparável':'Comparable coverage','SAILED fora da tendência':'SAILED excluded from trend','Controle de comparabilidade':'Comparability control','Fotografia atual':'Current snapshot','A aba Visão Geral continua mostrando todos os status da posição mais recente.':'The Overview tab still shows every status in the latest snapshot.','Em 04/08 e 04/11 o relatório reduziu a retenção de navios já zarpados. Por isso, a tendência usa somente WTNG + LDNG + DISCH.':'On Aug 04 and Nov 04 the report reduced retention of already sailed vessels. The trend therefore uses only WTNG + LDNG + DISCH.','Fonte: Cargonavi · posições diárias anexadas':'Source: Cargonavi · attached daily snapshots','Fonte: Cargonavi · posição atual':'Source: Cargonavi · current snapshot','Pipeline ativo no tempo':'Active pipeline over time','Série comparável: WTNG + LDNG + DISCH':'Comparable series: WTNG + LDNG + DISCH','Composição operacional':'Operational mix','Volume ativo por status em cada posição':'Active volume by status at each snapshot','Mix agrícola do pipeline':'Agricultural pipeline mix','Soja, milho e demais cargas ativas':'Soybean, corn and other active cargoes','Escalas ativas':'Active port calls','Contagem deduplicada de escalas por posição':'Deduplicated port calls by snapshot','Variação entre posições':'Change between snapshots','Mudança percentual do pipeline ativo':'Percentage change in the active pipeline','Portos no tempo':'Ports over time','Cinco maiores médias do pipeline ativo':'Five largest average active pipelines','Auditoria por posição':'Snapshot audit','Valores usados na série histórica':'Values used in the historical series','Linhas':'Rows','Volume bruto':'Gross volume','Volume bruto t':'Gross volume t','Pipeline ativo t':'Active pipeline t','Navios ativos':'Active vessels','Soja ativa':'Active soybean','Soja ativa t':'Active soybean t','Milho ativo t':'Active corn t','Outros ativos t':'Other active t',
+    'Limpar':'Clear','Visão Geral':'Overview','Portos & Berços':'Ports & Berths','Fluxos & Traders':'Flows & Charterers','Navios':'Vessels','Análises':'Analytics','Histórico':'History','posições':'snapshots','Posições':'Snapshots','Última posição':'Latest snapshot','Sobre a primeira posição':'Versus first snapshot','Cobertura comparável':'Comparable coverage','Embarques reportados fora da tendência':'SAILED excluded from trend','Controle de comparabilidade':'Comparability control','Fotografia atual':'Current snapshot','A aba Visão Geral continua mostrando todos os status da posição mais recente.':'The Overview tab still shows every status in the latest snapshot.','Em 04/08 e 04/11 o relatório reduziu a retenção de navios já zarpados. Por isso, a tendência usa somente aguardando + em carregamento + descarga.':'On Aug 04 and Nov 04 the report reduced retention of already sailed vessels. The trend therefore uses only aguardando + em carregamento + descarga.','Fonte: Cargonavi · posições diárias anexadas':'Source: Cargonavi · attached daily snapshots','Fonte: Cargonavi · posição atual':'Source: Cargonavi · current snapshot','Volume em operação por data':'Active pipeline over time','Série comparável: aguardando + em carregamento + descarga':'Comparable series: aguardando + em carregamento + descarga','Composição operacional':'Operational mix','Volume ativo por status em cada posição':'Active volume by status at each snapshot','Mix agrícola do pipeline':'Agricultural pipeline mix','Soja, milho e demais cargas ativas':'Soybean, corn and other active cargoes','Escalas ativas':'Active port calls','Contagem deduplicada de escalas por posição':'Deduplicated port calls by snapshot','Variação entre posições':'Change between snapshots','Mudança percentual do volume em operação':'Percentage change in the active pipeline','Portos no tempo':'Ports over time','Cinco maiores médias do volume em operação':'Five largest average active pipelines','Auditoria por posição':'Snapshot audit','Valores usados na série histórica':'Values used in the historical series','Linhas':'Rows','Volume bruto':'Gross volume','Volume bruto t':'Gross volume t','Volume em operação t':'Active pipeline t','Navios ativos':'Active vessels','Soja ativa':'Active soybean','Soja ativa t':'Active soybean t','Milho ativo t':'Active corn t','Outros ativos t':'Other active t',
     'Inteligência por produto':'Intelligence by product','Leitura integrada do estoque, execução, fila, concentração e rotas':'Integrated view of inventory, execution, queue, concentration and routes',
     'Todas agrícolas':'All agricultural','Complexo soja':'Soy complex','Farelos':'Meals','Óleos vegetais':'Vegetable oils','Fertilizantes':'Fertilizers',
-    'Volume total':'Total volume','Pipeline ativo':'Active pipeline','Concluído':'Completed','Principal destino':'Leading destination','Pressão portuária':'Port pressure','Concentração de demanda':'Demand concentration','Definição comercial':'Commercial definition',
-    'Status operacional':'Operational status','Participação de cada etapa no volume':'Share of each stage in volume','Curva semanal de ETB':'Weekly ETB curve','Volume por semana e status':'Volume by week and status',
-    'Horizonte do pipeline ativo':'Active pipeline horizon','Distribuição dos embarques ainda não concluídos':'Distribution of port calls not yet completed','Volume ativo por porto':'Active volume by port','WTNG + LDNG + DISCH':'WTNG + LDNG + DISCH',
+    'Volume total':'Total volume','Volume em operação':'Active pipeline','Concluído':'Completed','Principal destino':'Leading destination','Pressão portuária':'Port pressure','Concentração de demanda':'Demand concentration','Definição comercial':'Commercial definition',
+    'Status operacional':'Operational status','Participação de cada etapa no volume':'Share of each stage in volume','Previsão de atracação por semana':'Weekly ETB curve','Volume por semana e status':'Volume by week and status',
+    'Programação das cargas em operação':'Active pipeline horizon','Distribuição dos embarques ainda não concluídos':'Distribution of port calls not yet completed','Volume ativo por porto':'Active volume by port','aguardando + em carregamento + descarga':'aguardando + em carregamento + descarga',
     'Execução por porto':'Port execution','Composição percentual por status':'Percentage composition by status','Destinos e origens':'Destinations and origins','Principais participações do line-up':'Leading line-up shares',
     'Destino líder por porto':'Leading destination by port','Concentração da principal rota de cada porto':'Concentration of each port’s leading route','Top traders por volume':'Top charterers by volume','Participação comercial no produto':'Commercial share in the product',
-    'Rotas porto → destino':'Port → destination routes','Fluxos físicos mais relevantes':'Most relevant physical flows','Fila atual por porto':'Current queue by port','Espera mediana dos navios WTNG':'Median wait of WTNG vessels',
+    'Rotas porto → destino':'Port → destination routes','Fluxos físicos mais relevantes':'Most relevant physical flows','Fila atual por porto':'Current queue by port','Espera mediana dos navios aguardando':'Median wait of WTNG vessels',
     'Perfil dos lotes':'Cargo lot profile','Escalas por faixa de tamanho':'Port calls by size bracket','Destino definido x C/P':'Defined destination vs C/P','Grau de definição do line-up':'Line-up definition level',
     'Vencido':'Overdue','0–7 dias':'0–7 days','8–15 dias':'8–15 days','16–30 dias':'16–30 days','Mais de 30 dias':'Over 30 days','>30 dias':'>30 days','Definido':'Defined','Outros':'Others',
     'Até 30 kt':'Up to 30 kt','30–50 kt':'30–50 kt','50–70 kt':'50–70 kt','Mais de 70 kt':'Over 70 kt','Escalas por faixa':'Port calls by bracket','dias de espera':'waiting days',
@@ -49,15 +49,15 @@
     'Volume no line-up':'Line-up volume','Escalas':'Port calls','Aguardando':'Waiting','Carregando':'Loading','Embarcado':'Sailed','Descarga':'Discharging',
     'nomes de navios':'vessel names','do volume':'of volume','espera mediana':'median wait','dias':'days','dia':'day','Mi t':'Mmt','mil t':'kt','t':'t',
     'Status do line-up':'Line-up status','Participação por volume':'Share by volume','Portos líderes':'Leading ports','Volume e participação':'Volume and share',
-    'Curva por semana de ETB':'ETB weekly curve','Volume programado por status':'Scheduled volume by status','Mix de commodities':'Commodity mix','Principais destinos':'Leading destinations',
-    'Fila por porto':'Queue by port','Escalas aguardando e volume':'Waiting port calls and volume','Terminais mais pressionados':'Most pressured terminals','Volume ativo em WTNG + LDNG':'Active WTNG + LDNG volume',
+    'Previsão de atracação por semana':'ETB weekly curve','Volume programado por status':'Scheduled volume by status','Mix de commodities':'Commodity mix','Principais destinos':'Leading destinations',
+    'Fila por porto':'Queue by port','Escalas aguardando e volume':'Waiting port calls and volume','Volume em operação por terminal':'Most pressured terminals','Volume ativo em aguardando + em carregamento':'Active aguardando + em carregamento volume',
     'Desempenho por porto':'Port performance','Leitura completa da fotografia operacional':'Complete operational snapshot view','Porto':'Port','Volume':'Volume','Trader':'Charterer','Destino':'Destination','Commodity':'Commodity','Status':'Status','Berço':'Berth',
     'Fila':'Queue','Espera mediana':'Median wait','Top traders':'Top charterers','Top destinos':'Top destinations','Rotas principais':'Leading routes','Porto → commodity → destino':'Port → commodity → destination',
-    'Concentração por porto':'Port concentration','Concentração por trader':'Charterer concentration','Concentração por destino':'Destination concentration','HHI':'HHI',
+    'Concentração por porto':'Port concentration','Concentração por trader':'Charterer concentration','Concentração por destino':'Destination concentration','HHI':'Concentration index',
     'Lista de navios e cargas':'Vessel and cargo list','Registros filtrados da fotografia diária':'Filtered records from the daily snapshot','Navio':'Vessel','ARR / ETA':'ARR / ETA','Quantidade':'Quantity',
     'Anterior':'Previous','Próxima':'Next','Página':'Page','de':'of','Sem registros para os filtros selecionados.':'No records match the selected filters.',
     'Base filtrada':'Filtered base','registro BALANCE sem volume':'BALANCE record without volume','registros BALANCE sem volume':'BALANCE records without volume',
-    'Histórico diário incorporado. A tendência comparável usa o pipeline ativo (WTNG + LDNG + DISCH); SAILED permanece na fotografia atual.':'Daily history incorporated. The comparable trend uses the active pipeline (WTNG + LDNG + DISCH); SAILED remains in the current snapshot.',
+    'Histórico diário incorporado. A tendência comparável usa o volume em operação (aguardando + em carregamento + descarga); embarque reportado permanece na fotografia atual.':'Daily history incorporated. The comparable trend uses the active pipeline (aguardando + em carregamento + descarga); SAILED remains in the current snapshot.',
     'Carregando base Cargonavi…':'Loading Cargonavi data…','Não foi possível abrir a base Cargonavi neste navegador.':'The Cargonavi data could not be opened in this browser.',
     'Soja':'Soybeans','Milho':'Corn','Farelo/Pellets de soja':'Soybean meal/pellets','Açúcar':'Sugar','Farelo alto teor proteico':'High-protein meal','Farelo baixo teor proteico':'Low-protein meal',
     'Óleo de soja':'Soybean oil','Fertilizante':'Fertilizer','Trigo':'Wheat','Arroz':'Rice','Cavaco de madeira':'Wood chips','Ferro-gusa':'Pig iron','Concentrado de cobre':'Copper concentrate',
@@ -123,7 +123,7 @@
     $('cg-export')?.setAttribute('aria-label',t('Exportar CSV filtrado'));
     const tabs={overview:'Visão Geral',ports:'Portos & Berços',flows:'Fluxos & Traders',history:'Histórico',vessels:'Navios',analytics:'Análises'};
     document.querySelectorAll('[data-cg-tab]').forEach(b=>b.textContent=t(tabs[b.dataset.cgTab]));
-    const note=$('cg-note');if(note)note.textContent=t('Histórico diário incorporado. A tendência comparável usa o pipeline ativo (WTNG + LDNG + DISCH); SAILED permanece na fotografia atual.');
+    const note=$('cg-note');if(note)note.textContent=t('Histórico diário incorporado. A tendência comparável usa o volume em operação (aguardando + em carregamento + descarga); embarque reportado permanece na fotografia atual.');
   }
   function kpi(label,value,sub,color){return '<div class="cg-kpi" style="--kpi:'+color+'"><div class="cg-kpi-label">'+esc(t(label))+'</div><div class="cg-kpi-value">'+value+'</div><div class="cg-kpi-sub">'+sub+'</div></div>';}
   function renderKpis(data){
@@ -164,7 +164,7 @@
     return '<div class="cg-grid">'+
       card('Status do line-up','Participação por volume',renderStatus(data),'cg-compact')+
       card('Portos líderes','Volume e participação',hbars(ports,9),'cg-compact')+
-      card('Curva por semana de ETB','Volume programado por status',renderWeekly(data),'cg-wide')+
+      card('Previsão de atracação por semana','Volume programado por status',renderWeekly(data),'cg-wide')+
       card('Mix de commodities','Volume e participação',hbars(cargo,9,x=>cargoLabel(x.key)))+
       card('Principais destinos','Volume e participação',hbars(dest,9))+
     '</div>';
@@ -179,7 +179,7 @@
     const active=groupBy(data.filter(r=>r.status==='WTNG'||r.status==='LDNG'),r=>r.berth);
     return '<div class="cg-grid">'+
       card('Fila por porto','Escalas aguardando e volume',hbars(waiting,11,x=>x.key+' · '+x.calls.size+' '+t(x.calls.size===1?'escala':'escalas')))+
-      card('Terminais mais pressionados','Volume ativo em WTNG + LDNG',hbars(active,11))+
+      card('Volume em operação por terminal','Volume ativo em aguardando + em carregamento',hbars(active,11))+
       card('Desempenho por porto','Leitura completa da fotografia operacional',renderPortTable(data),'cg-wide')+
     '</div>';
   }
@@ -190,7 +190,7 @@
   }
   function renderFlows(data){
     const charterers=groupBy(data,r=>r.chartererNorm),dest=groupBy(data,r=>r.destinationNorm);
-    const conc='<div class="cg-conc">'+[['Concentração por porto',hhi(data,r=>r.port)],['Concentração por trader',hhi(data,r=>r.chartererNorm)],['Concentração por destino',hhi(data,r=>r.destinationNorm)]].map(x=>'<div class="cg-conc-card"><span>'+esc(t(x[0]))+' · HHI</span><b>'+fmtNum(x[1],0)+'</b></div>').join('')+'</div>';
+    const conc='<div class="cg-conc">'+[['Concentração por porto',hhi(data,r=>r.port)],['Concentração por trader',hhi(data,r=>r.chartererNorm)],['Concentração por destino',hhi(data,r=>r.destinationNorm)]].map(x=>'<div class="cg-conc-card"><span>'+esc(t(x[0]))+' · '+esc(t('HHI'))+'</span><b>'+fmtNum(x[1],0)+'</b></div>').join('')+'</div>';
     return conc+'<div class="cg-grid">'+
       card('Top traders','Volume e participação',hbars(charterers,11))+
       card('Top destinos','Volume e participação',hbars(dest,11))+
@@ -315,15 +315,15 @@
     const chipsStatus=cgChips(st.map(x=>[statusLabel(x.key),CG_STATUS_VAR[x.key]]));
     return [
       {id:'cg1',html:mdicCardHTML(t('Status operacional'),t('Participação de cada etapa no volume'),[],mdicPie('cg-status',statusPie,[U.label,1,U.dec]),src,U.label)},
-      {id:'cg2',html:mdicCardHTML(t('Curva semanal de ETB'),t('Volume por semana e status'),chipsStatus,cgStackedSvg('cg-etb',weekX,stSeries,U.dec,false),src,U.label)},
-      {id:'cg3',html:mdicCardHTML(t('Horizonte do pipeline ativo'),t('Distribuição dos embarques ainda não concluídos'),cgChips([[t('Pipeline ativo'),'--c1']]),mdicBars('cg-horizonte',horizonItems,'--c1',U.dec),src,U.label)},
-      {id:'cg4',html:mdicCardHTML(t('Volume ativo por porto'),t('WTNG + LDNG + DISCH'),cgChips([[t('Pipeline ativo'),'--c1']]),mdicHBars('cg-portos-ativos',activePortItems,'--c1',U.dec),src,U.label)},
+      {id:'cg2',html:mdicCardHTML(t('Previsão de atracação por semana'),t('Volume por semana e status'),chipsStatus,cgStackedSvg('cg-etb',weekX,stSeries,U.dec,false),src,U.label)},
+      {id:'cg3',html:mdicCardHTML(t('Programação das cargas em operação'),t('Distribuição dos embarques ainda não concluídos'),cgChips([[t('Volume em operação'),'--c1']]),mdicBars('cg-horizonte',horizonItems,'--c1',U.dec),src,U.label)},
+      {id:'cg4',html:mdicCardHTML(t('Volume ativo por porto'),t('aguardando + em carregamento + descarga'),cgChips([[t('Volume em operação'),'--c1']]),mdicHBars('cg-portos-ativos',activePortItems,'--c1',U.dec),src,U.label)},
       {id:'cg5',html:mdicCardHTML(t('Execução por porto'),t('Composição percentual por status'),chipsStatus,cgStackedSvg('cg-execucao',m.portExecution.map(x=>cgShortPort(x.key)),execSeries,1,true),src,'%')},
       {id:'cg6',html:mdicCardHTML(t('Destinos e origens'),t('Principais participações do line-up'),[],mdicPie('cg-destinos',destPie,[U.label,1,U.dec]),src,U.label)},
       {id:'cg7',html:mdicCardHTML(t('Destino líder por porto'),t('Concentração da principal rota de cada porto'),cgChips([[t('Principal destino'),'--c1'],[t('Outros'),'--c4']]),cgStackedSvg('cg-lider-porto',m.portDestination.map(x=>cgShortPort(x.key)),leadSeries,1,true),src,'%')},
       {id:'cg8',html:mdicCardHTML(t('Top traders por volume'),t('Participação comercial no produto'),cgChips([[t('Trader'),'--c2']]),mdicHBars('cg-traders',traderItems,'--c2',U.dec),src,U.label)},
       {id:'cg9',html:mdicCardHTML(t('Rotas porto → destino'),t('Fluxos físicos mais relevantes'),[],mdicSankey('cg-rotas',routePairs,[U.label,1,U.dec]),src,U.label)},
-      {id:'cg10',html:mdicCardHTML(t('Fila atual por porto'),t('Espera mediana dos navios WTNG'),cgChips([[t('dias de espera'),'--c3']]),mdicHBars('cg-fila',queueItems,'--c3',0),src,t('dias'))},
+      {id:'cg10',html:mdicCardHTML(t('Fila atual por porto'),t('Espera mediana dos navios aguardando'),cgChips([[t('dias de espera'),'--c3']]),mdicHBars('cg-fila',queueItems,'--c3',0),src,t('dias'))},
       {id:'cg11',html:mdicCardHTML(t('Perfil dos lotes'),t('Escalas por faixa de tamanho'),cgChips([[t('Escalas por faixa'),'--c2']]),mdicBars('cg-lotes',lotItems,'--c2',0),src,t('escalas'))},
       {id:'cg12',html:mdicCardHTML(t('Destino definido x C/P'),t('Grau de definição do line-up'),[],mdicPie('cg-definicao',definedPie,[U.label,1,U.dec]),src,U.label)}
     ].concat(m.isAgri?agriCardDefs(m,U,sv,src):[]);
@@ -351,8 +351,8 @@
     return {
       cg1:{kind:'donut',callouts:true,items:st.filter(x=>x.qty/m.total>=.0005).map(x=>({n:x.key,v:sv(x.qty),c:statusColor[x.key]})),fmt:U.dec,unit:' '+U.label},
       cg2:{kind:'bars',x:m.weeks.map(w=>fmtWeek(w.key)),stacked:true,series:st.map(x=>({n:statusLabel(x.key),c:statusColor[x.key],v:m.weeks.map(w=>sv(w[x.key]||0))})),fmt:U.dec,unit:' '+U.label},
-      cg3:{kind:'bars',x:m.horizonKeys.filter(k=>m.horizon[k]>0).map(k=>t(k==='Mais de 30 dias'?'>30 dias':k)),series:[{n:t('Pipeline ativo'),c:c(1),v:m.horizonKeys.filter(k=>m.horizon[k]>0).map(k=>sv(m.horizon[k]))}],fmt:U.dec,unit:' '+U.label},
-      cg4:{kind:'hbars',x:m.activePorts.map(x=>cgShortPort(x.key)),series:[{n:t('Pipeline ativo'),c:c(1),v:m.activePorts.map(x=>sv(x.qty))}],fmt:U.dec,unit:' '+U.label},
+      cg3:{kind:'bars',x:m.horizonKeys.filter(k=>m.horizon[k]>0).map(k=>t(k==='Mais de 30 dias'?'>30 dias':k)),series:[{n:t('Volume em operação'),c:c(1),v:m.horizonKeys.filter(k=>m.horizon[k]>0).map(k=>sv(m.horizon[k]))}],fmt:U.dec,unit:' '+U.label},
+      cg4:{kind:'hbars',x:m.activePorts.map(x=>cgShortPort(x.key)),series:[{n:t('Volume em operação'),c:c(1),v:m.activePorts.map(x=>sv(x.qty))}],fmt:U.dec,unit:' '+U.label},
       cg5:{kind:'bars',x:m.portExecution.map(x=>cgShortPort(x.key)),stacked:true,ymin:0,ymax:100,series:st.map(x=>({n:statusLabel(x.key),c:statusColor[x.key],v:m.portExecution.map(p=>p.by[x.key]||0)})),fmt:1,unit:'%'},
       cg6:{kind:'donut',callouts:true,items:m.destinations.map((x,i)=>({n:cgShortDest(x.key),v:sv(x.qty),c:destColors[i%destColors.length]})),fmt:U.dec,unit:' '+U.label},
       cg7:{kind:'bars',x:m.portDestination.map(x=>cgShortPort(x.key)),stacked:true,ymin:0,ymax:100,series:[{n:t('Principal destino'),c:c(1),v:m.portDestination.map(x=>x.share)},{n:t('Outros'),c:c(4),v:m.portDestination.map(x=>x.other)}],fmt:1,unit:'%'},
@@ -390,14 +390,14 @@
         // soja x milho por semana
         const sojaW=weeks.map(w=>sv(data.filter(r=>r.etb&&weekStart(r.etb)===w.key&&r.cargo==='SB').reduce((s,r)=>s+q(r),0)));
         const milhoW=weeks.map(w=>sv(data.filter(r=>r.etb&&weekStart(r.etb)===w.key&&/^(CN|MZ|CORN)$/.test(r.cargo)).reduce((s,r)=>s+q(r),0)));
-        // espera por porto (WTNG)
+        // espera por porto (aguardando)
         const waitPort=ports.map(g=>{const ws=g.items.filter(r=>r.status==='WTNG'&&r.arrEta&&r.etb).map(r=>days(r.arrEta,r.etb)).filter(v=>v>=0&&v<=90);return {key:g.key,wait:ws.length?ws.sort((a,b)=>a-b)[Math.floor(ws.length/2)]:0};}).filter(x=>x.wait>0).sort((a,b)=>b.wait-a.wait).slice(0,8);
         // fila que vem (WTNG por porto)
         const queue=groupBy(data.filter(r=>r.status==='WTNG'),r=>r.port).slice(0,8);
         const wkX=weeks.map(w=>w.key);
         return [
           {id:'cgo1',t:t('Curva de embarques'),s:t('Volume semanal por status · linha = hoje'),chips:chipsStatus,svg:cgForwardCurve('cgo1',weeks,stSeries,nowIdx,U.dec),wide:true},
-          {id:'cgo2',t:t('Onde vai apertar'),s:t('Fila aguardando por porto (WTNG)'),chips:[],svg:mdicHBars('cgo2',queue.map(x=>[cgShortPort(x.key),sv(x.qty)]),'--c3',U.dec)},
+          {id:'cgo2',t:t('Volume aguardando por porto'),s:t('Fila aguardando por porto (aguardando)'),chips:[],svg:mdicHBars('cgo2',queue.map(x=>[cgShortPort(x.key),sv(x.qty)]),'--c3',U.dec)},
           {id:'cgo3',t:t('Espera mediana por porto'),s:t('Dias entre chegada e atracação'),chips:[],svg:mdicHBars('cgo3',waitPort.map(x=>[cgShortPort(x.key),x.wait]),'--c6',0)},
           {id:'cgo4',t:t('Demanda da China no tempo'),s:t('% do volume semanal destinado à China'),chips:[],svg:mdicLines('cgo4',[{v:'--c1',pts:chinaShare}],weeks.map(w=>fmtWeek(w.key)),0,'%')},
           {id:'cgo5',t:t('Transição soja x milho'),s:t('Volume semanal por grão'),chips:cgChips([[t('Soja'),'--c2'],[t('Milho'),'--c3']]),svg:mdicLines('cgo5',[{v:'--c2',pts:sojaW},{v:'--c3',pts:milhoW}],weeks.map(w=>fmtWeek(w.key)),U.dec)},
@@ -405,8 +405,8 @@
         ];
       })(),
       ports:[
-        {id:'cgp1',t:t('Fila por porto'),s:t('Volume aguardando (WTNG)'),chips:[],svg:mdicHBars('cgp1',wtng.slice(0,10).map(x=>[cgShortPort(x.key),sv(x.qty)]),'--c3',U.dec)},
-        {id:'cgp2',t:t('Terminais pressionados'),s:t('Ativo em WTNG + LDNG'),chips:[],svg:mdicHBars('cgp2',active.slice(0,10).map(x=>[cgShortBerth(x.key),sv(x.qty)]),'--c1',U.dec)},
+        {id:'cgp1',t:t('Fila por porto'),s:t('Volume aguardando (aguardando)'),chips:[],svg:mdicHBars('cgp1',wtng.slice(0,10).map(x=>[cgShortPort(x.key),sv(x.qty)]),'--c3',U.dec)},
+        {id:'cgp2',t:t('Volume em operação por terminal'),s:t('Ativo em aguardando + em carregamento'),chips:[],svg:mdicHBars('cgp2',active.slice(0,10).map(x=>[cgShortBerth(x.key),sv(x.qty)]),'--c1',U.dec)},
         {id:'cgp3',t:t('Concentração portuária'),s:t('Volume por porto'),chips:[],svg:mdicPie('cgp3',ports.slice(0,7).map((x,i)=>[cgShortPort(x.key),sv(x.qty),dv[i%dv.length]]),[U.label,1,U.dec])}
       ],
       flows:[
@@ -450,7 +450,7 @@
     const total=m.total||1,activeShare=m.activeQty/total*100,doneShare=m.completed/total*100,leadShare=m.leadDest.qty/total*100;
     return '<div class="cg-analytics-kpis">'+
       kpi('Volume total',fmtVol(m.total),esc(t((ANALYTICS_PRODUCTS[state.analyticsProduct]||{}).label||'Soja')),'#0D9488')+
-      kpi('Pipeline ativo',fmtVol(m.activeQty),fmtPct(activeShare)+' '+esc(t('do volume')),'#B5963E')+
+      kpi('Volume em operação',fmtVol(m.activeQty),fmtPct(activeShare)+' '+esc(t('do volume')),'#B5963E')+
       kpi('Concluído',fmtVol(m.completed),fmtPct(doneShare)+' '+esc(t('do volume')),'#1A3A5C')+
       kpi('Escalas',fmtNum(m.calls.length,0),fmtNum(new Set(m.data.map(r=>r.vessel)).size,0)+' '+esc(t('nomes de navios')),'#4C7FA5')+
       kpi('Principal destino',esc(m.leadDest.key),fmtPct(leadShare)+' '+esc(t('do volume')),'#0D9488')+
@@ -460,7 +460,7 @@
   function analyticsStory(m){
     const total=m.total||1,activeShare=m.activeQty/total*100,portShare=m.activeQty?m.leadActivePort.qty/m.activeQty*100:0,leadShare=m.leadDest.qty/total*100,cpShare=m.cp/total*100,name=t((ANALYTICS_PRODUCTS[state.analyticsProduct]||{}).label||'Soja');
     const a=lang()===EN?name+' totals '+fmtVol(m.total)+' in the line-up; '+fmtPct(activeShare)+' remains active between queue, loading or discharge.':name+' soma '+fmtVol(m.total)+' no line-up; '+fmtPct(activeShare)+' ainda está ativo entre espera, carregamento ou descarga.';
-    const b=lang()===EN?m.leadActivePort.key+' concentrates '+fmtPct(portShare)+' of the active pipeline'+(m.waitMedian!=null?', while the current median wait is '+fmtNum(m.waitMedian,0)+' days.':'.'):m.leadActivePort.key+' concentra '+fmtPct(portShare)+' do pipeline ativo'+(m.waitMedian!=null?', enquanto a espera mediana atual é de '+fmtNum(m.waitMedian,0)+' dias.':'.');
+    const b=lang()===EN?m.leadActivePort.key+' concentrates '+fmtPct(portShare)+' of the active pipeline'+(m.waitMedian!=null?', while the current median wait is '+fmtNum(m.waitMedian,0)+' days.':'.'):m.leadActivePort.key+' concentra '+fmtPct(portShare)+' do volume em operação'+(m.waitMedian!=null?', enquanto a espera mediana atual é de '+fmtNum(m.waitMedian,0)+' dias.':'.');
     const c=lang()===EN?m.leadDest.key+' represents '+fmtPct(leadShare)+' of volume; '+fmtPct(cpShare)+' is still reported as C/P.':m.leadDest.key+' responde por '+fmtPct(leadShare)+' do volume; '+fmtPct(cpShare)+' ainda aparece como C/P.';
     return '<div class="cg-story"><div class="cg-story-item"><b>'+esc(t('Pressão portuária'))+'</b><span>'+esc(a)+'</span></div><div class="cg-story-item"><b>'+esc(t('Concentração de demanda'))+'</b><span>'+esc(b)+'</span></div><div class="cg-story-item"><b>'+esc(t('Definição comercial'))+'</b><span>'+esc(c)+'</span></div></div>';
   }
@@ -501,18 +501,18 @@
     const portVars=['--c2','--c1','--c3','--c6','--c7'];
     const portSeries=m.topPorts.map((p,i)=>({v:portVars[i],pts:m.H.map(h=>m.sv((h.activePorts||{})[p]||0))}));
     return [
-      {id:'cgh1',html:mdicCardHTML(t('Pipeline ativo no tempo'),t('Série comparável: WTNG + LDNG + DISCH'),cgChips([[t('Pipeline ativo'),'--c1']]),mdicLines('cgh1',[{v:'--c1',pts:m.H.map(h=>m.sv(h.activeQty))}],m.x,m.U.dec),src,m.U.label)},
+      {id:'cgh1',html:mdicCardHTML(t('Volume em operação por data'),t('Série comparável: aguardando + em carregamento + descarga'),cgChips([[t('Volume em operação'),'--c1']]),mdicLines('cgh1',[{v:'--c1',pts:m.H.map(h=>m.sv(h.activeQty))}],m.x,m.U.dec),src,m.U.label)},
       {id:'cgh2',html:mdicCardHTML(t('Composição operacional'),t('Volume ativo por status em cada posição'),chipsStatus,cgStackedSvg('cgh2',m.x,statusSeries,m.U.dec,false),src,m.U.label)},
       {id:'cgh3',html:mdicCardHTML(t('Mix agrícola do pipeline'),t('Soja, milho e demais cargas ativas'),cgChips([[t('Soja'),'--c2'],[t('Milho'),'--c3'],[t('Outros'),'--c4']]),cgStackedSvg('cgh3',m.x,cargoSeries,m.U.dec,false),src,m.U.label)},
       {id:'cgh4',html:mdicCardHTML(t('Escalas ativas'),t('Contagem deduplicada de escalas por posição'),cgChips([[t('Escalas'),'--c2']]),mdicLines('cgh4',[{v:'--c2',pts:m.H.map(h=>h.activeCalls)}],m.x,0),src,t('escalas'))},
-      {id:'cgh5',nodyn:true,html:mdicCardHTML(t('Variação entre posições'),t('Mudança percentual do pipeline ativo'),cgChips([[t('alta'),'--c1'],[t('queda'),'--c3']]),mdicDelta('cgh5',m.x.map((x,i)=>[x,m.delta[i]])),src,'%')},
-      {id:'cgh6',html:mdicCardHTML(t('Portos no tempo'),t('Cinco maiores médias do pipeline ativo'),m.topPorts.map((p,i)=>[cgShortPort(p),portVars[i],CG_HEX[[2,1,3,6,7][i]]]),mdicLines('cgh6',portSeries,m.x,m.U.dec),src,m.U.label)}
+      {id:'cgh5',nodyn:true,html:mdicCardHTML(t('Variação entre posições'),t('Mudança percentual do volume em operação'),cgChips([[t('alta'),'--c1'],[t('queda'),'--c3']]),mdicDelta('cgh5',m.x.map((x,i)=>[x,m.delta[i]])),src,'%')},
+      {id:'cgh6',html:mdicCardHTML(t('Portos no tempo'),t('Cinco maiores médias do volume em operação'),m.topPorts.map((p,i)=>[cgShortPort(p),portVars[i],CG_HEX[[2,1,3,6,7][i]]]),mdicLines('cgh6',portSeries,m.x,m.U.dec),src,m.U.label)}
     ];
   }
   function historySpecs(card){
     if(!historyModel)return {};const m=historyModel,c=n=>cardColor(card,n),un=' '+m.U.label;
     return {
-      cgh1:{kind:'line',x:m.x,series:[{n:t('Pipeline ativo'),c:c(1),v:m.H.map(h=>m.sv(h.activeQty))}],fmt:m.U.dec,unit:un},
+      cgh1:{kind:'line',x:m.x,series:[{n:t('Volume em operação'),c:c(1),v:m.H.map(h=>m.sv(h.activeQty))}],fmt:m.U.dec,unit:un},
       cgh2:{kind:'bars',stacked:true,x:m.x,series:[{n:statusLabel('WTNG'),c:c(3),v:m.H.map(h=>m.sv((h.byStatus||{}).WTNG||0))},{n:statusLabel('LDNG'),c:c(1),v:m.H.map(h=>m.sv((h.byStatus||{}).LDNG||0))},{n:statusLabel('DISCH'),c:c(6),v:m.H.map(h=>m.sv((h.byStatus||{}).DISCH||0))}],fmt:m.U.dec,unit:un},
       cgh3:{kind:'bars',stacked:true,x:m.x,series:[{n:t('Soja'),c:c(2),v:m.H.map(h=>m.sv((h.activeCargo||{}).SB||0))},{n:t('Milho'),c:c(3),v:m.H.map(h=>m.sv((h.activeCargo||{}).MZ||0))},{n:t('Outros'),c:c(4),v:m.H.map(h=>m.sv((h.activeCargo||{}).OTHER||0))}],fmt:m.U.dec,unit:un},
       cgh4:{kind:'line',x:m.x,series:[{n:t('Escalas'),c:c(2),v:m.H.map(h=>h.activeCalls)}],fmt:0,unit:' '+t('escalas')},
@@ -520,7 +520,7 @@
     };
   }
   function historyTable(m){
-    const head=['Posição','Linhas','Volume bruto','Pipeline ativo','Escalas ativas','WTNG','LDNG','DISCH'];
+    const head=['Posição','Linhas','Volume bruto','Volume em operação','Escalas ativas','Aguardando','Carregando','Descarga'];
     const body=m.H.map(h=>'<tr><td><strong>'+fmtDate(h.date)+'</strong></td><td class="cg-num">'+fmtNum(h.rows,0)+'</td><td class="cg-num">'+fmtVol(h.totalQty)+'</td><td class="cg-num">'+fmtVol(h.activeQty)+'</td><td class="cg-num">'+fmtNum(h.activeCalls,0)+'</td><td class="cg-num">'+fmtVol((h.byStatus||{}).WTNG||0)+'</td><td class="cg-num">'+fmtVol((h.byStatus||{}).LDNG||0)+'</td><td class="cg-num">'+fmtVol((h.byStatus||{}).DISCH||0)+'</td></tr>').join('');
     return '<div class="cg-table-wrap"><table class="cg-table"><thead><tr>'+head.map(x=>'<th>'+esc(t(x))+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
   }
@@ -529,18 +529,18 @@
     const m=makeHistoryModel();historyModel=m;const first=m.H[0],last=m.H[m.H.length-1],change=first.activeQty?((last.activeQty/first.activeQty)-1)*100:0;
     const kp='<div class="cg-kpis">'+
       kpi('Posições',fmtNum(m.H.length,0),fmtDate(first.date)+' → '+fmtDate(last.date),'#1A3A5C')+
-      kpi('Pipeline ativo',fmtVol(last.activeQty),t('Última posição'),'#0D9488')+
+      kpi('Volume em operação',fmtVol(last.activeQty),t('Última posição'),'#0D9488')+
       kpi('Variação no período',(change>=0?'+':'')+fmtPct(change),t('Sobre a primeira posição'),change>=0?'#0D9488':'#B5963E')+
       kpi('Escalas ativas',fmtNum(last.activeCalls,0),fmtNum(last.activeVessels,0)+' '+t('navios'),'#4C7FA5')+
       kpi('Soja ativa',fmtVol((last.activeCargo||{}).SB||0),last.activeQty?fmtPct(((last.activeCargo||{}).SB||0)/last.activeQty*100):'0%','#1A3A5C')+
-      kpi('Cobertura comparável',t('Pipeline ativo'),t('SAILED fora da tendência'),'#B5963E')+'</div>';
-    const story='<div class="cg-story"><div class="cg-story-item"><b>'+esc(t('Controle de comparabilidade'))+'</b><span>'+esc(t('Em 04/08 e 04/11 o relatório reduziu a retenção de navios já zarpados. Por isso, a tendência usa somente WTNG + LDNG + DISCH.'))+'</span></div><div class="cg-story-item"><b>'+esc(t('Fotografia atual'))+'</b><span>'+esc(t('A aba Visão Geral continua mostrando todos os status da posição mais recente.'))+'</span></div></div>';
+      kpi('Cobertura comparável',t('Volume em operação'),t('Embarques reportados fora da tendência'),'#B5963E')+'</div>';
+    const story='<div class="cg-story"><div class="cg-story-item"><b>'+esc(t('Controle de comparabilidade'))+'</b><span>'+esc(t('Em 04/08 e 04/11 o relatório reduziu a retenção de navios já zarpados. Por isso, a tendência usa somente aguardando + em carregamento + descarga.'))+'</span></div><div class="cg-story-item"><b>'+esc(t('Fotografia atual'))+'</b><span>'+esc(t('A aba Visão Geral continua mostrando todos os status da posição mais recente.'))+'</span></div></div>';
     dash.innerHTML=kp+story+'<div class="grid2 cg-analytics-grid"></div><div class="cg-grid">'+card('Auditoria por posição','Valores usados na série histórica',historyTable(m),'cg-wide')+'</div>';
     const grid=dash.querySelector('.cg-analytics-grid'),saved=(window.__SAVED__&&window.__SAVED__.cards)||{};
     historyCardDefs(m).forEach(def=>{const cd=document.createElement('div');cd.className='p-card'+(def.nodyn?' nodyn':'');cd.dataset.card=def.id;const s=saved[def.id],style=(s&&s.style)||CG_CARD_STYLE;cd.setAttribute('style',style);cd.innerHTML=def.html;cd.dataset.orig=def.html;cd.dataset.style=style;grid.appendChild(cd);wirePal(cd);if(window.injectDynBtn)window.injectDynBtn(cd);if(window.typoApplyCard)window.typoApplyCard(cd);});
   }
   function exportHistoryCsv(){
-    const cols=['Data','Linhas','Volume bruto t','Pipeline ativo t','Escalas ativas','Navios ativos','WTNG t','LDNG t','DISCH t','Soja ativa t','Milho ativo t','Outros ativos t'];
+    const cols=['Data','Linhas','Volume bruto t','Volume em operação t','Escalas ativas','Navios ativos','WTNG t','LDNG t','DISCH t','Soja ativa t','Milho ativo t','Outros ativos t'];
     const data=history.map(h=>[h.date,h.rows,h.totalQty,h.activeQty,h.activeCalls,h.activeVessels,(h.byStatus||{}).WTNG||0,(h.byStatus||{}).LDNG||0,(h.byStatus||{}).DISCH||0,(h.activeCargo||{}).SB||0,(h.activeCargo||{}).MZ||0,(h.activeCargo||{}).OTHER||0]);
     const quote=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',lines=[cols,...data].map(r=>r.map(quote).join(';'));
     const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cargonavi_historico_'+history[0].date+'_'+history[history.length-1].date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -567,7 +567,7 @@
   }
   function exportCsv(){
     if(state.tab==='history'){exportHistoryCsv();return;}
-    const data=sortRows(state.tab==='analytics'?analyticsRows():filtered()),cols=lang()===EN?['Port','Vessel','ARR / ETA','ETB','ETS','Status','Quantity t','Commodity','Charterer','Destination','Berth']:['Porto','Navio','ARR / ETA','ETB','ETS','Status','Quantidade t','Commodity','Trader','Destino','Berço'];
+    const data=sortRows(state.tab==='analytics'?analyticsRows():filtered()),cols=lang()===EN?['Port','Vessel','ARR / ETA','ETB','ETS','Status','Quantity t','Commodity','Charterer','Destination','Berth']:['Porto','Navio','Chegada / previsão','Previsão de atracação','Previsão de saída','Status','Quantidade t','Commodity','Trader','Destino','Berço'];
     const quote=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
     const lines=[cols,data.map(r=>[r.port,r.vessel,r.arrEta,r.etb,r.ets,statusLabel(r.status),Number.isFinite(r.quantity)?r.quantity:r.quantityNote,r.cargo,r.chartererNorm,r.destinationNorm,r.berth])].flatMap((x,i)=>i===1?x:[x]).map(r=>r.map(quote).join(';'));
     const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cargonavi_lineup_filtrado_'+(sourceMeta?.snapshotDate||'snapshot')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);

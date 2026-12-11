@@ -1,0 +1,42 @@
+name: Validate V54 intelligence
+on:
+  push:
+    branches: [v54-inteligencia]
+    paths: ['tools/build_v54.py','tools/test_v54.py','js/modules/**','js/charts/**','css/**','.github/workflows/v54-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: brz-v54-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble V54 preserving all data hashes
+        run: python tools/build_v54.py
+      - name: Syntax checks
+        run: |
+          for f in js/modules/*.js js/charts/*.js js/core/*.js; do node --check "$f"; done
+      - name: Browser dependencies
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Validate actual source data, navigation, and original PNG export
+        run: python tools/test_v54.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brz-v54-review
+          path: |
+            v54-review/
+            docs/v54-audit.json
+      - name: Commit candidate after passing validation
+        run: |
+          git config user.name "BRZ validation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html manifest.json docs/v54-audit.json
+          git diff --cached --quiet || git commit -m "V54 validated candidate"
+          git push origin HEAD:v54-inteligencia

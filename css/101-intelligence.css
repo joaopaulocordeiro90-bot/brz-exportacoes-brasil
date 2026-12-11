@@ -1,0 +1,25 @@
+/* V54 layout: wider working area; existing publishing cards and export function unchanged. */
+.desk-shell{width:96vw;max-width:1800px}
+.desk-tabs{overflow-x:auto;flex-wrap:wrap}
+.desk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.desk-card .v54-card-heading{min-width:0}
+.desk-screen .p-card.v54-card{height:286px;padding:10px 12px 8px;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 13px rgba(15,38,56,.055);min-width:0}
+.desk-card.v54-card .p-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:nowrap;margin-bottom:6px}
+.desk-card.v54-card .p-card-t{font:800 14px/1.15 var(--cond);color:#000;letter-spacing:-.1px;margin:0}
+.desk-card.v54-card .p-card-s{font:400 12px/1.2 var(--cond);color:#000;min-height:0;margin-top:2px}
+.desk-card.v54-card .cardtools{max-width:48%;flex-shrink:0;align-items:flex-end}
+.desk-card.v54-card .lg{max-width:100%;justify-content:flex-end}
+.desk-card.v54-card .chart{padding:0;min-height:0;overflow:hidden}
+.desk-card.v54-card .chart>svg{min-width:0;min-height:0}
+.desk-card.v54-card .foot{font:400 10px var(--cond);color:var(--g500)}
+.v54-summary h2{font:800 15px var(--font);color:var(--navy);margin:0 0 8px}
+.v54-summary small{display:block;margin-top:8px;color:var(--g600)}
+.v54-table{overflow:auto;max-width:100%}
+.v54-table th,.v54-table td{white-space:nowrap}
+.v54-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.v54-actions button{border:1px solid var(--line-strong);background:#fff;color:var(--navy);font:700 12px var(--font);border-radius:5px;padding:7px 12px;cursor:pointer}
+[data-v54-tab="overview"] .desk-grid,[data-v54-tab="arcs"] .desk-grid,[data-v54-tab="schedule"] .desk-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,438px),1fr));justify-content:start}
+[data-v54-tab="overview"] .v54-card,[data-v54-tab="arcs"] .v54-card,[data-v54-tab="schedule"] .v54-card{max-width:438px;width:100%;justify-self:center}
+@media(min-width:1200px){.desk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.desk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.desk-grid,[data-v54-tab="overview"] .desk-grid,[data-v54-tab="arcs"] .desk-grid,[data-v54-tab="schedule"] .desk-grid{grid-template-columns:1fr}.desk-shell{width:96vw}.desk-screen .p-card.v54-card{height:286px}.desk-card.v54-card .cardtools{max-width:49%}}

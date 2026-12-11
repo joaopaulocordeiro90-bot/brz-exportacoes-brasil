@@ -74,6 +74,7 @@
    if(sp.zoom||['line','bandline','mixed'].includes(sp.kind))put('rect',{x:L,y:T,width:IW,height:IH,fill:'transparent','data-dx-hover':'1','data-left':L,'data-right':W-R,'data-start':start,'data-end':end,'data-bar':bar?'1':'0'});
    put('line',{x1:L,x2:L,y1:T,y2:H-B,stroke:'#94A3B8','stroke-width':1,'stroke-dasharray':'3 3',visibility:'hidden','data-dx-cross':'1'});
   }
+  if(sp.v54){tags.unshift('<use href="#brzlogo" x="'+(W*.35)+'" y="'+(H*.19)+'" width="'+(W*.3)+'" height="'+(H*.62)+'" opacity="0.15"/>');}
   const role=E(sp.title||''),svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+role+'" data-dx-svg="1" style="display:block;width:100%;height:100%;overflow:hidden">'+tags.join('')+'</svg>';
   return svg;
  }
